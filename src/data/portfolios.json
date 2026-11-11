@@ -147,6 +147,28 @@
     ]
   },
   {
+    "title": "FinDesk",
+    "featured": true,
+    "description": "FinDesk is the finance and accounting module of a small ERP family, running the full cycle from sales invoices and supplier bills to the bank, the tax return, and the financial statements. Every document posts into one immutable general ledger with maker-checker approval, multi-currency, Indonesian VAT and withholding tax, bank reconciliation, fixed assets, and month-end and year-end closing. A dashboard shows cash position, receivables and payables, and a 90-day cash forecast, with a command palette, due-date calendar, and Excel/CSV/PDF export. Rules are enforced in the database with Row Level Security, and the interface is bilingual with light/dark themes.",
+    "systemTags": ["Accounting", "Finance", "ERP"],
+    "thumbnail": "/portfolios/findesk.avif",
+    "tech": [
+      "Vue.js",
+      "TypeScript",
+      "JavaScript",
+      "Tailwind CSS",
+      "Reka UI",
+      "Supabase",
+      "CSS"
+    ],
+    "links": [
+      {
+        "link": "https://findesk.mujahidin.my.id",
+        "desc": ""
+      }
+    ]
+  },
+  {
     "title": "Sopi",
     "featured": true,
     "description": "Sopi is an omnichannel sales system for multi-outlet retail. The online store, in-store POS, and B2B sales team work from one catalog, one stock count, one price logic, and one customer base. It covers shift-based cashiering, quote-to-invoice with credit control, stackable promotions, a loyalty program, and sales commission, with permissions and pricing enforced on the server. The interface is bilingual with light/dark themes.",
