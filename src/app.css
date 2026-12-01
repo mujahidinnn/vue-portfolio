@@ -188,6 +188,15 @@
   .prose :where(pre) {
     @apply overflow-x-auto rounded-card border border-border bg-background p-5 text-sm leading-relaxed text-primary;
   }
+  .prose :where(table) {
+    @apply block w-full overflow-x-auto text-base;
+  }
+  .prose :where(th, td) {
+    @apply border border-border px-3 py-2 text-left align-top;
+  }
+  .prose :where(th) {
+    @apply bg-background-2 font-semibold text-primary;
+  }
   .prose :where(img) {
     @apply rounded-card border border-border;
   }
