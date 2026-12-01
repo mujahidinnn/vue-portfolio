@@ -154,6 +154,44 @@
     @apply scale-x-100;
   }
 
+  /* Isi artikel blog (HTML dari Markdown) */
+  .prose > * + * {
+    @apply mt-5;
+  }
+  .prose :where(h2) {
+    @apply mt-12 font-display text-h2 font-normal text-primary;
+  }
+  .prose :where(h3) {
+    @apply mt-8 text-h3 font-semibold text-primary;
+  }
+  .prose :where(a) {
+    @apply text-accent underline underline-offset-2 hover:text-accent-hover;
+  }
+  .prose :where(strong) {
+    @apply font-semibold text-primary;
+  }
+  .prose :where(ul) {
+    @apply list-disc pl-6;
+  }
+  .prose :where(ol) {
+    @apply list-decimal pl-6;
+  }
+  .prose :where(li + li) {
+    @apply mt-2;
+  }
+  .prose :where(blockquote) {
+    @apply border-l-2 border-accent pl-5 italic;
+  }
+  .prose :where(:not(pre) > code) {
+    @apply rounded-card bg-background-2 px-1.5 py-0.5 text-[0.9em] text-primary;
+  }
+  .prose :where(pre) {
+    @apply overflow-x-auto rounded-card border border-border bg-background p-5 text-sm leading-relaxed text-primary;
+  }
+  .prose :where(img) {
+    @apply rounded-card border border-border;
+  }
+
   .skip-link {
     @apply fixed top-3 left-3 z-60 -translate-y-[200%] focus:translate-y-0;
   }

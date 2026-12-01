@@ -1,10 +1,14 @@
 import type { RouteRecordRaw, RouterScrollBehavior } from "vue-router";
 import { notFound, origin, pages } from "../seo";
+import { posts } from "../blog";
+import { postSeo } from "../post";
 import Home from "../pages/Home.vue";
 const About = () => import("../pages/About.vue");
 const Contact = () => import("../pages/Contact.vue");
 const Portfolios = () => import("../pages/Portfolios.vue");
 const Projects = () => import("../pages/Projects.vue");
+const Blog = () => import("../pages/Blog.vue");
+const BlogPost = () => import("../pages/BlogPost.vue");
 const NotFound = () => import("../pages/NotFound.vue");
 
 export const routes: RouteRecordRaw[] = [
@@ -12,6 +16,13 @@ export const routes: RouteRecordRaw[] = [
   { path: "/about", name: "About", component: About, meta: pages["/about"] },
   { path: "/portfolios", name: "Portfolios", component: Portfolios, meta: pages["/portfolios"] },
   { path: "/projects", name: "Projects", component: Projects, meta: pages["/projects"] },
+  { path: "/blog", name: "Blog", component: Blog, meta: pages["/blog"] },
+  ...posts.map((post) => ({
+    path: `/blog/${post.slug}`,
+    component: BlogPost,
+    props: { slug: post.slug },
+    meta: postSeo(post),
+  })),
   { path: "/contact", name: "Contact", component: Contact, meta: pages["/contact"] },
   { path: "/:pathMatch(.*)*", name: "NotFound", component: NotFound, meta: notFound },
 ];

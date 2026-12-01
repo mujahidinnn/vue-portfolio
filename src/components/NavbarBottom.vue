@@ -3,7 +3,7 @@
     class="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
     aria-label="Primary mobile"
   >
-    <ul class="grid grid-cols-5">
+    <ul class="grid grid-cols-6">
       <li v-for="item in navLinks" :key="item.to">
         <RouterLink
           :to="item.to"

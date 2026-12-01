@@ -25,6 +25,11 @@ export const pages: Record<
     description:
       "Browse projects built by Mujahidin, including government and enterprise platforms using React, Vue.js, Next.js, Leaflet, and Django.",
   },
+  "/blog": {
+    title: "Blog | Mujahidin | Frontend Web Developer",
+    description:
+      "Catatan teknis Mujahidin seputar frontend (React, Vue.js), WebGIS, dan otomasi, ditulis dari proyek nyata.",
+  },
   "/contact": {
     title: "Contact Mujahidin | Frontend Web Developer",
     description:

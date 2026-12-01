@@ -6,6 +6,7 @@ export const navLinks = [
   { to: "/about", label: "About", icon: ["fas", "user"] },
   { to: "/portfolios", label: "Portfolio", icon: ["fas", "layer-group"] },
   { to: "/projects", label: "Projects", icon: ["fas", "briefcase"] },
+  { to: "/blog", label: "Blog", icon: ["fas", "pen-nib"] },
   { to: "/contact", label: "Contact", icon: ["fas", "envelope"] },
 ];
 
