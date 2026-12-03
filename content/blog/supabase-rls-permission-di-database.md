@@ -137,3 +137,9 @@ Hardening juga berlanjut di migrasi terpisah. Misalnya `security_hardening_sync.
 - Tulis test sebagai percobaan pembobolan, bukan sekadar "fitur jalan".
 
 Hasilnya, frontend WorkDesk bisa tetap tipis: hook data hanya memanggil `supabase.from(...)`, dan kalau ada bug UI yang memunculkan tombol yang salah, database tetap jadi penjaga terakhir.
+
+## Baca juga
+
+- [Buku besar immutable dan maker-checker](/blog/buku-besar-immutable-maker-checker)
+- [FEFO dan valuasi stok di Postgres](/blog/fefo-valuasi-stok-postgres)
+- [Omnichannel: satu katalog, satu stok](/blog/omnichannel-satu-stok-satu-harga)

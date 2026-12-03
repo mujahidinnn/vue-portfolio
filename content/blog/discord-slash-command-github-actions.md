@@ -129,3 +129,8 @@ export default {
 - Kalau gagal, script mengirim notifikasi ❌ beserta tahap yang gagal ke channel yang sama.
 
 Pola **Discord → Worker → workflow_dispatch** ini bisa dipakai untuk hal lain juga: deploy manual, membuat laporan, atau menjalankan script apa pun yang terlalu lama untuk serverless biasa.
+
+## Baca juga
+
+- [workers.dev diblokir dan Node.js gagal fetch](/blog/workers-dev-diblokir-ipv6-node)
+- [Lip-sync otomatis dengan Whisper dan ffmpeg](/blog/lip-sync-video-podcast-whisper-ffmpeg)

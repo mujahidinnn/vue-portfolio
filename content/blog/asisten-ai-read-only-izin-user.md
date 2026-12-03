@@ -142,3 +142,7 @@ Di proyek lain, WorkDesk, saya juga membuat command bar AI dengan pola baca yang
 - **Batasi apa yang model lihat, bukan hanya apa yang boleh ia lakukan.** Tool dan halaman yang tidak boleh diakses tidak pernah dikirim ke model.
 - **Model memilih kunci, kode yang menyusun URL.** Dengan begitu tidak ada link aneh yang bisa disisipkan lewat prompt.
 - **Jangan percaya instruksi ke model sebagai pengaman.** System prompt membantu, tapi yang benar-benar menjaga adalah katalog tool, validasi, dan database.
+
+## Baca juga
+
+- [Menegakkan permission di database dengan Supabase RLS](/blog/supabase-rls-permission-di-database)

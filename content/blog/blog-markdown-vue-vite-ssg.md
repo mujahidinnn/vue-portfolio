@@ -113,3 +113,8 @@ onFinished() {
 - Artikel `draft: true` hanya muncul di `yarn dev`.
 
 Yang sengaja belum saya tambahkan: syntax highlighting, RSS, dan tag atau kategori. Semuanya bisa menyusul kalau artikelnya sudah banyak.
+
+## Baca juga
+
+- [Menjalankan latihan kode di browser](/blog/latihan-kode-di-browser-ruang-materi)
+- [Aplikasi local-first tanpa backend](/blog/aplikasi-local-first-tanpa-backend-dexie)

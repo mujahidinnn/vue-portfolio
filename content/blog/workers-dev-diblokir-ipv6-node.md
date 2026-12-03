@@ -72,3 +72,8 @@ Catatan: ini perbaikan **di sisi klien**, khusus untuk jaringan yang IPv6-nya be
 | Node `fetch failed` / `ETIMEDOUT`, browser normal | Rute IPv6 rusak, Node mencoba IPv6 dulu | `NODE_OPTIONS="--dns-result-order=ipv4first --no-network-family-autoselection"` |
 
 Dua-duanya bukan bug di kode. Ini mengingatkan saya: kalau sesuatu "jalan di sini tapi tidak di sana", cek dulu jaringannya sebelum membongkar aplikasi.
+
+## Baca juga
+
+- [Lip-sync otomatis dengan Whisper dan ffmpeg](/blog/lip-sync-video-podcast-whisper-ffmpeg)
+- [Mengendalikan GitHub Actions dari Discord](/blog/discord-slash-command-github-actions)

@@ -119,3 +119,8 @@ Fungsi ini juga mengunci baris percobaan dengan `for update`, menolak jawaban un
 - Ujian yang menentukan sertifikat dinilai di Postgres, dengan kunci jawaban yang tidak pernah keluar ke klien.
 
 Pelajaran terbesar buat saya adalah memisahkan apa yang perlu dipercaya dan apa yang tidak. Latihan cukup "jujur ke diri sendiri", jadi boleh sepenuhnya di klien. Ujian harus tahan dicurangi, jadi logikanya pindah ke tempat yang tidak bisa disentuh pelajar. Hasilnya bisa dicoba di [ruang-materi.my.id](https://ruang-materi.my.id).
+
+## Baca juga
+
+- [Aplikasi local-first tanpa backend](/blog/aplikasi-local-first-tanpa-backend-dexie)
+- [Ruang Materi: dari slide jadi kursus online](/blog/ruang-materi-dari-slide-ke-kursus-online)

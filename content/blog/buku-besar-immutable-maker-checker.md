@@ -132,3 +132,9 @@ Pelajaran terbesar buat saya:
 - **UI hanya menyembunyikan tombol yang memang akan ditolak database.** Kalau logika bisnis cuma ada di frontend, itu saran, bukan aturan.
 
 Demo publiknya bisa dicoba di [findesk.mujahidin.my.id](https://findesk.mujahidin.my.id).
+
+## Baca juga
+
+- [FEFO dan valuasi stok di Postgres](/blog/fefo-valuasi-stok-postgres)
+- [Omnichannel: satu katalog, satu stok](/blog/omnichannel-satu-stok-satu-harga)
+- [Menegakkan permission di database dengan Supabase RLS](/blog/supabase-rls-permission-di-database)

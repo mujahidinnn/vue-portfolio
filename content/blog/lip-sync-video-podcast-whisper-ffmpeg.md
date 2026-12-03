@@ -135,3 +135,8 @@ Urutan lapisannya: latar studio (SVG → PNG), karakter, potongan meja + mic di 
 - **Selalu sediakan fallback.** Tanpa Whisper, timing kata diestimasi dari proporsi huruf. Hasilnya kurang presisi, tapi video tetap jadi.
 
 Tidak ada model lip-sync berbasis AI di sini, hanya timestamp kata, sedikit fonetik bahasa Indonesia, dan filter graph ffmpeg. Untuk karakter kartun 2D, ternyata itu sudah cukup.
+
+## Baca juga
+
+- [Mengendalikan GitHub Actions dari Discord](/blog/discord-slash-command-github-actions)
+- [workers.dev diblokir dan Node.js gagal fetch](/blog/workers-dev-diblokir-ipv6-node)
