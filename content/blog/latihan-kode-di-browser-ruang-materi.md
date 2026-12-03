@@ -118,4 +118,4 @@ Fungsi ini juga mengunci baris percobaan dengan `for update`, menolak jawaban un
 - Kode pelajar tidak bisa menyentuh sesi login, karena iframe ber-origin `null`.
 - Ujian yang menentukan sertifikat dinilai di Postgres, dengan kunci jawaban yang tidak pernah keluar ke klien.
 
-Pelajaran terbesar buat saya adalah memisahkan apa yang perlu dipercaya dan apa yang tidak. Latihan cukup "jujur ke diri sendiri", jadi boleh sepenuhnya di klien. Ujian harus tahan dicurangi, jadi logikanya pindah ke tempat yang tidak bisa disentuh pelajar. Hasilnya bisa dicoba di [ruang-materi.mujahidin.my.id](https://ruang-materi.mujahidin.my.id).
+Pelajaran terbesar buat saya adalah memisahkan apa yang perlu dipercaya dan apa yang tidak. Latihan cukup "jujur ke diri sendiri", jadi boleh sepenuhnya di klien. Ujian harus tahan dicurangi, jadi logikanya pindah ke tempat yang tidak bisa disentuh pelajar. Hasilnya bisa dicoba di [ruang-materi.my.id](https://ruang-materi.my.id).
