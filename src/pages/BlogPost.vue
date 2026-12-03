@@ -5,10 +5,10 @@
       Semua artikel
     </RouterLink>
     <time class="note mt-6 block" :datetime="post.date">{{ formatDate(post.date) }}</time>
-    <h1 class="display mt-3 max-w-[22ch] text-h1">{{ post.title }}</h1>
+    <h1 class="display mt-3 text-h1">{{ post.title }}</h1>
 
     <div class="ruler mt-10" aria-hidden="true"></div>
-    <div class="prose mt-10 max-w-[45rem]" v-html="post.html"></div>
+    <div class="prose mt-10" v-html="post.html"></div>
   </article>
 </template>
 
