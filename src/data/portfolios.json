@@ -192,7 +192,7 @@
   {
     "title": "Ruang Materi",
     "featured": true,
-    "description": "Ruang Materi is a free learning platform with programming courses in Bahasa Indonesia, built from lecture and training slide decks. Every course is split into chapters to read in the browser, with quizzes that give instant feedback, code exercises run and checked in the browser, spaced-repetition flashcards, and a server-graded final exam. It offers 90 courses across 13 roadmaps, from frontend and backend to networking, cloud, and WebGIS, plus a code playground, auto-checked final projects, verifiable certificates, and works as an installable PWA with offline mode.",
+    "description": "Ruang Materi is a free learning platform with programming courses in Bahasa Indonesia, built from lecture and training slide decks. Every course is split into chapters to read in the browser, with quizzes that give instant feedback, code exercises run and checked in the browser, spaced-repetition flashcards, and a server-graded final exam. It offers 98 courses across 14 roadmaps, from frontend and backend to networking, cloud, cyber security, and WebGIS, plus a code playground, auto-checked final projects, verifiable certificates, a points system with customizable avatars and shareable public profiles, and works as an installable PWA with offline mode.",
     "systemTags": ["Learning Platform", "LMS", "PWA"],
     "thumbnail": "/portfolios/ruang-materi.avif",
     "tech": [
