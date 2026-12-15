@@ -102,7 +102,7 @@ for (const tool of uses) (groupedUses[tool.category ?? "Other"] ??= []).push(too
 const story = [
   {
     title: "What I do",
-    body: "I’m a front-end developer with over 4 years of experience building clean, responsive, and user-focused web applications. I combine minimalist design with performance, making every project both functional and visually engaging. Most of my work is data-heavy, from admin dashboards and management systems to enterprise portals for government and business clients, built mainly with React, Next.js, and Vue. I specialize in WebGIS, turning spatial data into interactive maps with Leaflet, MapLibre, and Turf.js. I care about the details users never notice when they work well, things like clear hierarchy, fast loading, and layouts that hold up on any screen.",
+    body: "I’m a front-end developer with over 4 years of experience building clean, responsive, and user-focused web applications. I combine minimalist design with performance, making every project both functional and visually engaging. Most of my work is data-heavy, from admin dashboards and management systems to enterprise portals for government and business clients, built mainly with React, Next.js, Vue, and Angular. I specialize in WebGIS, turning spatial data into interactive maps with Leaflet, MapLibre, and Turf.js. I care about the details users never notice when they work well, things like clear hierarchy, fast loading, and layouts that hold up on any screen.",
   },
   {
     title: "Away from the screen",

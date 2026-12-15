@@ -10,6 +10,7 @@
   { "icon": "/uses/reactjs.avif", "name": "React Js", "category": "Framework" },
   { "icon": "/uses/nextjs.avif", "name": "Next Js", "category": "Framework" },
   { "icon": "/uses/vuejs.avif", "name": "Vue Js", "category": "Framework" },
+  { "icon": "/uses/angular.avif", "name": "Angular", "category": "Framework" },
   { "icon": "/uses/nuxtjs.avif", "name": "Nuxt Js", "category": "Framework" },
 
   { "icon": "/uses/reactjs.avif", "name": "React Native", "category": "Framework" },
