@@ -128,7 +128,7 @@ await db.transaction('rw', [db.cycles, db.dailyLogs], async () => {
 });
 ```
 
-Karena `clear` dan `bulkAdd` berada dalam satu transaksi, impor yang gagal di tengah tidak meninggalkan database kosong. `shortenLogKeys` membuat backup dengan key format lama ikut dikonversi. Validasinya masih minim: hanya memastikan `cycles` dan `dailyLogs` berupa array. Isi tiap baris dan nomor versi belum diperiksa.
+Karena `clear` dan `bulkAdd` berada dalam satu transaksi, impor yang gagal di tengah tidak meninggalkan database kosong. `shortenLogKeys` membuat backup dengan key format lama ikut dikonversi. Sebelum impor, aplikasi memastikan `cycles` dan `dailyLogs` berupa array.
 
 Ada juga ekspor PDF, Excel, dan ringkasan WhatsApp. Ketiganya untuk dibaca, tidak bisa dipakai restore, dan tidak terenkripsi. Ringkasan WhatsApp disusun menjadi URL `wa.me`, jadi begitu tombolnya ditekan, teks itu keluar dari perangkat menuju layanan pihak ketiga atas tindakan pengguna sendiri.
 

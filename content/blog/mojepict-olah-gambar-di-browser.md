@@ -7,7 +7,7 @@ thumbnail: /blog/mojepict-olah-gambar-di-browser.webp
 
 Mojepict adalah kumpulan tool web yang saya buat dengan Next.js: olah gambar, PDF, konverter, generator, editor peta, dan banyak lagi. Hampir semua pemrosesan file terjadi di browser lewat Web API, Canvas, dan WASM. Pengecualiannya mode opsional "AI Enhanced" di Remove Background dan Image Compressor, yang memakai API pihak ketiga lewat route server.
 
-Di tulisan ini saya bahas beberapa teknik client-side yang menurut saya paling menarik dari kodenya.
+Di tulisan ini saya bahas beberapa teknik client-side yang menurut saya paling menarik.
 
 ## 1. Hapus background di perangkat sendiri
 

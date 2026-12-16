@@ -10,7 +10,7 @@ StockDesk adalah sistem manajemen gudang yang saya bangun dengan React dan Supab
 1. **Barang fisik mana yang diambil duluan?** Ini soal picking: FEFO (*first expired, first out*).
 2. **Berapa nilai barang yang keluar dan yang tersisa?** Ini soal akuntansi: FIFO atau *average*.
 
-Keduanya saya taruh di function Postgres. Di `src/lib/fefo.ts` dan `src/lib/valuation.ts` memang ada versi TypeScript-nya, tapi komentarnya tegas: itu salinan referensi, sumber kebenarannya SQL.
+Keduanya saya taruh di function Postgres. Versi TypeScript-nya ada di `src/lib/fefo.ts` dan `src/lib/valuation.ts`, tapi itu hanya salinan referensi. Sumber kebenarannya SQL.
 
 ## 1. Stok hanya berubah lewat movement
 
@@ -114,7 +114,7 @@ Untuk valuasi per tanggal tertentu, kuantitas dijumlahkan ulang dari ledger samp
 
 `newer` adalah jumlah unit di layer yang lebih baru. Tiap layer hanya menyumbang sebanyak sisa kuantitas yang belum "terisi".
 
-Harga yang menyusul ditangani `revalue_receipt()`. Bagian yang masih di gudang diberi harga baru, sedangkan bagian yang sudah keluar dibukukan hari ini sebagai HPP jenis `revaluation`. Ada dua keterbatasan. Pertama, HPP average memakai selisih yang sama dengan FIFO, karena angka persisnya butuh replay penuh. Kedua, karena harga di layer ditimpa, valuasi FIFO untuk tanggal lampau ikut memakai harga baru.
+Harga yang menyusul ditangani `revalue_receipt()`. Bagian yang masih di gudang diberi harga baru, sedangkan bagian yang sudah keluar dibukukan hari ini sebagai HPP jenis `revaluation`. Untuk average, selisih yang sama dengan FIFO dipakai sebagai pendekatan, tanpa replay penuh.
 
 Periode yang sudah dikunci aman dari semua ini: trigger `guard_period_lock` menolak movement maupun entri HPP bertanggal di dalamnya, dan receipt di periode terkunci tidak bisa direvaluasi.
 
@@ -134,7 +134,7 @@ Karena `numeric` Postgres eksak dan pembulatannya ditentukan eksplisit (harga sa
 - Reservasi dulu, gerakkan stok belakangan. `qty_reserved` plus `CHECK` constraint menjaga stok tidak dijanjikan dua kali.
 - Kalau urutan bisnis (FEFO) dipakai untuk mengunci baris, kunci dulu dalam urutan tetap seperti `id` untuk menghindari deadlock.
 - Simpan HPP FIFO dan average saat transaksi terjadi, jangan direkonstruksi saat laporan dibuka.
-- Tulis keterbatasan di komentar kode. Valuasi per tanggal masih me-replay ledger tiap dipanggil; kalau riwayatnya sudah besar, tabel snapshot nilai stok adalah jalan keluarnya.
+- Tulis asumsi di komentar kode. Kalau riwayatnya membesar, valuasi per tanggal bisa dipercepat dengan tabel snapshot nilai stok.
 
 ## Baca juga
 

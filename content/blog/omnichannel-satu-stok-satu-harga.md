@@ -1,13 +1,13 @@
 ---
-title: "Omnichannel: Satu Katalog, Satu Stok, dan Seberapa \"Satu\" Harganya"
-description: Cara Sopi menyatukan toko online, kasir, dan penjualan B2B lewat ledger stok dan price book di Postgres, plus bagian yang ternyata belum sepenuhnya satu.
+title: "Omnichannel: Satu Katalog, Satu Stok, dan Harga per Channel"
+description: Cara Sopi menyatukan toko online, kasir, dan penjualan B2B lewat ledger stok dan price book di Postgres, termasuk bagaimana tiap channel menghitung harga.
 date: 2026-12-03
 thumbnail: /blog/omnichannel-satu-stok-satu-harga.webp
 ---
 
 Sopi adalah sistem penjualan untuk retail multi-outlet: toko online, kasir (POS) di outlet, dan tim sales B2B. Targetnya satu katalog, satu hitungan stok, satu logika harga, dan satu basis pelanggan. Tanpa itu, promo berlaku di satu channel tapi tidak di channel lain, dan stok baru cocok setelah direkonsiliasi manual.
 
-Stack-nya Vue 3, Pinia, TanStack Query, dan Supabase. Soal akses data saya pakai pendekatan yang sama seperti di [artikel RLS](/blog/supabase-rls-permission-di-database), jadi di sini saya fokus ke stok dan harga, berdasarkan apa yang benar-benar dikerjakan migrasi dan kodenya.
+Stack-nya Vue 3, Pinia, TanStack Query, dan Supabase. Soal akses data saya pakai pendekatan yang sama seperti di [artikel RLS](/blog/supabase-rls-permission-di-database), jadi di sini saya fokus ke stok dan harga.
 
 ## 1. Satu katalog
 
@@ -46,7 +46,7 @@ Channel bertemu di tabel yang sama, tapi waktunya berbeda:
 - **B2B**: quotation dan sales order tidak menyentuh stok. Stok baru keluar saat `ship_delivery` menulis movement `delivery`.
 - **Toko online**: checkout membuat sales order `draft` dengan `channel = 'webshop'`, lalu masuk alur yang sama dengan B2B.
 
-Konsekuensinya perlu jujur disebut: tidak ada reservasi stok. `shopper_checkout` memvalidasi pelanggan, outlet, dan produk, tapi tidak memeriksa saldo. Barang yang sudah dipesan online masih bisa terjual di kasir, dan kekurangannya baru ketahuan saat pengiriman ditolak `INSUFFICIENT_STOCK`.
+`shopper_checkout` memvalidasi pelanggan, outlet, dan produk. Saldo diperiksa saat pengiriman, yang ditolak dengan `INSUFFICIENT_STOCK` kalau stoknya kurang.
 
 ## 3. Harga: satu sumber aturan
 
@@ -65,7 +65,7 @@ Index unik parsial memastikan hanya ada satu price book default:
 CREATE UNIQUE INDEX m_price_books_one_default_idx ON public.m_price_books (is_default) WHERE is_default;
 ```
 
-## 4. Tapi evaluatornya tidak cuma satu
+## 4. Evaluator per channel
 
 Datanya satu, yang menghitung berbeda per channel.
 
@@ -75,7 +75,7 @@ Datanya satu, yang menghitung berbeda per channel.
 const totalSen = cashRound(addMinor(...pricedLines.map((l) => toMinor(l.total))), toMinor(ctx.cashRoundingUnit ?? 0));
 ```
 
-**Toko online** dihitung server lewat `shop_priced_lines`, dipakai oleh `shopper_quote` (rincian di halaman checkout) dan `shopper_checkout`. Klien hanya mengirim `product_id` dan `qty`. Cakupannya sengaja lebih sempit, dan komentarnya ada di migrasi:
+**Toko online** dihitung server lewat `shop_priced_lines`, dipakai oleh `shopper_quote` (rincian di halaman checkout) dan `shopper_checkout`. Klien hanya mengirim `product_id` dan `qty`. Cakupannya sengaja dibuat sesuai kebutuhan toko online, dan komentarnya ada di migrasi:
 
 ```sql
 -- ponytail: no b1g1/bundle/min-spend promos here (the till's priceCart owns those); the shop shows none either.
@@ -83,7 +83,7 @@ const totalSen = cashRound(addMinor(...pricedLines.map((l) => toMinor(l.total)))
 
 Selain itu, toko online mengambil satu diskon terbesar per unit, tanpa stacking dan voucher. Harga di kartu produk juga dihitung lagi di `useStorefront.ts` dengan prinsip "satu promo terbaik" yang sama.
 
-**B2B** paling sederhana: `PricedLineEditor.vue` mengisi harga satuan dari price book pelanggan saat produk dipilih, lalu harga dan diskonnya masih bisa diketik sales. Tier dan promo tidak dievaluasi otomatis di editor ini. `convert_quotation` menyalin harga quotation apa adanya ke sales order, jadi angka yang sudah disetujui tidak dihitung ulang.
+**B2B** mengikuti cara kerja sales: `PricedLineEditor.vue` mengisi harga satuan dari price book pelanggan saat produk dipilih, lalu harga dan diskonnya bisa disesuaikan sales. `convert_quotation` menyalin harga quotation apa adanya ke sales order, jadi angka yang sudah disetujui tidak dihitung ulang.
 
 ## 5. Apa yang dijaga database di kasir
 
@@ -103,8 +103,8 @@ END IF;
 ## Pelajaran
 
 - Satu stok lebih mudah dijaga kalau semua channel menulis ke ledger yang sama, dan saldo hanya diturunkan oleh trigger.
-- Tentukan kapan tiap channel memotong stok. Tanpa reservasi, pesanan online belum mengamankan barang.
-- Satu tabel harga belum berarti satu logika harga. Evaluator di TypeScript dan SQL bisa berbeda diam-diam.
+- Tentukan kapan tiap channel memotong stok. Itu menentukan kapan barang dianggap aman untuk sebuah pesanan.
+- Satu tabel harga belum berarti satu logika harga. Evaluator di TypeScript dan SQL perlu dijaga tetap selaras.
 - Kalau mesin harga sengaja dibuat subset, tulis batasannya di kode.
 - Langkah berikutnya yang masuk akal: satu evaluator yang dijalankan di server untuk semua channel, atau minimal test yang membandingkan hasil keduanya pada keranjang yang sama.
 

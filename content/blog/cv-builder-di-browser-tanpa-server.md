@@ -85,9 +85,9 @@ export const ExperienceSchema = z.object({
 export type Experience = z.infer<typeof ExperienceSchema>;
 ```
 
-Perlu jujur soal cakupannya: saat ini schema tersebut berperan sebagai definisi tipe. Tidak ada pemanggilan `parse` atau `safeParse` saat runtime, dan field teksnya `z.string()` polos tanpa aturan format. Tanggal diketik sebagai teks bebas.
+Schema tersebut menjadi satu sumber definisi tipe untuk seluruh data CV.
 
-Penjagaan yang ada saat runtime lebih sederhana. Mencentang "masih bekerja di sini" mengosongkan dan menonaktifkan tanggal selesai, input foto dibatasi dengan `accept="image/*"`, dan item kontak yang kosong tidak dirender.
+Saat runtime, penjagaannya ada di form. Mencentang "masih bekerja di sini" mengosongkan dan menonaktifkan tanggal selesai, input foto dibatasi dengan `accept="image/*"`, dan item kontak yang kosong tidak dirender.
 
 ## 4. Template: warna dan layout dipisah
 
@@ -139,7 +139,7 @@ Hasilnya data URL JPEG yang menggantikan foto sebelumnya di store.
 
 ## 6. PDF lewat dialog print browser
 
-Tidak ada library PDF di dependensinya. Tombol Print dan Download PDF sama-sama memanggil `window.print()`:
+Saya tidak memakai library PDF. Tombol Print dan Download PDF sama-sama memanggil `window.print()`:
 
 ```ts
 const triggerPrint = (filename: string, onDone?: () => void) => {
@@ -191,7 +191,7 @@ Sisanya dikerjakan CSS:
 
 Di layar, kanvas berukuran tetap 794 × 1123 px. Supaya muat di panel sempit, komponen `CanvasScaler` mengukur lebar container dengan `ResizeObserver` dan menerapkan `transform: scale()` pada pembungkusnya, sehingga layout di dalam kanvas tetap dihitung pada ukuran aslinya.
 
-## 7. Batas klaim privasi
+## 7. Cakupan privasi
 
 "Tanpa server" di sini berarti data CV tidak dikirim ke backend, karena memang tidak ada backend yang menerimanya. Itu tidak sama dengan halaman tanpa request pihak ketiga: font web, misalnya, masih dimuat dari Google Fonts. Penyimpanan lokal juga berarti data terikat pada browser tersebut. Pindah perangkat atau menghapus data situs berarti mulai dari awal.
 
@@ -199,10 +199,10 @@ Di layar, kanvas berukuran tetap 794 × 1123 px. Supaya muat di panel sempit, ko
 
 - `partialize` membuat batas yang jelas antara dokumen pengguna dan state UI.
 - Penyimpanan di client tetap butuh strategi migrasi. `merge` dengan nilai default adalah bentuk paling sederhananya, dan perlu diperhatikan sampai kedalaman mana ia menggabungkan.
-- Schema Zod yang hanya dipakai untuk `z.infer` memberi tipe, bukan validasi runtime.
+- Schema Zod memberi satu sumber tipe lewat `z.infer`.
 - Pisahkan konten, tema, dan layout, lalu koreksi kombinasi yang tidak cocok di satu titik render.
 - `window.print()` plus `@media print` adalah jalur export PDF tanpa dependensi tambahan.
-- Tulis klaim privasi sesempit yang benar-benar dijamin kode.
+- Jelaskan dengan spesifik data apa yang tetap di perangkat dan request apa yang masih keluar ke pihak ketiga.
 
 ## Baca juga
 

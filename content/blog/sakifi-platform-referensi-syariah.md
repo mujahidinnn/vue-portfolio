@@ -7,7 +7,7 @@ thumbnail: /blog/sakifi-platform-referensi-syariah.webp
 
 Sakifi adalah platform referensi keuangan syariah: artikel edukasi, panduan transaksi, kalkulator zakat dan faraidh, serta generator dokumen akad. Aplikasinya single-page app dengan React, TypeScript, Vite, React Router, dan Tailwind CSS. Kontennya disimpan sebagai data TypeScript di folder `src/mocks`.
 
-Tulisan ini hanya membahas sisi teknis, termasuk apa yang dihitung oleh kodenya. Ini bukan penjelasan hukum.
+Di tulisan ini saya membahas sisi teknisnya, termasuk apa yang dihitung oleh kodenya.
 
 ## 1. Konten sebagai data bertipe
 
@@ -119,7 +119,7 @@ Tanpa membuka `max-height`, area pratinjau yang bisa di-scroll berisiko terpoton
 - Nilai yang bisa diturunkan dari input tidak perlu disimpan di state.
 - Form yang digerakkan definisi field membuat penambahan template sebagian besar berupa penambahan data.
 - Renderer teks buatan sendiri itu ringan, tetapi aturan tebakannya adalah batasan yang harus diingat.
-- Kalkulator harus jujur soal cakupannya: tampilkan rincian angka dan sebutkan bahwa hasilnya estimasi.
+- Di kalkulator, tampilkan rincian angkanya dan beri tahu pengguna bahwa hasilnya estimasi.
 - `window.print()` ditambah CSS cetak bisa cukup untuk kebutuhan dokumen sederhana.
 
 ## Baca juga

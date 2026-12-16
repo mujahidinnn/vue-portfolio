@@ -5,7 +5,7 @@ date: 2026-12-03
 thumbnail: /blog/perjalanan-frontend-developer.webp
 ---
 
-Tulisan ini rangkuman jalur saya sampai sekarang: sekolah di mana, pernah terlibat di apa, dan jenis proyek apa saja yang masuk daftar kerjaan saya. Untuk proyek klien, ceritanya saya batasi di level deskripsi publik.
+Tulisan ini rangkuman jalur saya sampai sekarang: sekolah di mana, pernah terlibat di apa, dan proyek apa saja yang pernah saya kerjakan.
 
 ## Pendidikan: pondok, lalu web engineering
 
@@ -51,7 +51,7 @@ Berikut pengelompokan proyek di portofolio saya. Peran saya di hampir semuanya F
 
 ## Sekarang
 
-Saat ini pekerjaan di Sandbox masih berjalan, begitu juga kuliah di Universitas Terbuka. Kalau mau melihat sisi teknisnya, saya memetakan [keahlian saya ke proyek yang membuktikannya](/blog/peta-keahlian-dan-proyek).
+Saat ini pekerjaan di Sandbox masih berjalan, begitu juga kuliah di Universitas Terbuka. Kalau mau melihat sisi teknisnya, saya merangkum [keahlian dan stack saya](/blog/peta-keahlian-dan-proyek).
 
 ## Baca juga
 

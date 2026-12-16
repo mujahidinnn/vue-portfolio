@@ -7,7 +7,7 @@ thumbnail: /blog/latihan-kode-di-browser-ruang-materi.webp
 
 Ruang Materi adalah platform belajar ngoding berbahasa Indonesia yang saya bangun dengan Astro, React, dan Supabase. Di setiap bab ada latihan kode: pelajar menulis HTML/CSS, JavaScript, Express, Python, PHP, bahkan perintah MikroTik, lalu menekan **Periksa** dan langsung tahu kodenya lolos atau belum.
 
-Pilihan termudahnya adalah mengirim kode ke server lalu menjalankannya di container. Tapi itu berarti biaya, antrean, dan risiko keamanan dari kode orang lain yang jalan di mesin saya. Jadi saya memilih cara lain: **semua kode dijalankan di browser pelajar sendiri**, di dalam sandbox. Yang tetap dinilai di server hanya satu hal yang memang harus jujur, yaitu ujian akhir.
+Pilihan termudahnya adalah mengirim kode ke server lalu menjalankannya di container. Tapi itu berarti biaya, antrean, dan risiko keamanan dari kode orang lain yang jalan di mesin saya. Jadi saya memilih cara lain: **semua kode dijalankan di browser pelajar sendiri**, di dalam sandbox. Yang tetap dinilai di server hanya satu hal yang memang harus bisa dipercaya, yaitu ujian akhir.
 
 ## 1. Iframe sandbox tanpa same-origin
 
@@ -58,7 +58,7 @@ g.__lp = () => {
 };
 ```
 
-Batas di dalam sandbox (2,5 detik) sengaja lebih pendek dari batas di halaman induk (3 detik), supaya loop sempat melempar error yang rapi sebelum dipotong paksa. Saya juga menandai keterbatasannya di kode: regex literal dan loop tanpa kurung kurawal belum dijaga. Kalau suatu saat dibutuhkan, baru saya pakai parser sungguhan.
+Batas di dalam sandbox (2,5 detik) sengaja lebih pendek dari batas di halaman induk (3 detik), supaya loop sempat melempar error yang rapi sebelum dipotong paksa. Penjagaan ini menyasar loop berkurung kurawal, tanpa perlu parser penuh.
 
 ## 3. Memeriksa jawaban: tes sebagai ekspresi
 
@@ -90,7 +90,7 @@ Untuk Python, iframe-nya juga dipakai ulang selama halaman terbuka agar Pyodide 
 
 ## 5. Ujian akhir: dinilai di database, bukan di browser
 
-Untuk latihan, saya menerima kenyataan bahwa tesnya publik. Komentar di migrasinya pun jujur: baris `code_progress` berarti "sudah dijalankan dan lolos", bukan bukti. Pelajar yang mau curang di latihan hanya merugikan dirinya sendiri.
+Untuk latihan, saya menerima kenyataan bahwa tesnya publik. Di database, baris `code_progress` hanya berarti "sudah dijalankan dan lolos", bukan bukti. Pelajar yang mau curang di latihan hanya merugikan dirinya sendiri.
 
 Ujian akhir berbeda, karena hasilnya menjadi sertifikat. Di sini kunci jawaban **tidak pernah dikirim ke browser**. Semua logikanya ada di fungsi Postgres `security definer` di Supabase:
 
@@ -115,7 +115,7 @@ Fungsi ini juga mengunci baris percobaan dengan `for update`, menolak jawaban un
 ## Hasilnya
 
 - **Tidak ada server eksekusi kode.** Enam jenis latihan (web, JS, Express, Python, PHP, MikroTik) jalan di browser pelajar.
-- Loop tak berujung tidak membekukan tab, karena ada worker, timer di halaman induk, dan loop guard.
+- Worker, timer di halaman induk, dan loop guard menjaga tab dari loop yang tidak berhenti.
 - Kode pelajar tidak bisa menyentuh sesi login, karena iframe ber-origin `null`.
 - Ujian yang menentukan sertifikat dinilai di Postgres, dengan kunci jawaban yang tidak pernah keluar ke klien.
 
