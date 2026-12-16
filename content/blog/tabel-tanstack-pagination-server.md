@@ -2,7 +2,7 @@
 title: "Tabel dengan TanStack Table: Sorting, Pencarian, dan Pagination dari Server"
 description: Menyusun tabel dashboard yang datanya dipaginasi server, dengan pencarian yang ditunda dan state yang mudah diikuti.
 date: 2026-12-16
-thumbnail: /blog/tabel-tanstack-pagination-server.svg
+thumbnail: /blog/tabel-tanstack-pagination-server.webp
 draft: true
 ---
 

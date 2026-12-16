@@ -2,7 +2,7 @@
 title: "Supabase RLS: Menegakkan Permission di Database, Bukan Cuma di UI"
 description: Cara saya memindahkan aturan akses WorkDesk (cuti, lembur, payroll) ke Row Level Security dan trigger Postgres, lengkap dengan smoke test SQL.
 date: 2026-12-01
-thumbnail: /blog/supabase-rls-permission-di-database.svg
+thumbnail: /blog/supabase-rls-permission-di-database.webp
 ---
 
 WorkDesk adalah aplikasi laporan harian dan HRIS untuk tim kecil: karyawan menulis laporan kerja, absen, mengajukan cuti atau lembur, lalu Manager atau Admin menyetujuinya. Ada juga payroll bulanan dengan slip gaji. Artinya, ada data yang tidak boleh bocor (gaji orang lain) dan aksi yang tidak boleh dicurangi (menyetujui pengajuan sendiri).

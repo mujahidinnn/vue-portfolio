@@ -18,7 +18,7 @@
             width="1200"
             height="630"
             loading="lazy"
-            class="h-auto w-full self-start border border-border sm:w-56"
+            class="h-auto w-full self-start border border-border sm:w-72"
           />
           <div>
           <time class="note" :datetime="post.date">{{ formatDate(post.date) }}</time>

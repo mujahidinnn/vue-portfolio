@@ -2,7 +2,7 @@
 title: "Peta Interaktif di React dengan Leaflet: Konfigurasi Dasar"
 description: Memasang react-leaflet, tile layer, marker dengan ikon sendiri, popup, dan menyesuaikan tampilan peta ke data.
 date: 2026-12-16
-thumbnail: /blog/peta-leaflet-di-react.svg
+thumbnail: /blog/peta-leaflet-di-react.webp
 draft: true
 ---
 

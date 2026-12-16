@@ -2,7 +2,7 @@
 title: "Peta Keahlian: Skill Apa Dipakai di Proyek Mana"
 description: Setiap kelompok skill di halaman uses saya, dipasangkan dengan proyek yang membuktikannya, termasuk yang belum punya bukti.
 date: 2026-12-03
-thumbnail: /blog/peta-keahlian-dan-proyek.svg
+thumbnail: /blog/peta-keahlian-dan-proyek.webp
 ---
 
 Daftar logo skill gampang dibuat, tapi tidak bilang banyak. Jadi di sini setiap kelompok saya pasangkan dengan proyek di portofolio. Patokannya sederhana: skill dianggap punya bukti kalau tercantum di stack proyek atau ada artikelnya. Stack proyek tim juga bukan berarti semua lapisannya saya kerjakan; di sebagian besar proyek klien, peran saya Frontend Developer.

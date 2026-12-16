@@ -2,7 +2,7 @@
 title: "Ekspor Excel dan PDF dari Browser dengan ExcelJS dan jsPDF"
 description: Membuat file .xlsx dan PDF bertabel langsung di browser tanpa endpoint khusus di server.
 date: 2026-12-16
-thumbnail: /blog/ekspor-excel-dan-pdf-di-browser.svg
+thumbnail: /blog/ekspor-excel-dan-pdf-di-browser.webp
 draft: true
 ---
 

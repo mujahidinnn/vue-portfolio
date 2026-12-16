@@ -2,7 +2,7 @@
 title: Menambah Blog Markdown ke Portofolio Vue Tanpa CMS
 description: Blog ini dibuat dari file Markdown di repo, dirender jadi HTML statis dengan vite-ssg, lengkap dengan meta tag per artikel dan sitemap otomatis.
 date: 2026-12-01
-thumbnail: /blog/blog-markdown-vue-vite-ssg.svg
+thumbnail: /blog/blog-markdown-vue-vite-ssg.webp
 ---
 
 Halaman yang sedang kamu baca adalah file Markdown di repo portofolio saya. Tidak ada CMS, database, atau dashboard admin. Menulis artikel cukup dengan membuat file `.md`, lalu `git push`, dan Vercel langsung men-deploy.

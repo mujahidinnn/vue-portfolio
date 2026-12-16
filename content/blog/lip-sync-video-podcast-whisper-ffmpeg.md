@@ -2,7 +2,7 @@
 title: "Lip-Sync Otomatis untuk Video Podcast Animasi: Whisper + ffmpeg"
 description: Cara saya membuat mulut karakter animasi bergerak mengikuti kata, memakai timestamp per kata dari Whisper lalu dirender ffmpeg ke video 9:16.
 date: 2026-12-01
-thumbnail: /blog/lip-sync-video-podcast-whisper-ffmpeg.svg
+thumbnail: /blog/lip-sync-video-podcast-whisper-ffmpeg.webp
 ---
 
 Pipeline podcast otomatis saya menghasilkan audio dari TTS multi-speaker. Audio saja kurang menarik untuk video pendek, jadi saya butuh visual: dua atau tiga karakter duduk di studio, dan mulutnya bergerak saat mereka bicara. Masalahnya, semua harus otomatis. Tidak ada animator, tidak ada After Effects, dan render harus muat di runner CI dengan 2 core.

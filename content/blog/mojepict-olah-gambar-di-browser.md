@@ -2,7 +2,7 @@
 title: "Mojepict: Mengolah Gambar dan Peta Langsung di Browser"
 description: Teknik client-side di Mojepict, dari hapus background dengan model AI, encode AVIF lewat WASM, merakit file ICO byte per byte, sampai editor poligon GeoJSON.
 date: 2026-12-03
-thumbnail: /blog/mojepict-olah-gambar-di-browser.svg
+thumbnail: /blog/mojepict-olah-gambar-di-browser.webp
 ---
 
 Mojepict adalah kumpulan tool web yang saya buat dengan Next.js: olah gambar, PDF, konverter, generator, editor peta, dan banyak lagi. Hampir semua pemrosesan file terjadi di browser lewat Web API, Canvas, dan WASM. Pengecualiannya mode opsional "AI Enhanced" di Remove Background dan Image Compressor, yang memakai API pihak ketiga lewat route server.

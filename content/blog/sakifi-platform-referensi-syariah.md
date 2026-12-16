@@ -2,7 +2,7 @@
 title: "Sakifi: Membangun Platform Referensi Keuangan Syariah dengan React"
 description: Struktur Sakifi, mulai dari model data bertipe untuk artikel dan sitasi, pencarian di sisi klien, kalkulator, sampai generator dokumen yang bisa dicetak.
 date: 2026-12-03
-thumbnail: /blog/sakifi-platform-referensi-syariah.svg
+thumbnail: /blog/sakifi-platform-referensi-syariah.webp
 ---
 
 Sakifi adalah platform referensi keuangan syariah: artikel edukasi, panduan transaksi, kalkulator zakat dan faraidh, serta generator dokumen akad. Aplikasinya single-page app dengan React, TypeScript, Vite, React Router, dan Tailwind CSS. Kontennya disimpan sebagai data TypeScript di folder `src/mocks`.

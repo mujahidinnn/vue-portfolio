@@ -2,7 +2,7 @@
 title: "Refresh Token Otomatis dengan Axios Interceptor"
 description: Memperbarui access token saat API membalas 401, lalu mengulang request tanpa mengganggu pengguna.
 date: 2026-12-16
-thumbnail: /blog/refresh-token-otomatis-axios.svg
+thumbnail: /blog/refresh-token-otomatis-axios.webp
 draft: true
 ---
 

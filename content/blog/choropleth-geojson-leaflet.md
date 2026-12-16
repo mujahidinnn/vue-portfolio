@@ -2,7 +2,7 @@
 title: "Choropleth di Leaflet: Mewarnai Wilayah Berdasarkan Data"
 description: Menampilkan GeoJSON di react-leaflet, memberi warna per kelas nilai, tooltip, sorotan saat hover, dan legenda.
 date: 2026-12-16
-thumbnail: /blog/choropleth-geojson-leaflet.svg
+thumbnail: /blog/choropleth-geojson-leaflet.webp
 draft: true
 ---
 

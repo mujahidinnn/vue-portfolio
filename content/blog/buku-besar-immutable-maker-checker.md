@@ -2,7 +2,7 @@
 title: "Buku Besar yang Tidak Bisa Diedit: Immutable Ledger dan Maker-Checker di Postgres"
 description: Cara saya menegakkan jurnal yang tidak bisa diubah, debit = kredit, persetujuan dua orang, dan tutup buku langsung di database Supabase.
 date: 2026-12-01
-thumbnail: /blog/buku-besar-immutable-maker-checker.svg
+thumbnail: /blog/buku-besar-immutable-maker-checker.webp
 ---
 
 Di FinDesk, modul akuntansi yang saya bangun dengan Vue dan Supabase, semua dokumen (faktur, tagihan, pembayaran, penyusutan) bermuara ke satu buku besar. Kalau buku besar itu bisa diubah diam-diam, laporan keuangan tidak bisa dipercaya lagi. Neraca yang "seimbang" setelah seseorang mengedit jurnal lama itu bukan pembukuan, itu kosmetik.
