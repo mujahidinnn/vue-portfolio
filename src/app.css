@@ -195,7 +195,14 @@
     @apply pt-12;
   }
   .prose .copy {
-    @apply absolute top-2 right-2 cursor-pointer rounded-card border border-border bg-background px-3 py-1.5 text-small text-secondary hover:border-accent hover:text-accent;
+    @apply absolute top-2 right-2 cursor-pointer rounded-card border border-border bg-background p-2 text-secondary hover:border-accent hover:text-accent;
+  }
+  .prose .copy .done,
+  .prose .copy.copied .idle {
+    @apply hidden;
+  }
+  .prose .copy.copied .done {
+    @apply block text-accent;
   }
   .prose :where(table) {
     @apply block w-full overflow-x-auto text-base;

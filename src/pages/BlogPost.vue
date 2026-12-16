@@ -33,10 +33,10 @@ async function copy({ target }) {
   if (!button) return;
   try {
     await navigator.clipboard.writeText(button.nextElementSibling.textContent);
-    button.textContent = "Tersalin";
+    button.classList.add("copied");
+    setTimeout(() => button.classList.remove("copied"), 2000);
   } catch {
-    button.textContent = "Gagal";
+    button.title = "Gagal menyalin";
   }
-  setTimeout(() => (button.textContent = "Salin"), 2000);
 }
 </script>
