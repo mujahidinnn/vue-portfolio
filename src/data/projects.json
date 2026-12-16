@@ -2,6 +2,7 @@
   {
     "title": "Muhammadiyah Expo 2022",
     "description": "A comprehensive registration and information portal for the Muhammadiyah Expo Yogyakarta 2022, featuring an intuitive interface for participant registration, exhibitor listings, and event schedule updates. Built to support seamless digital engagement throughout the event.",
+    "impact": "Gave participants and exhibitors one online place to register and follow the event schedule.",
     "systemTags": ["Event Registration"],
     "thumbnail": "/projects/muhammadiyah-expo.avif",
     "role": "Frontend Developer",
@@ -11,6 +12,7 @@
   {
     "title": "Darussalam Turgo",
     "description": "An informative profile website for Darussalam Turgo Islamic Boarding School, designed to highlight its educational programs, orphan empowerment initiatives, and community development activities in Boyolali. Focused on simplicity and spiritual warmth.",
+    "impact": "Gives the boarding school a public face where visitors can learn about its education and orphan empowerment programs.",
     "systemTags": ["Company Profile"],
     "thumbnail": "/projects/darussalam-turgo.avif",
     "role": "Fullstack Developer",
@@ -20,6 +22,7 @@
   {
     "title": "Team Up",
     "description": "A digital matchmaking platform built to connect startup founders with compatible team members and co-founders. Developed in collaboration with the 1000 Digital Startups Yogyakarta 2023 program, it streamlines the talent-matching process for early-stage startups.",
+    "impact": "Helps early-stage founders find compatible team members without relying on chance networking.",
     "systemTags": ["Matchmaking Platform", "Marketplace"],
     "thumbnail": "/projects/team-up.avif",
     "role": "Frontend Developer",
@@ -29,6 +32,7 @@
   {
     "title": "Sandbox Official Website",
     "description": "A modern corporate website for PT Sandbox Indonesia Juara, designed to showcase the company’s innovation-driven approach and digital solutions portfolio. Features a clean layout, responsive design, and dynamic content structure.",
+    "impact": "Presents the company and its digital solutions to prospective clients in one place.",
     "systemTags": ["Company Profile"],
     "thumbnail": "/projects/sandbox.avif",
     "role": "Frontend Developer",
@@ -43,6 +47,7 @@
   {
     "title": "Simpus",
     "description": "A digital information system for managing administrative and service operations within community health centers (Puskesmas). It helps healthcare staff efficiently record, track, and analyze patient and operational data through an intuitive web interface.",
+    "impact": "Helps health center staff record and track patient and operational data in one system.",
     "systemTags": ["HMIS"],
     "thumbnail": "/projects/simpus.avif",
     "role": "Frontend Developer",
@@ -59,6 +64,7 @@
   {
     "title": "Adis",
     "description": "A centralized infrastructure management system that streamlines data tracking and reporting for the Adis project. Developed with a responsive design and robust backend integration for reliable data management.",
+    "impact": "Centralizes infrastructure data, making tracking and reporting more consistent.",
     "systemTags": ["Asset Management", "Server Management"],
     "thumbnail": "/projects/adis.avif",
     "role": "Frontend Developer",
@@ -68,6 +74,7 @@
   {
     "title": "Simpatiku: Admin & Landing Page",
     "description": "An integrated public service management platform for Kutai Timur Regency, combining a modern landing page with a comprehensive admin dashboard for managing regional data and services. Built for scalability and efficiency.",
+    "impact": "Brings regional public services and data management together on one platform for Kutai Timur Regency.",
     "systemTags": ["e-Government", "Public Service", "HRIS"],
     "thumbnail": "/projects/simpatiku.avif",
     "role": "Frontend Developer",
@@ -82,6 +89,7 @@
   {
     "title": "Siap",
     "description": "A web-based land administration information system equipped with geospatial visualization for land parcels and ownership data. Designed to improve transparency and accessibility in land management through interactive map integration.",
+    "impact": "Makes land parcel and ownership data easier to check by showing it on a map.",
     "systemTags": ["WebGIS", "Land Information System"],
     "thumbnail": "/projects/siap.avif",
     "role": "Frontend Developer",
@@ -91,6 +99,7 @@
   {
     "title": "Siperjadin",
     "description": "A government business trip management platform that automates the process of travel authorization, expense reporting, and approval workflows. It streamlines administrative tasks and ensures compliance with internal regulations.",
+    "impact": "Moves business trip authorization, expense reporting and approvals into one automated workflow.",
     "systemTags": ["Travel Management", "Workflow Approval", "PMS"],
     "thumbnail": "/projects/siperjadin.avif",
     "role": "Frontend Developer",
@@ -100,6 +109,7 @@
   {
     "title": "Kanal Tapem",
     "description": "A digital information hub supporting regional governance and administrative transparency. Designed to centralize public information and policy updates under the regional secretariat division.",
+    "impact": "Gives the public a single source for regional governance information and policy updates.",
     "systemTags": ["e-Government", "PMS"],
     "thumbnail": "/projects/kanal-tapem.avif",
     "role": "Frontend Developer",
@@ -109,6 +119,7 @@
   {
     "title": "Disambi: Admin & Self-Service Kiosk",
     "description": "A digital public service ecosystem for Sambirejo Village, Yogyakarta. It features an admin portal and a self-service kiosk interface, empowering citizens to access village services independently and transparently.",
+    "impact": "Lets villagers access village services on their own through a kiosk.",
     "systemTags": [
       "e-Government",
       "Self-Service Kiosk",
@@ -123,6 +134,7 @@
   {
     "title": "Simpan Ternate",
     "description": "A web-based document management and archiving platform for the City of Ternate, designed to support digital transformation and improve accessibility to official records and correspondence.",
+    "impact": "Makes official records and correspondence easier to archive and find.",
     "systemTags": ["Document Management", "e-Archive"],
     "thumbnail": "/projects/simpan.avif",
     "role": "Frontend Developer",
@@ -133,6 +145,7 @@
     "title": "Profitku: Admin & Landing Page",
     "featured": true,
     "description": "An integrated enterprise management solution offering modules for performance evaluation, SWOT analysis, KPI tracking, and organizational analytics. Designed to support companies and institutions in strategic decision-making through data visualization.",
+    "impact": "Brings performance reviews, SWOT analysis and KPI tracking into one dashboard, so organizations can base strategic decisions on visualized data.",
     "systemTags": ["Performance Management", "BI Dashboard", "HRIS", "ERP"],
     "thumbnail": "/projects/profitku.avif",
     "role": "Frontend Developer",
@@ -148,6 +161,7 @@
     "title": "Sifortuna: Admin & Landing Page",
     "featured": true,
     "description": "A national-scale agricultural data and forecasting platform designed for monitoring plant pest and disease (OPT) distribution using geospatial data visualization. Integrates Leaflet, Django, and Google Earth Engine for precision agriculture insights.",
+    "impact": "Puts national pest and disease distribution on a map, supporting earlier and better-targeted crop protection decisions.",
     "systemTags": ["WebGIS", "Agricultural DSS", "CMS"],
     "thumbnail": "/projects/sifortuna.avif",
     "role": "Frontend Developer",
@@ -171,6 +185,7 @@
     "title": "Desa Pintar: Admin & Landing Page",
     "featured": true,
     "description": "A smart village platform that brings digital transformation to local governance through integrated admin tools, citizen services, and geospatial visualization. Developed using modern stacks to ensure scalability and smooth UX.",
+    "impact": "Combines village administration, citizen services and maps in one platform, helping local governments move their daily work online.",
     "systemTags": [
       "Smart Village",
       "e-Government",
@@ -196,6 +211,7 @@
   {
     "title": "Dilan: Admin & Landing Page",
     "description": "A modern digital governance system for villages in Klaten Regency, featuring a modular architecture for regional administration, geospatial visualization, and citizen services, tailored for scalability and local needs.",
+    "impact": "Gives villages in Klaten a shared system for administration, maps and citizen services.",
     "systemTags": ["e-Government", "WebGIS", "Public Service", "CMS"],
     "thumbnail": "/projects/dilan.avif",
     "role": "Frontend Developer",
@@ -219,6 +235,7 @@
     "title": "Broom",
     "featured": true,
     "description": "A management platform for booking and scheduling padel courts, providing an efficient interface for venue owners and players alike. Built with attention to detail and user experience for the growing padel community.",
+    "impact": "Gives players one place to book padel courts and gives venue owners a clear view of their schedules.",
     "systemTags": ["Booking System", "Venue Management", "Payment Integration"],
     "thumbnail": "/projects/broom.avif",
     "role": "Frontend Developer",
@@ -235,6 +252,7 @@
   {
     "title": "Digdaya Masjid NU",
     "description": "A comprehensive landing portal and nationwide directory for Nahdlatul Ulama (NU) mosques across Indonesia. It features a dedicated finder for 'Muktamirin-friendly' mosques tailored for NU congress participants, advanced filtering options for precise location searches, comprehensive mosque profiles containing facility details, management contacts, and routine agendas, as well as an interactive and user-friendly map integration.",
+    "impact": "Helps people, including NU congress participants, find mosques and their facilities across Indonesia.",
     "systemTags": ["Directory Platform", "WebGIS"],
     "thumbnail": "/projects/digdaya-masjid-nu.avif",
     "role": "Frontend Developer",
@@ -254,6 +272,7 @@
   {
     "title": "Jono Instalasi Listrik",
     "description": "A landing page for an electrical installation service covering the Jabodetabek area. It presents a searchable, filterable service catalog, price estimates, work gallery, client testimonials, and FAQ, with WhatsApp consultation as the main call to action. Built as a fast, SEO-friendly static site.",
+    "impact": "Lets customers browse services and price estimates, then start a WhatsApp consultation directly.",
     "systemTags": ["Landing Page", "Company Profile"],
     "thumbnail": "/projects/jono-listrik.avif",
     "role": "Frontend Developer",
@@ -264,6 +283,7 @@
     "title": "Emondadu: Village Dashboard",
     "featured": true,
     "description": "Emondadu (Emonografi Desa Terpadu) is a village planning and budgeting dashboard. It guides each fiscal year from RT profile classification and verification, through RT proposals, deliberation and selection, to the village work plan (RKP Desa), fund disbursement, and progress reporting. Village and RT admins get role-based views, geotagged photo evidence on a map, and an adjustment request flow with approvals.",
+    "impact": "Connects village planning from RT proposals to progress reporting in one traceable flow, with approvals and geotagged photo evidence.",
     "systemTags": ["e-Government", "WebGIS", "Village Planning", "Dashboard"],
     "thumbnail": "/projects/emondadu.avif",
     "role": "Frontend Developer",

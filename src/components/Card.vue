@@ -95,6 +95,11 @@
           <p class="mt-4 max-w-[70ch]">{{ description }}</p>
         </div>
 
+        <div v-if="impact">
+          <h3 class="mb-3 font-semibold text-primary">Impact</h3>
+          <p class="max-w-[70ch] border-l border-accent pl-5">{{ impact }}</p>
+        </div>
+
         <div v-if="story">
           <h3 class="mb-3 font-semibold text-primary">The story</h3>
           <p class="max-w-[70ch] border-l border-accent pl-5">{{ story }}</p>
@@ -143,6 +148,7 @@ const props = defineProps({
   title: String,
   description: String,
   role: String,
+  impact: String,
   story: String,
   systemTags: { type: Array, default: () => [] },
   tech: { type: Array, default: () => [] },

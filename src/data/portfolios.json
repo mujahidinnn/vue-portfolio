@@ -2,6 +2,7 @@
   {
     "title": "Sakifi",
     "description": "Sakifi is a practical and reliable platform that serves as a reference hub for Sharia-compliant financial transactions. It provides curated articles, verified documents, and academic references sourced from Islamic jurisprudence (fiqh muamalah) to help users understand the halal standards of modern contracts. Built with a focus on accessibility, clarity, and trustworthiness, SakiFi aims to bridge the gap between technology and Sharia finance literacy.",
+    "impact": "Gathers Sharia finance references in one place, so people don't have to piece answers together from scattered sources.",
     "story": "Sakifi was born out of my own confusion and difficulty in finding clear, reliable information about Islamic financial rulings, such as how to calculate zakat, determine nisab and haul, or understand contract standards according to Sharia principles. I wanted a single place that consolidates all these essentials, backed by credible references. That desire eventually evolved into a comprehensive digital reference platform for Sharia-compliant transactions.",
     "systemTags": ["Knowledge Base", "Content Platform"],
     "thumbnail": "/portfolios/sakifi-logo.avif",
@@ -12,6 +13,7 @@
     "title": "Mojepict",
     "featured": true,
     "description": "Mojepict is a collection of versatile and user-friendly online tools designed to simplify daily digital workflows. From quick image editing to file conversion, color palette generation, and text utilities, Mojepict combines multiple handy mini-tools in one accessible place. It’s crafted with modern UI/UX principles for seamless and fast performance, making everyday creative tasks effortless and enjoyable.",
+    "impact": "Replaces several ad-heavy single-purpose sites with one fast, ad-free toolbox.",
     "story": "The idea for Mojepict came from my daily experience, both at work and during personal projects, where I often needed simple tools like image editors, converters, or color extractors. Most of the available sites were heavy, cluttered with ads, or required multiple separate tools for small tasks. I decided to build Mojepict as a lightweight, all-in-one toolbox that’s ad-free, fast, and pleasant to use.",
     "systemTags": ["SaaS Toolkit", "Web Utility"],
     "thumbnail": "/portfolios/mojepict.avif",
@@ -26,6 +28,7 @@
   {
     "title": "Randomix",
     "description": "Randomix is a smart and engaging platform that automatically generates balanced and fair teams for games or group activities. Users can input player names with corresponding skill levels (beginner, intermediate, or pro), and the system uses an algorithm to create evenly matched teams. Designed for both casual gamers and sports enthusiasts, Randomix delivers fairness, simplicity, and fun in every draw.",
+    "impact": "Turns manual team splitting into a quick, balanced draw.",
     "story": "Randomix emerged from my own struggles when organizing sports games or friendly matches with friends. Dividing teams fairly based on player skill levels was often messy: teams ended up unbalanced, and the process took too long. I wanted something smarter, that could also generate tournament brackets (who plays who, and who advances next) while being easy to share. That’s how Randomix came to life: as a balance-focused and social-friendly team generator.",
     "systemTags": ["Web Utility", "SaaS Tool"],
     "thumbnail": "/portfolios/randomix-logo.avif",
@@ -41,6 +44,7 @@
   {
     "title": "Voyage Pulse",
     "description": "Voyage Pulse is a lightweight yet powerful analytics dashboard that helps website owners track visitor behavior and engagement. It monitors page visits, outbound clicks, file downloads, and user geolocation with real-time visualization. Designed with a clean interface and powered by Supabase and Node.js, Voyage Pulse brings clarity to analytics by offering actionable insights without the complexity of traditional analytics tools.",
+    "impact": "Shows site owners how visitors use their pages without the complexity of large analytics tools.",
     "story": "Voyage Pulse began as a personal curiosity. I wanted to understand how people interacted with my own projects: which pages they visited, what they clicked, and which features were most used. Instead of relying on large analytics tools, I aimed to create something lightweight, privacy-friendly, and focused on core insights. Voyage Pulse became my way of visualizing engagement data simply, yet meaningfully.",
     "systemTags": ["Analytics Dashboard", "SaaS"],
     "thumbnail": "/portfolios/voyagepulse-logo.avif",
@@ -63,6 +67,7 @@
   {
     "title": "Vistee",
     "description": "Vistee is a modern web-based visual CV builder that empowers users to create stunning, professional resumes in minutes. With live editing, customizable templates, and an intuitive drag-and-drop interface, users can design resumes that reflect their personality and professional identity. Built for freelancers, students, and professionals alike, Vistee focuses on accessibility, speed, and visual appeal, making personal branding effortless.",
+    "impact": "Lets people build a polished CV without aligning layouts by hand.",
     "story": "Vistee was inspired by my own and my friends’ struggles in crafting CVs. We often spent hours finding design inspiration, choosing the right words, and aligning elements manually. I wanted to simplify the process by making it fast yet flexible, with templates that could adapt to anyone’s style. Vistee was born as a smart CV builder that merges speed, beauty, and personalization in one smooth experience.",
     "systemTags": ["SaaS Builder", "Document Builder"],
     "thumbnail": "/portfolios/vistee.avif",
@@ -77,6 +82,7 @@
   {
     "title": "Mojest",
     "description": "Mojest is a streamlined, web-based API testing client designed for developers who need speed and efficiency without the overhead. It allows users to execute HTTP requests, inspect responses, and debug endpoints directly from the browser. With a clean interface and zero-configuration approach, Mojest serves as a lightweight alternative to bulky desktop applications, focusing on the essentials of API interaction.",
+    "impact": "Lets developers test an API straight from the browser, with no install or account.",
     "story": "The idea for Mojest came from my frustration when I needed to test an API endpoint quickly but didn't want to open heavy software or deal with account logins and saved workspaces. I wanted a 'temporary' yet powerful tool, something web-based that doesn't hoard resources or require a setup process. I built Mojest to be that instant solution: just open the site, test your API, and get results immediately without any friction.",
     "systemTags": ["Developer Tool", "SaaS"],
     "thumbnail": "/portfolios/mojest-logo.avif",
@@ -93,6 +99,7 @@
     "title": "Mekar Ayu",
     "featured": true,
     "description": "Mekar Ayu is a private menstrual cycle tracker that keeps every entry on the user's own device: no account, no backend, no data ever leaving the browser. It predicts period, fertile window, and ovulation phases on a simple calendar, while letting users log flow intensity, symptoms, and mood each day. Built-in tools let users back up their data as JSON, generate PDF or Excel reports, or share a quick summary straight to WhatsApp.",
+    "impact": "Lets users track their cycle while health data stays on their own device.",
     "story": "Mekar Ayu came from wanting a cycle-tracking tool that treats personal health data as actually personal, since most apps push everything to the cloud and bury insights behind accounts and ads. I built Mekar Ayu to keep everything local to the device by default, with clear phase predictions and simple daily logging, plus easy export for anyone who wants to share a summary with a doctor or partner.",
     "systemTags": ["Health Tracker", "PWA"],
     "thumbnail": "/portfolios/mekar-ayu.avif",
@@ -108,6 +115,7 @@
     "title": "WorkDesk",
     "featured": true,
     "description": "WorkDesk is an internal daily reporting and HRIS hub that brings a team's whole workday into one place. It covers daily task reports, attendance, leave, overtime and business trip requests, payroll, a shared work calendar, team chat, and master data management, with one-click exports to Excel and PDF. An AI command bar lets users type plain requests to get answers or prepare actions, such as creating tasks, which they confirm before anything is saved. Permissions are enforced in the database with Row Level Security, and the interface is bilingual (English/Indonesian) with light/dark themes.",
+    "impact": "Replaces separate tools for reports, attendance, leave and payroll with one hub for the team's workday.",
     "systemTags": ["HRIS", "Daily Report", "Internal Tool"],
     "thumbnail": "/portfolios/workdesk.avif",
     "tech": [
@@ -129,6 +137,7 @@
     "title": "StockDesk",
     "featured": true,
     "description": "StockDesk is an inventory and warehouse management system for multi-warehouse operations. It provides bin-level WMS, FEFO picking, stock opname, and FIFO/average stock valuation, alongside a dashboard showing stock value, inbound vs outbound trends, and a map of the warehouse network. A read-only AI assistant on the dashboard answers plain-language questions about stock, orders, receipts, transfers and counts using the user's own permissions, and links to the right page without ever changing stock. Reports can be exported to Excel, and the interface supports bilingual use with light/dark themes.",
+    "impact": "Gives multi-warehouse teams one view of stock, its location and its value.",
     "systemTags": ["Inventory Management", "WMS"],
     "thumbnail": "/portfolios/stockdesk.avif",
     "tech": [
@@ -150,6 +159,7 @@
     "title": "FinDesk",
     "featured": true,
     "description": "FinDesk is the finance and accounting module of a small ERP family, running the full cycle from sales invoices and supplier bills to the bank, the tax return, and the financial statements. Every document posts into one immutable general ledger with maker-checker approval, multi-currency, Indonesian VAT and withholding tax, bank reconciliation, fixed assets, and month-end and year-end closing. A dashboard shows cash position, receivables and payables, and a 90-day cash forecast, with a command palette, due-date calendar, and Excel/CSV/PDF export. Rules are enforced in the database with Row Level Security, and the interface is bilingual with light/dark themes.",
+    "impact": "Keeps the whole finance cycle in one ledger, so statements and tax figures come from the same records.",
     "systemTags": ["Accounting", "Finance", "ERP"],
     "thumbnail": "/portfolios/findesk.avif",
     "tech": [
@@ -172,6 +182,7 @@
     "title": "Sopi",
     "featured": true,
     "description": "Sopi is an omnichannel sales system for multi-outlet retail. The online store, in-store POS, and B2B sales team work from one catalog, one stock count, one price logic, and one customer base. It covers shift-based cashiering, quote-to-invoice with credit control, stackable promotions, a loyalty program, and sales commission, with permissions and pricing enforced on the server. The interface is bilingual with light/dark themes.",
+    "impact": "Keeps online, in-store and B2B sales on the same stock and pricing.",
     "systemTags": ["Omnichannel Retail", "POS", "E-Commerce"],
     "thumbnail": "/portfolios/sopi.avif",
     "tech": [
@@ -193,6 +204,7 @@
     "title": "Ruang Materi",
     "featured": true,
     "description": "Ruang Materi is a free learning platform with programming courses in Bahasa Indonesia, built from lecture and training slide decks. Every course is split into chapters to read in the browser, with quizzes that give instant feedback, code exercises run and checked in the browser, spaced-repetition flashcards, and a server-graded final exam. It offers 98 courses across 14 roadmaps, from frontend and backend to networking, cloud, cyber security, and WebGIS, plus a code playground, auto-checked final projects, verifiable certificates, a points system with customizable avatars and shareable public profiles, and works as an installable PWA with offline mode.",
+    "impact": "Makes structured programming courses in Bahasa Indonesia available for free.",
     "systemTags": ["Learning Platform", "LMS", "PWA"],
     "thumbnail": "/portfolios/ruang-materi.avif",
     "tech": [
