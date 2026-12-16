@@ -188,6 +188,15 @@
   .prose :where(pre) {
     @apply overflow-x-auto rounded-card border border-border bg-background p-5 text-sm leading-relaxed text-primary;
   }
+  .prose .code-block {
+    @apply relative;
+  }
+  .prose .code-block pre {
+    @apply pt-12;
+  }
+  .prose .copy {
+    @apply absolute top-2 right-2 cursor-pointer rounded-card border border-border bg-background px-3 py-1.5 text-small text-secondary hover:border-accent hover:text-accent;
+  }
   .prose :where(table) {
     @apply block w-full overflow-x-auto text-base;
   }

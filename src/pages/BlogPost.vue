@@ -16,7 +16,7 @@
     />
 
     <div class="ruler mt-10" aria-hidden="true"></div>
-    <div class="prose mt-10" v-html="post.html"></div>
+    <div class="prose mt-10" v-html="post.html" @click="copy"></div>
   </article>
 </template>
 
@@ -26,4 +26,17 @@ import { formatDate, posts } from "../blog";
 
 const props = defineProps({ slug: { type: String, required: true } });
 const post = posts.find((item) => item.slug === props.slug);
+
+// Satu listener untuk semua tombol salin di dalam v-html
+async function copy({ target }) {
+  const button = target.closest(".copy");
+  if (!button) return;
+  try {
+    await navigator.clipboard.writeText(button.nextElementSibling.textContent);
+    button.textContent = "Tersalin";
+  } catch {
+    button.textContent = "Gagal";
+  }
+  setTimeout(() => (button.textContent = "Salin"), 2000);
+}
 </script>
