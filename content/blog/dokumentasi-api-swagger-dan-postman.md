@@ -11,7 +11,7 @@ Di tutorial ini kita akan membuat API catatan sederhana dengan Express, menulis 
 
 ## Tujuan
 
-Di akhir tutorial kamu punya:
+Di akhir tutorial kamu punya.
 
 - REST API dengan endpoint daftar, detail, tambah, dan hapus
 - halaman dokumentasi interaktif di `/docs`
@@ -26,7 +26,7 @@ Sedikit istilah dulu. **OpenAPI** adalah format standar untuk menjelaskan API. *
 - Postman, unduh dari situs resminya
 - pemahaman dasar JavaScript dan HTTP
 
-## Step 1: Siapkan proyek
+## 1. Siapkan proyek
 
 ```bash
 mkdir api-catatan
@@ -38,11 +38,11 @@ npm install express swagger-ui-express swagger-jsdoc
 
 `type=module` membuat kita bisa memakai `import`. Opsi `--watch` adalah fitur bawaan Node yang menjalankan ulang server setiap file berubah, jadi tidak perlu nodemon.
 
-## Step 2: Buat server dan endpoint
+## 2. Buat server dan endpoint
 
-Kita pisahkan menjadi tiga file: `app.js` untuk endpoint, `docs.js` untuk konfigurasi dokumentasi, dan `server.js` untuk menyalakan server.
+Kita pisahkan menjadi tiga file. `app.js` untuk endpoint, `docs.js` untuk konfigurasi dokumentasi, dan `server.js` untuk menyalakan server.
 
-Inti `app.js` seperti ini:
+Inti `app.js` seperti ini.
 
 ```js
 export const app = express();
@@ -56,7 +56,7 @@ app.get('/catatan', (req, res) => res.json(catatan));
 
 Data disimpan di memori supaya kita fokus ke dokumentasi. Artinya data kembali ke awal setiap server dijalankan ulang.
 
-Endpoint yang mengubah data dilindungi dengan API key sederhana:
+Endpoint yang mengubah data dilindungi dengan API key sederhana.
 
 ```js
 const API_KEY = process.env.API_KEY ?? 'rahasia-lokal';
@@ -71,11 +71,11 @@ function wajibApiKey(req, res, next) {
 
 Nilai `rahasia-lokal` hanya untuk belajar. Di server sungguhan, wajibkan `API_KEY` dari environment variable dan jangan beri nilai default.
 
-Perhatikan status code yang dipakai: 201 saat data dibuat, 204 saat dihapus tanpa isi response, 400 untuk input salah, 401 untuk kunci salah, dan 404 kalau data tidak ada. Dokumentasi yang baik menyebutkan semua kemungkinan ini.
+Perhatikan status code yang dipakai. 201 saat data dibuat, 204 saat dihapus tanpa isi response, 400 untuk input salah, 401 untuk kunci salah, dan 404 kalau data tidak ada. Dokumentasi yang baik menyebutkan semua kemungkinan ini.
 
-## Step 3: Definisikan informasi umum dan schema
+## 3. Definisikan informasi umum dan schema
 
-Buat `docs.js`. Bagian `components.schemas` berisi bentuk data yang dipakai berulang:
+Buat `docs.js`. Bagian `components.schemas` berisi bentuk data yang dipakai berulang.
 
 ```js
 CatatanBaru: {
@@ -92,9 +92,9 @@ Schema `Catatan` adalah `CatatanBaru` ditambah `id`, memakai `allOf`. Dengan beg
 
 Di `securitySchemes` kita daftarkan bahwa API key dikirim lewat header `x-api-key`. Properti `apis: ['./app.js']` memberi tahu swagger-jsdoc file mana yang harus dibaca komentarnya.
 
-## Step 4: Dokumentasikan tiap endpoint
+## 4. Dokumentasikan tiap endpoint
 
-Tulis komentar `@openapi` tepat di atas route. Isinya YAML:
+Tulis komentar `@openapi` tepat di atas route. Isinya YAML.
 
 ```js
 /**
@@ -119,7 +119,7 @@ Tulis komentar `@openapi` tepat di atas route. Isinya YAML:
 
 Ada dua hal yang sering keliru. Pertama, path parameter di OpenAPI ditulis `{id}`, walaupun di Express ditulis `:id`. Kedua, YAML sangat peka terhadap indentasi, gunakan spasi dan konsisten dua spasi.
 
-Untuk endpoint yang butuh API key, tambahkan:
+Untuk endpoint yang butuh API key, tambahkan.
 
 ```yaml
 security:
@@ -128,7 +128,7 @@ security:
 
 Karena komentarnya berada di dekat kode, saat kamu mengubah endpoint, kamu akan langsung melihat dokumentasi yang harus ikut diubah.
 
-## Step 5: Tampilkan Swagger UI
+## 5. Tampilkan Swagger UI
 
 ```js
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(spesifikasi));
@@ -139,26 +139,26 @@ Baris pertama membuat halaman interaktif, baris kedua menyediakan spesifikasi me
 
 Jalankan `npm start`, lalu buka `http://localhost:3000/docs`. Klik tombol **Authorize**, isi `rahasia-lokal`, kemudian pilih `POST /catatan`, klik **Try it out** dan **Execute**. Kamu akan melihat request, perintah curl yang setara, dan response aslinya.
 
-## Step 6: Impor ke Postman
+## 6. Impor ke Postman
 
 Di Postman, klik **Import**, tempel `http://localhost:3000/openapi.json`, lalu pilih untuk membuat collection. Semua endpoint langsung tersedia tanpa diketik satu per satu.
 
-Kemudian buat **Environment** bernama `lokal` dengan dua variabel:
+Kemudian buat **Environment** bernama `lokal` dengan dua variabel.
 
 - `baseUrl` berisi `http://localhost:3000`
 - `apiKey` berisi `rahasia-lokal`
 
 Pilih environment tersebut di pojok kanan atas. Di request, tulis URL sebagai `{{baseUrl}}/catatan`, dan isi header `x-api-key` dengan `{{apiKey}}`. Kalau nanti pindah ke server staging, kamu cukup ganti environment.
 
-## Step 7: Tulis test di Postman
+## 7. Tulis test di Postman
 
-Buat collection baru bernama `Uji Catatan`, lalu dua request. Request pertama `POST {{baseUrl}}/catatan` dengan header API key, lalu pilih **Body**, **raw**, **JSON**, dan isi:
+Buat collection baru bernama `Uji Catatan`, lalu dua request. Request pertama `POST {{baseUrl}}/catatan` dengan header API key, lalu pilih **Body**, **raw**, **JSON**, dan isi.
 
 ```json
 { "judul": "Rapat tim", "isi": "Bahas rilis" }
 ```
 
-Buka tab **Scripts**, bagian **Post-response**, lalu isi:
+Buka tab **Scripts**, bagian **Post-response**, lalu isi.
 
 ```js
 pm.test('Status 201', () => {
@@ -174,7 +174,7 @@ pm.test('Ada id', () => {
 pm.environment.set('catatanId', body.id);
 ```
 
-Baris terakhir menyimpan `id` hasil pembuatan ke environment. Request kedua, `GET {{baseUrl}}/catatan/{{catatanId}}`, bisa memakainya:
+Baris terakhir menyimpan `id` hasil pembuatan ke environment. Request kedua, `GET {{baseUrl}}/catatan/{{catatanId}}`, bisa memakainya.
 
 ```js
 pm.test('Status 200', () => pm.response.to.have.status(200));
@@ -186,9 +186,9 @@ pm.test('Id sama', () => {
 
 Klik **Run** pada collection untuk menjalankan keduanya berurutan.
 
-## Step 8: Jalankan dari terminal dengan Newman
+## 8. Jalankan dari terminal dengan Newman
 
-Ekspor collection (format v2.1) dan environment, simpan sebagai `uji.postman_collection.json` dan `lokal.postman_environment.json`. Saat server masih menyala, jalankan di terminal lain:
+Ekspor collection (format v2.1) dan environment, simpan sebagai `uji.postman_collection.json` dan `lokal.postman_environment.json`. Saat server masih menyala, jalankan di terminal lain.
 
 ```bash
 npx newman run uji.postman_collection.json -e lokal.postman_environment.json

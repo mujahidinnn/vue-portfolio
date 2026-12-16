@@ -7,7 +7,7 @@ thumbnail: /blog/websocket-react-dengan-reconnect.webp
 
 Di tutorial ini kamu akan membuat halaman status armada yang menerima data langsung dari server lewat WebSocket. Saat server mati, halaman menampilkan status terputus, mencoba menyambung ulang dengan jeda yang makin panjang, dan kembali menerima data begitu server hidup, tanpa perlu dimuat ulang.
 
-HTTP biasa bekerja dengan pola tanya-jawab: browser meminta, server menjawab, selesai. Untuk data yang berubah terus, kamu terpaksa bertanya berulang kali. WebSocket membuka satu koneksi dua arah yang tetap hidup, sehingga server bisa mengirim kapan saja. Masalahnya, koneksi itu pasti pernah putus: jaringan seluler berpindah, laptop masuk mode tidur, atau server di-deploy ulang. Bagian itulah yang kita tangani dengan serius.
+HTTP biasa bekerja dengan pola tanya-jawab, yaitu browser meminta, server menjawab, selesai. Untuk data yang berubah terus, kamu terpaksa bertanya berulang kali. WebSocket membuka satu koneksi dua arah yang tetap hidup, sehingga server bisa mengirim kapan saja. Masalahnya, koneksi itu pasti pernah putus, yaitu jaringan seluler berpindah, laptop masuk mode tidur, atau server di-deploy ulang. Bagian itulah yang kita tangani dengan serius.
 
 ## Prasyarat
 
@@ -50,7 +50,7 @@ setInterval(() => {
 console.log("Server WebSocket di ws://localhost:8080");
 ```
 
-Setiap detik server membuat data acak lalu menyiarkannya ke semua klien. `wss.clients` berisi koneksi yang sedang terdaftar, dan pengecekan `readyState` mencegah pengiriman ke koneksi yang sedang menutup. Jalankan di terminal terpisah:
+Setiap detik server membuat data acak lalu menyiarkannya ke semua klien. `wss.clients` berisi koneksi yang sedang terdaftar, dan pengecekan `readyState` mencegah pengiriman ke koneksi yang sedang menutup. Jalankan di terminal terpisah.
 
 ```bash
 node server.js
@@ -72,7 +72,7 @@ Fungsi cleanup wajib ada. Tanpa `ws.close()`, koneksi tetap hidup setelah kompon
 
 ## 4. Tambahkan reconnect dengan jeda bertahap
 
-Kita hanya perlu menyambung ulang di event `close`, karena event itu juga terjadi setelah `error`. Jedanya tidak boleh tetap. Jika ribuan klien mencoba setiap detik, server yang baru hidup langsung kewalahan. Pola yang umum adalah *exponential backoff*: 1 detik, 2, 4, 8, dan seterusnya sampai batas atas.
+Kita hanya perlu menyambung ulang di event `close`, karena event itu juga terjadi setelah `error`. Jedanya tidak boleh tetap. Jika ribuan klien mencoba setiap detik, server yang baru hidup langsung kewalahan. Pola yang umum adalah *exponential backoff*. 1 detik, 2, 4, 8, dan seterusnya sampai batas atas.
 
 ```ts
 const jeda = Math.min(1000 * 2 ** percobaan, 30_000);
@@ -84,7 +84,7 @@ Tambahan acak di akhir disebut *jitter*. Tujuannya agar klien yang putus bersama
 
 ## 5. Bungkus menjadi hook
 
-Buat file `src/useSocket.ts`:
+Buat file `src/useSocket.ts`.
 
 ```ts
 import { useEffect, useRef, useState } from "react";
@@ -152,7 +152,7 @@ Perlu diingat, `as` atau generic `T` tidak memeriksa isi data saat runtime. Jika
 
 ## 6. Tampilkan datanya
 
-Ganti isi `src/App.tsx`:
+Ganti isi `src/App.tsx`.
 
 ```tsx
 import { useState } from "react";
@@ -196,7 +196,7 @@ Data disimpan sebagai objek berdasarkan `id`, jadi pembaruan menimpa entri lama 
 npm run dev
 ```
 
-Buka aplikasi dan DevTools pada tab Network, lalu saring jenis **WS** untuk melihat pesan yang masuk. Matikan server dengan `Ctrl+C`: status menjadi "terputus" dan percobaan sambung muncul dengan jarak yang makin jauh. Hidupkan lagi server, lalu tunggu sampai status kembali "tersambung".
+Buka aplikasi dan DevTools pada tab Network, lalu saring jenis **WS** untuk melihat pesan yang masuk. Matikan server dengan `Ctrl+C`. Status menjadi "terputus" dan percobaan sambung muncul dengan jarak yang makin jauh. Hidupkan lagi server, lalu tunggu sampai status kembali "tersambung".
 
 ## Error yang sering muncul
 
@@ -218,8 +218,8 @@ Koneksi realtime yang layak pakai membutuhkan lebih dari `new WebSocket`. Kamu m
 
 ## Referensi
 
-- [MDN: WebSocket API](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
-- [MDN: Server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)
-- [React: useEffect](https://react.dev/reference/react/useEffect)
-- [React: StrictMode](https://react.dev/reference/react/StrictMode)
+- [MDN, WebSocket API](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
+- [MDN, Server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)
+- [React, useEffect](https://react.dev/reference/react/useEffect)
+- [React, StrictMode](https://react.dev/reference/react/StrictMode)
 - [ws di GitHub](https://github.com/websockets/ws)

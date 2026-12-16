@@ -1,5 +1,5 @@
 ---
-title: "Grafik di React dengan ApexCharts: Konfigurasi yang Sering Dipakai"
+title: "Grafik di React dengan ApexCharts, Konfigurasi yang Sering Dipakai"
 description: Memasang react-apexcharts, menyusun options dan series, serta menangani data kosong dan layar kecil.
 date: 2026-12-16
 thumbnail: /blog/grafik-apexcharts-di-react.webp
@@ -9,7 +9,7 @@ Angka di dashboard lebih mudah dipahami kalau digambarkan. ApexCharts menyediaka
 
 ## Apa yang akan dibuat
 
-Satu halaman berisi:
+Satu halaman berisi hal berikut.
 
 - diagram donat untuk komposisi per kategori;
 - diagram batang horizontal untuk perbandingan;
@@ -36,7 +36,7 @@ npm i apexcharts react-apexcharts
 
 `apexcharts` adalah mesin grafiknya, sementara `react-apexcharts` adalah pembungkus React. Keduanya harus dipasang.
 
-Ganti isi `src/index.css`:
+Ganti isi `src/index.css`.
 
 ```css
 body { margin: 0; padding: 16px; font-family: sans-serif; }
@@ -49,7 +49,7 @@ body { margin: 0; padding: 16px; font-family: sans-serif; }
 
 `min-width: 0` mencegah grafik mendorong kolom grid melebar melebihi layar.
 
-## Langkah 1: Siapkan data
+## 1. Siapkan data
 
 ```ts
 type Item = { nama: string; jumlah: number };
@@ -66,7 +66,7 @@ const DATA: Record<string, Item[]> = {
 
 Ini data contoh. Periode kedua sengaja kosong agar kamu bisa menguji kondisi tanpa data. Simpan data dalam bentuk yang alami, yaitu daftar objek, lalu ubah ke bentuk yang diminta grafik saat akan ditampilkan.
 
-## Langkah 2: Diagram donat
+## 2. Diagram donat
 
 ```tsx
 <Chart
@@ -82,7 +82,7 @@ Ini data contoh. Periode kedua sengaja kosong agar kamu bisa menguji kondisi tan
 
 Pada pie dan donat, `series` adalah array angka biasa dan nama tiap potongan ada di `labels`. Urutan keduanya harus sama, itulah sebabnya keduanya diturunkan dari array yang sama. Donat cocok untuk menunjukkan bagian dari keseluruhan dengan sedikit kategori. Kalau kategorinya lebih dari lima atau enam, potongannya sulit dibandingkan.
 
-## Langkah 3: Diagram batang
+## 3. Diagram batang
 
 ```tsx
 <Chart
@@ -99,7 +99,7 @@ Pada pie dan donat, `series` adalah array angka biasa dan nama tiap potongan ada
 
 Berbeda dengan donat, `series` pada bar berbentuk array objek, dan tiap objek adalah satu kelompok data. Nama kategori diletakkan di `xaxis.categories`, termasuk saat batangnya horizontal. Batang horizontal lebih enak dibaca ketika nama kategorinya panjang.
 
-## Langkah 4: Format angka
+## 4. Format angka
 
 ```ts
 const format = (n: number) => n.toLocaleString("id-ID");
@@ -111,15 +111,15 @@ const options = {
 
 `formatter` dipanggil setiap kali ApexCharts akan menampilkan nilai. `toLocaleString("id-ID")` memberi pemisah ribuan sesuai kebiasaan Indonesia, tanpa pustaka tambahan. Untuk rupiah, pakai `Intl.NumberFormat` dengan `style: "currency"` dan `currency: "IDR"`.
 
-## Langkah 5: Tangani data kosong
+## 5. Tangani data kosong
 
 ```tsx
 if (!data.some((d) => d.jumlah > 0)) return <p>Belum ada data.</p>;
 ```
 
-Donat dengan `series` kosong atau semuanya nol hanya menghasilkan ruang kosong yang terlihat seperti bug. Pesan yang jelas lebih membantu. Untuk data dari server, bedakan juga tiga keadaan: sedang memuat, gagal, dan memang kosong.
+Donat dengan `series` kosong atau semuanya nol hanya menghasilkan ruang kosong yang terlihat seperti bug. Pesan yang jelas lebih membantu. Untuk data dari server, bedakan juga tiga keadaan, yaitu sedang memuat, gagal, dan memang kosong.
 
-## Langkah 6: Sesuaikan untuk layar kecil
+## 6. Sesuaikan untuk layar kecil
 
 ```ts
 responsive: [{ breakpoint: 640, options: { chart: { height: 260 } } }]
@@ -129,7 +129,7 @@ Lebar grafik mengikuti container secara otomatis. Opsi `responsive` menimpa seba
 
 ## Komponen lengkap
 
-Isi `src/App.tsx`:
+Isi `src/App.tsx`.
 
 ```tsx
 import { useMemo, useState } from "react";
@@ -220,9 +220,9 @@ Pisahkan angka ke `series` dan tampilan ke `options`, pilih bentuk grafik sesuai
 
 ## Referensi
 
-- [ApexCharts: React](https://apexcharts.com/docs/react-charts/)
-- [ApexCharts: opsi chart](https://apexcharts.com/docs/options/chart/)
-- [ApexCharts: opsi xaxis](https://apexcharts.com/docs/options/xaxis/)
+- [ApexCharts, React](https://apexcharts.com/docs/react-charts/)
+- [ApexCharts, opsi chart](https://apexcharts.com/docs/options/chart/)
+- [ApexCharts, opsi xaxis](https://apexcharts.com/docs/options/xaxis/)
 - [react-apexcharts di GitHub](https://github.com/apexcharts/react-apexcharts)
-- [MDN: Intl.NumberFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat)
-- [React: useMemo](https://react.dev/reference/react/useMemo)
+- [MDN, Intl.NumberFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat)
+- [React, useMemo](https://react.dev/reference/react/useMemo)

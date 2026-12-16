@@ -1,13 +1,13 @@
 ---
-title: "Perjalanan Saya sebagai Frontend Developer: dari Pondok sampai Proyek Pemerintah"
+title: "Perjalanan Saya sebagai Frontend Developer, dari Pondok sampai Proyek Pemerintah"
 description: Rangkuman jalur saya, mulai dari pendidikan, Team Up di 1000 Startup Digital, mentoring di Pondok IT, sampai proyek klien dan pemerintah.
 date: 2026-12-03
 thumbnail: /blog/perjalanan-frontend-developer.webp
 ---
 
-Tulisan ini rangkuman jalur saya sampai sekarang: sekolah di mana, pernah terlibat di apa, dan proyek apa saja yang pernah saya kerjakan.
+Tulisan ini rangkuman jalur saya sampai sekarang, yaitu sekolah di mana, pernah terlibat di apa, dan proyek apa saja yang pernah saya kerjakan.
 
-## Pendidikan: pondok, lalu web engineering
+## Pendidikan, pondok, lalu web engineering
 
 Dari Juli 2017 sampai Juni 2021 saya menempuh pendidikan setara SMA di PPTQ Imam An Nawawi, Tegal, dengan fokus studi Islam. Kurikulum nasional berjalan berdampingan dengan disiplin kehidupan pondok. Lingkungan yang terstruktur dan komunal itu membentuk cara berpikir analitis, manajemen waktu, ketahanan, dan pemecahan masalah lewat kolaborasi sehari-hari.
 
@@ -19,7 +19,7 @@ Sejak Juli 2026 saya kuliah S1 Sistem Informasi di Universitas Terbuka. Materiny
 
 Dari November 2022 sampai Maret 2023 saya menjadi Frontend Web Developer di 1000 StartUp Digital x Universitas Gadjah Mada. Di sana saya ikut membangun dan meluncurkan Team Up, platform inkubator untuk startup kampus, dalam tim yang bekerja secara agile.
 
-Bagian pekerjaannya: mengubah desain mockup menjadi antarmuka yang responsif dan interaktif, serta mengerjakan integrasi API dan alur onboarding.
+Bagian pekerjaannya. Mengubah desain mockup menjadi antarmuka yang responsif dan interaktif, serta mengerjakan integrasi API dan alur onboarding.
 
 Team Up sendiri adalah platform *matchmaking* yang mempertemukan founder startup dengan calon anggota tim dan co-founder yang cocok. Stack proyeknya React, Laravel, JavaScript, dan Tailwind CSS.
 
@@ -31,7 +31,7 @@ Tugasnya menyusun jalur belajar yang terstruktur, me-review kode peserta, dan me
 
 ## Sandbox Indonesia Juara
 
-Sejak Maret 2023 sampai sekarang saya bekerja sebagai Frontend Web Developer di Sandbox Indonesia Juara, Klaten. Pekerjaannya mencakup platform web enterprise untuk klien pemerintah dan bisnis: dashboard admin, portal manajemen, dan sistem WebGIS skala nasional seperti [Sifortuna](https://sifortuna.tanamanpangan.pertanian.go.id).
+Sejak Maret 2023 sampai sekarang saya bekerja sebagai Frontend Web Developer di Sandbox Indonesia Juara, Klaten. Pekerjaannya mencakup platform web enterprise untuk klien pemerintah dan bisnis, yaitu dashboard admin, portal manajemen, dan sistem WebGIS skala nasional seperti [Sifortuna](https://sifortuna.tanamanpangan.pertanian.go.id).
 
 Teknologi utamanya React dan Next.js, dengan tabel data lanjutan, grafik interaktif, dan ekspor ke berbagai format. Selain itu ada company profile dan landing page yang SEO-friendly, dengan perhatian ke performa dan detail UI.
 

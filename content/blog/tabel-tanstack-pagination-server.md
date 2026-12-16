@@ -1,13 +1,13 @@
 ---
-title: "Tabel dengan TanStack Table: Sorting, Pencarian, dan Pagination dari Server"
+title: "Tabel dengan TanStack Table, Sorting, Pencarian, dan Pagination dari Server"
 description: Menyusun tabel dashboard yang datanya dipaginasi server, dengan pencarian yang ditunda dan state yang mudah diikuti.
 date: 2026-12-16
 thumbnail: /blog/tabel-tanstack-pagination-server.webp
 ---
 
-Tabel dashboard yang berisi ribuan baris tidak sebaiknya dikirim sekaligus ke browser. Server yang memotong halaman, mengurutkan, dan mencari, lalu browser hanya menerima baris yang tampil. Tantangannya ada di frontend: nomor halaman, arah urutan, kata kunci, status memuat, dan respons yang datang tidak berurutan harus tetap sinkron.
+Tabel dashboard yang berisi ribuan baris tidak sebaiknya dikirim sekaligus ke browser. Server yang memotong halaman, mengurutkan, dan mencari, lalu browser hanya menerima baris yang tampil. Tantangannya ada di frontend, yaitu nomor halaman, arah urutan, kata kunci, status memuat, dan respons yang datang tidak berurutan harus tetap sinkron.
 
-Di tutorial ini kamu akan membuat tabel produk dengan TanStack Table v9: sorting dari server, pencarian yang ditunda, dan pagination. TanStack Table bersifat *headless*, artinya ia mengurus state dan model baris tanpa membawa tampilan. Markup sepenuhnya milik kamu.
+Di tutorial ini kamu akan membuat tabel produk dengan TanStack Table v9, yaitu sorting dari server, pencarian yang ditunda, dan pagination. TanStack Table bersifat *headless*, artinya ia mengurus state dan model baris tanpa membawa tampilan. Markup sepenuhnya milik kamu.
 
 ## Prasyarat
 
@@ -31,7 +31,7 @@ Perintah di atas membuat proyek React dengan TypeScript dan memasang adapter Rea
 
 ## 2. Buat "server" tiruan
 
-Supaya bisa diikuti tanpa backend, kita tulis fungsi yang berperilaku seperti API: menerima parameter, menunggu sebentar, lalu mengembalikan satu halaman dan jumlah total.
+Supaya bisa diikuti tanpa backend, kita tulis fungsi yang berperilaku seperti API, yaitu menerima parameter, menunggu sebentar, lalu mengembalikan satu halaman dan jumlah total.
 
 ```ts
 // src/api.ts
@@ -70,7 +70,7 @@ export async function ambilProduk(
 }
 ```
 
-Urutan operasinya penting dan sama dengan query database: saring dulu, urutkan, baru potong halaman. `total` dihitung setelah penyaringan tetapi sebelum pemotongan, karena angka itulah yang menentukan jumlah halaman. Di API sungguhan, batasi juga `pageSize` dan izinkan hanya nama kolom tertentu untuk diurutkan.
+Urutan operasinya penting dan sama dengan query database, yaitu saring dulu, urutkan, baru potong halaman. `total` dihitung setelah penyaringan tetapi sebelum pemotongan, karena angka itulah yang menentukan jumlah halaman. Di API sungguhan, batasi juga `pageSize` dan izinkan hanya nama kolom tertentu untuk diurutkan.
 
 ## 3. Daftarkan fitur dan kolom
 
@@ -341,11 +341,11 @@ Coba ketik `01` di kotak pencarian, urutkan berdasarkan stok, lalu pindah halama
 
 ## Ringkasan
 
-Kuncinya ada pada pembagian tugas: server mencari, mengurutkan, dan memotong; React memegang parameternya; TanStack Table menerjemahkan state itu menjadi header, baris, dan navigasi. Tambahkan debounce, pembatalan request, dan reset halaman, maka tabelmu berperilaku wajar. Untuk data yang hanya ratusan baris, kamu boleh melewati mode manual dan memakai fitur sorting serta pagination di browser.
+Kuncinya ada pada pembagian tugas, yaitu server mencari, mengurutkan, dan memotong; React memegang parameternya; TanStack Table menerjemahkan state itu menjadi header, baris, dan navigasi. Tambahkan debounce, pembatalan request, dan reset halaman, maka tabelmu berperilaku wajar. Untuk data yang hanya ratusan baris, kamu boleh melewati mode manual dan memakai fitur sorting serta pagination di browser.
 
 ## Referensi
 
-- [TanStack Table: dokumentasi](https://tanstack.com/table/latest/docs/introduction)
-- [MDN: AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController)
-- [React: useEffect](https://react.dev/reference/react/useEffect)
-- [Vite: Getting Started](https://vite.dev/guide/)
+- [TanStack Table, dokumentasi](https://tanstack.com/table/latest/docs/introduction)
+- [MDN, AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController)
+- [React, useEffect](https://react.dev/reference/react/useEffect)
+- [Vite, Getting Started](https://vite.dev/guide/)

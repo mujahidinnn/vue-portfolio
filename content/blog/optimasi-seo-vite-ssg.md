@@ -1,5 +1,5 @@
 ---
-title: "Optimasi SEO untuk Situs Vue: Dari SPA ke Halaman Statis"
+title: "Optimasi SEO untuk Situs Vue, Dari SPA ke Halaman Statis"
 description: Prerender dengan vite-ssg, title dan canonical per halaman, sitemap, data pratinjau sosial, dan gambar yang tidak menggeser layout.
 date: 2026-12-16
 thumbnail: /blog/optimasi-seo-vite-ssg.webp
@@ -7,7 +7,7 @@ thumbnail: /blog/optimasi-seo-vite-ssg.webp
 
 Di tutorial ini kamu akan membangun situs Vue kecil berisi beranda, halaman tentang, dan beberapa artikel. Setiap rute menjadi file HTML lengkap saat build, punya title, description, canonical, serta data pratinjau sendiri, dan situsnya memiliki `sitemap.xml` yang dibuat otomatis.
 
-SPA biasa mengirim HTML yang hampir kosong: hanya sebuah `<div id="app">`. Mesin pencari bisa menjalankan JavaScript, tetapi prosesnya tambahan, dan banyak layanan pratinjau tautan tidak menjalankannya sama sekali. *Static Site Generation* (SSG) merender halaman saat build, sehingga isi sudah ada di HTML sejak awal. Portofolio ini memakai pendekatan tersebut dengan `vite-ssg`.
+SPA biasa mengirim HTML yang hampir kosong. Hanya sebuah `<div id="app">`. Mesin pencari bisa menjalankan JavaScript, tetapi prosesnya tambahan, dan banyak layanan pratinjau tautan tidak menjalankannya sama sekali. *Static Site Generation* (SSG) merender halaman saat build, sehingga isi sudah ada di HTML sejak awal. Portofolio ini memakai pendekatan tersebut dengan `vite-ssg`.
 
 ## Prasyarat
 
@@ -25,7 +25,7 @@ npm install vue-router@4
 npm install -D vite-ssg
 ```
 
-Lalu ganti script build di `package.json`:
+Lalu ganti script build di `package.json`.
 
 ```json
 "build": "vue-tsc -b && vite-ssg build"
@@ -35,7 +35,7 @@ Lalu ganti script build di `package.json`:
 
 ## 2. Satu sumber data untuk konten dan SEO
 
-Buat `src/seo.ts`:
+Buat `src/seo.ts`.
 
 ```ts
 export const origin = "https://contoh.com";
@@ -61,7 +61,7 @@ Daftar ini dipakai untuk halaman, metadata, dan sitemap, sehingga artikel baru t
 
 ## 3. Buat halaman
 
-Buat `src/pages/Beranda.vue`:
+Buat `src/pages/Beranda.vue`.
 
 ```vue
 <script setup lang="ts">
@@ -78,7 +78,7 @@ import { artikel } from "../seo";
 </template>
 ```
 
-`src/pages/Tentang.vue`:
+`src/pages/Tentang.vue`.
 
 ```vue
 <template>
@@ -87,7 +87,7 @@ import { artikel } from "../seo";
 </template>
 ```
 
-`src/pages/Artikel.vue`:
+`src/pages/Artikel.vue`.
 
 ```vue
 <script setup lang="ts">
@@ -112,7 +112,7 @@ Setiap halaman punya tepat satu `h1`, dan navigasi memakai `RouterLink` yang men
 
 ## 4. Ganti titik masuk dengan ViteSSG
 
-Ganti `src/App.vue`:
+Ganti `src/App.vue`.
 
 ```vue
 <template>
@@ -126,7 +126,7 @@ Ganti `src/App.vue`:
 </template>
 ```
 
-Lalu `src/main.ts`:
+Lalu `src/main.ts`.
 
 ```ts
 import { ViteSSG } from "vite-ssg";
@@ -160,7 +160,7 @@ export const createApp = ViteSSG(App, { routes }, ({ router, isClient }) => {
 
 ## 5. Siapkan template HTML
 
-Ganti `index.html`:
+Ganti `index.html`.
 
 ```html
 <!doctype html>
@@ -188,7 +188,7 @@ Tag Open Graph dipakai WhatsApp, LinkedIn, dan layanan lain untuk membuat pratin
 
 ## 6. Isi metadata dan buat sitemap saat build
 
-Ini versi lengkap `vite.config.ts`:
+Ini versi lengkap `vite.config.ts`.
 
 ```ts
 import { writeFileSync } from "node:fs";
@@ -240,9 +240,9 @@ export default defineConfig({
 });
 ```
 
-`includedRoutes` penting karena `vite-ssg` tidak bisa menebak isi `:slug`; kita memberinya daftar rute konkret. `dirStyle: "nested"` menghasilkan `tentang/index.html`, yang dilayani rapi oleh kebanyakan hosting statis. `onPageRendered` mengisi metadata dan menambahkan canonical. `vite-ssg` mengelola `<head>` dengan Unhead, yang memasang `lang="en"` secara bawaan, sehingga bahasanya dikembalikan ke `id` di sini. Karena alasan serupa, tag meta di `index.html` diberi isi sementara: tag dengan `content` kosong dibuang saat render. Semua nilai di-escape agar tanda kutip di judul tidak merusak HTML. Tag canonical memberi tahu mesin pencari alamat utama sebuah halaman.
+`includedRoutes` penting karena `vite-ssg` tidak bisa menebak isi `:slug`; kita memberinya daftar rute konkret. `dirStyle: "nested"` menghasilkan `tentang/index.html`, yang dilayani rapi oleh kebanyakan hosting statis. `onPageRendered` mengisi metadata dan menambahkan canonical. `vite-ssg` mengelola `<head>` dengan Unhead, yang memasang `lang="en"` secara bawaan, sehingga bahasanya dikembalikan ke `id` di sini. Karena alasan serupa, tag meta di `index.html` diberi isi sementara. Tag dengan `content` kosong dibuang saat render. Semua nilai di-escape agar tanda kutip di judul tidak merusak HTML. Tag canonical memberi tahu mesin pencari alamat utama sebuah halaman.
 
-Tambahkan `public/robots.txt`:
+Tambahkan `public/robots.txt`.
 
 ```text
 User-agent: *
@@ -287,7 +287,7 @@ Prerender membuat konten tersedia di HTML, satu daftar data menjaga halaman, met
 ## Referensi
 
 - [vite-ssg di GitHub](https://github.com/antfu-collective/vite-ssg)
-- [Vue: Server-Side Rendering](https://vuejs.org/guide/scaling-up/ssr.html)
-- [Google Search Central: JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
-- [Google Search Central: Sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview)
+- [Vue, Server-Side Rendering](https://vuejs.org/guide/scaling-up/ssr.html)
+- [Google Search Central, JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+- [Google Search Central, Sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview)
 - [The Open Graph protocol](https://ogp.me/)

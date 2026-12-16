@@ -5,7 +5,7 @@ date: 2026-12-16
 thumbnail: /blog/figma-ke-kode-tailwind.webp
 ---
 
-Menerjemahkan desain Figma menjadi kode sering terasa seperti menebak: jaraknya berapa, warnanya yang mana, di layar kecil jadi bagaimana. Hasilnya mirip, tetapi ada saja yang meleset.
+Menerjemahkan desain Figma menjadi kode sering terasa seperti menebak, yaitu jaraknya berapa, warnanya yang mana, di layar kecil jadi bagaimana. Hasilnya mirip, tetapi ada saja yang meleset.
 
 Kuncinya adalah membaca desain secara sistematis. Di tutorial ini kita akan membuat desain kartu kelas sederhana di Figma, lalu mengubahnya menjadi halaman dengan Tailwind CSS v4, satu keputusan desain demi satu.
 
@@ -23,9 +23,9 @@ Kuncinya adalah membaca desain secara sistematis. Di tutorial ini kita akan memb
 - editor kode, disarankan dengan ekstensi Tailwind CSS IntelliSense
 - dasar HTML dan CSS
 
-## Step 1: Buat desain di Figma
+## 1. Buat desain di Figma
 
-Kalau kamu sudah punya desain dari desainer, langsung lompat ke Step 2. Untuk latihan, buat file baru dan susun ini:
+Kalau kamu sudah punya desain dari desainer, langsung lompat ke Step 2. Untuk latihan, buat file baru dan susun ini.
 
 1. Tekan `F`, buat frame selebar 360 untuk kartu. Beri nama `Kartu Kelas`.
 2. Tekan `Shift + A` untuk mengaktifkan auto layout arah vertikal.
@@ -33,7 +33,7 @@ Kalau kamu sudah punya desain dari desainer, langsung lompat ke Step 2. Untuk la
 4. Di bawahnya, buat frame auto layout vertikal dengan padding 24 dan gap 12.
 5. Isi dengan label "Pemula", judul, deskripsi, lalu baris berisi harga dan tombol "Daftar".
 
-Pakai nilai berikut supaya hasilnya konsisten:
+Pakai nilai berikut supaya hasilnya konsisten.
 
 | Elemen | Nilai |
 | --- | --- |
@@ -45,22 +45,22 @@ Pakai nilai berikut supaya hasilnya konsisten:
 | Latar halaman | #F1F5F9 |
 | Padding tombol | 16 horizontal, 8 vertikal |
 
-## Step 2: Baca desainnya
+## 2. Baca desainnya
 
 Sebelum menulis kode, klik setiap layer dan perhatikan panel kanan. Kalau kamu punya akses Dev Mode, informasinya lebih lengkap, tetapi panel desain biasa sudah cukup untuk kebutuhan kita.
 
-Catat empat hal:
+Catat empat hal.
 
 - **Warna** yang berulang
-- **Tipografi**: font, ukuran, ketebalan, line height
-- **Jarak**: padding dan gap dari auto layout
-- **Perilaku ukuran**: apakah sebuah elemen Hug, Fill, atau Fixed
+- **Tipografi**, yaitu font, ukuran, ketebalan, line height
+- **Jarak**. Padding dan gap dari auto layout
+- **Perilaku ukuran**, yaitu apakah sebuah elemen Hug, Fill, atau Fixed
 
 Tahan tombol `Alt` (atau `Option` di Mac) sambil mengarahkan kursor ke elemen lain untuk melihat jarak di antara keduanya.
 
 Perilaku ukuran paling sering dilewatkan. **Hug** berarti mengikuti isi, padanannya adalah perilaku default elemen. **Fill** berarti mengisi ruang tersisa, padanannya `w-full` atau `flex-1`. **Fixed** berarti ukurannya tetap, tetapi di web hati-hati memakainya. Kartu selebar 360 lebih baik dibiarkan mengikuti kolom grid, supaya tidak meluber di layar sempit.
 
-## Step 3: Pasang Tailwind CSS v4
+## 3. Pasang Tailwind CSS v4
 
 ```bash
 mkdir kartu-kelas
@@ -71,7 +71,7 @@ npm install -D vite tailwindcss @tailwindcss/vite
 mkdir src
 ```
 
-Buat `vite.config.js`:
+Buat `vite.config.js`.
 
 ```js
 import { defineConfig } from 'vite';
@@ -84,9 +84,9 @@ export default defineConfig({
 
 Di Tailwind v4 kamu tidak perlu lagi `tailwind.config.js` maupun konfigurasi PostCSS untuk kasus seperti ini. Cukup plugin Vite dan satu baris `@import 'tailwindcss'` di CSS. Tailwind akan memindai file proyek dan hanya menghasilkan class yang benar-benar dipakai.
 
-## Step 4: Pindahkan warna dan font menjadi token
+## 4. Pindahkan warna dan font menjadi token
 
-Buat `src/style.css`:
+Buat `src/style.css`.
 
 ```css
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
@@ -108,9 +108,9 @@ Setiap variabel di dalam `@theme` otomatis menghasilkan utility. `--color-utama`
 
 Beri nama token berdasarkan perannya, bukan nilainya. Kalau besok warna utama berubah menjadi hijau, kamu cukup mengubah satu baris, dan nama `utama` tetap masuk akal. Kalau desainer memakai Variables atau Styles di Figma, samakan namanya supaya kalian bicara dengan bahasa yang sama.
 
-## Step 5: Pahami skala jarak
+## 5. Pahami skala jarak
 
-Di Tailwind, satu unit jarak sama dengan `0.25rem`, atau 4px pada pengaturan browser default. Jadi nilai dari Figma tinggal dibagi empat:
+Di Tailwind, satu unit jarak sama dengan `0.25rem`, atau 4px pada pengaturan browser default. Jadi nilai dari Figma tinggal dibagi empat.
 
 | Figma | Tailwind |
 | --- | --- |
@@ -124,9 +124,9 @@ Di Tailwind, satu unit jarak sama dengan `0.25rem`, atau 4px pada pengaturan bro
 
 Kalau ada nilai aneh seperti 23 atau 13, tanyakan dulu ke desainer. Sering kali itu hanya pergeseran tidak sengaja. Sintaks `p-[23px]` tersedia, tetapi pakai hanya kalau nilainya memang disengaja.
 
-## Step 6: Terjemahkan auto layout
+## 6. Terjemahkan auto layout
 
-Aturan padanannya sederhana:
+Aturan padanannya sederhana.
 
 | Figma | CSS / Tailwind |
 | --- | --- |
@@ -137,7 +137,7 @@ Aturan padanannya sederhana:
 | Jarak otomatis antar item | `justify-between` |
 | Rata tengah | `items-center` |
 
-Jadi badan kartu menjadi:
+Berikut badan kartunya.
 
 ```html
 <div class="flex flex-1 flex-col gap-3 p-6">
@@ -145,7 +145,7 @@ Jadi badan kartu menjadi:
 
 Label "Pemula" bersifat Hug. Di dalam flex kolom, anak akan melebar secara default, maka kita tambahkan `self-start` supaya lebarnya mengikuti teks. Baris harga memakai `mt-auto` agar selalu menempel di bawah, sehingga beberapa kartu dengan panjang deskripsi berbeda tetap sejajar.
 
-## Step 7: Gambar dan tipografi
+## 7. Gambar dan tipografi
 
 ```html
 <img
@@ -159,11 +159,11 @@ Label "Pemula" bersifat Hug. Di dalam flex kolom, anak akan melebar secara defau
 
 `aspect-video` menjaga rasio 16:9, dan `object-cover` memotong gambar tanpa membuatnya gepeng. Atribut `width` dan `height` membantu browser menyiapkan ruang sehingga layout tidak meloncat saat gambar selesai dimuat. Kita ambil gambar dua kali lebar desain agar tetap tajam di layar beresolusi tinggi.
 
-Gunakan tag sesuai maknanya: `article` untuk kartu, `h2` untuk judul, dan `a` untuk tombol yang membawa pengguna ke halaman lain.
+Gunakan tag sesuai maknanya. `article` untuk kartu, `h2` untuk judul, dan `a` untuk tombol yang membawa pengguna ke halaman lain.
 
-## Step 8: State dan responsif
+## 8. State dan responsif
 
-Desain statis jarang menunjukkan semua keadaan. Tanyakan atau tentukan sendiri hover, fokus, dan disabled. Untuk tombol kita:
+Desain statis jarang menunjukkan semua keadaan. Tanyakan atau tentukan sendiri hover, fokus, dan disabled. Untuk tombol kita.
 
 ```html
 class="rounded-lg bg-utama px-4 py-2 text-sm font-semibold text-white transition-colors
@@ -173,7 +173,7 @@ class="rounded-lg bg-utama px-4 py-2 text-sm font-semibold text-white transition
 
 `focus-visible` memberi garis fokus untuk pengguna keyboard tanpa mengganggu pengguna mouse.
 
-Untuk responsif, Tailwind memakai pendekatan mobile first. Class tanpa prefix berlaku di semua ukuran, sedangkan prefix berlaku dari lebar tertentu ke atas:
+Untuk responsif, Tailwind memakai pendekatan mobile first. Class tanpa prefix berlaku di semua ukuran, sedangkan prefix berlaku dari lebar tertentu ke atas.
 
 ```html
 <main class="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -181,13 +181,13 @@ Untuk responsif, Tailwind memakai pendekatan mobile first. Class tanpa prefix be
 
 Satu kolom di ponsel, dua kolom mulai 768px, dan tiga kolom mulai 1024px.
 
-## Step 9: Bandingkan hasilnya
+## 9. Bandingkan hasilnya
 
-Jalankan `npm run dev`, buka alamat yang muncul, lalu gandakan blok `article` tiga kali. Ekspor frame dari Figma sebagai PNG dan letakkan berdampingan dengan browser. Gunakan mode responsif di DevTools pada lebar 360px. Periksa berurutan: jarak, tipografi, warna, baru detail bayangan.
+Jalankan `npm run dev`, buka alamat yang muncul, lalu gandakan blok `article` tiga kali. Ekspor frame dari Figma sebagai PNG dan letakkan berdampingan dengan browser. Gunakan mode responsif di DevTools pada lebar 360px. Periksa berurutan, yaitu jarak, tipografi, warna, baru detail bayangan.
 
 ## Kode Lengkap
 
-`vite.config.js` dan `src/style.css` sama dengan yang ada di Step 3 dan Step 4. Berikut `index.html`:
+`vite.config.js` dan `src/style.css` sama dengan yang ada di Step 3 dan Step 4. Berikut `index.html`.
 
 ```html
 <!doctype html>

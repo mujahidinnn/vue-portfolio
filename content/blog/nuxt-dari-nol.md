@@ -1,5 +1,5 @@
 ---
-title: "Nuxt dari Nol: Membangun Aplikasi Katalog Buku"
+title: "Nuxt dari Nol, Membangun Aplikasi Katalog Buku"
 description: Tutorial Nuxt 4 untuk pemula, mencakup routing berbasis file, layout, server API, useFetch, state bersama, dan SEO.
 date: 2026-12-16
 thumbnail: /blog/nuxt-dari-nol.webp
@@ -9,7 +9,7 @@ Kalau kamu sudah mengenal Vue, Nuxt adalah langkah berikutnya yang enak. Routing
 
 ## Tujuan
 
-Aplikasi yang kita buat punya:
+Aplikasi yang kita buat punya.
 
 - Halaman daftar buku dengan kolom pencarian
 - Halaman detail tiap buku
@@ -20,10 +20,10 @@ Aplikasi yang kita buat punya:
 ## Prasyarat
 
 - Node.js 24 atau versi LTS terbaru
-- Dasar Vue: komponen, `ref`, `computed`, dan `<script setup>`
+- Dasar Vue, yaitu komponen, `ref`, `computed`, dan `<script setup>`
 - Terminal dan editor kode
 
-## Langkah 1: Buat proyek
+## 1. Buat proyek
 
 ```bash
 npm create nuxt@latest katalog-buku
@@ -33,7 +33,7 @@ npm run dev
 
 Saat ditanya, pilih template minimal dan `npm` sebagai package manager. Buka `http://localhost:3000` untuk melihat halaman awal.
 
-Sejak Nuxt 4, kode aplikasi berada di folder `app`, sedangkan kode server ada di `server`. Struktur yang akan kita bangun:
+Sejak Nuxt 4, kode aplikasi berada di folder `app`, sedangkan kode server ada di `server`. Struktur yang akan kita bangun.
 
 ```text
 katalog-buku/
@@ -53,9 +53,9 @@ katalog-buku/
 |_ nuxt.config.ts
 ```
 
-## Langkah 2: Layout dan app.vue
+## 2. Layout dan app.vue
 
-Ganti isi `app/app.vue`:
+Ganti isi `app/app.vue`.
 
 ```vue
 <template>
@@ -67,7 +67,7 @@ Ganti isi `app/app.vue`:
 
 `NuxtPage` menampilkan halaman sesuai URL. `NuxtLayout` membungkusnya dengan kerangka yang sama di semua halaman.
 
-Buat `app/layouts/default.vue`:
+Buat `app/layouts/default.vue`.
 
 ```vue
 <template>
@@ -84,9 +84,9 @@ Buat `app/layouts/default.vue`:
 
 Untuk berpindah halaman, pakai `NuxtLink`, bukan tag `a`. Perpindahannya terjadi tanpa memuat ulang halaman.
 
-## Langkah 3: Data dan server API
+## 3. Data dan server API
 
-Buat tipe yang dipakai bersama oleh aplikasi dan server di `shared/types/book.ts`:
+Buat tipe yang dipakai bersama oleh aplikasi dan server di `shared/types/book.ts`.
 
 ```ts
 export interface Book {
@@ -97,7 +97,7 @@ export interface Book {
 }
 ```
 
-File di `shared/types` diimpor otomatis di kedua sisi. Selanjutnya data contoh di `server/utils/books.ts`:
+File di `shared/types` diimpor otomatis di kedua sisi. Selanjutnya data contoh di `server/utils/books.ts`.
 
 ```ts
 export const books: Book[] = [
@@ -122,7 +122,7 @@ export const books: Book[] = [
 ];
 ```
 
-Folder `server/utils` juga diimpor otomatis. Sekarang endpoint daftar buku, `server/api/books/index.get.ts`:
+Folder `server/utils` juga diimpor otomatis. Sekarang endpoint daftar buku, `server/api/books/index.get.ts`.
 
 ```ts
 export default defineEventHandler((event) => {
@@ -131,7 +131,7 @@ export default defineEventHandler((event) => {
 });
 ```
 
-Nama file menentukan alamatnya. `index.get.ts` di folder `api/books` berarti `GET /api/books`. Lalu `server/api/books/[id].get.ts`:
+Nama file menentukan alamatnya. `index.get.ts` di folder `api/books` berarti `GET /api/books`. Lalu `server/api/books/[id].get.ts`.
 
 ```ts
 export default defineEventHandler((event) => {
@@ -147,9 +147,9 @@ export default defineEventHandler((event) => {
 
 Coba buka `http://localhost:3000/api/books?q=bumi`. Kamu akan melihat JSON.
 
-## Langkah 4: State favorit
+## 4. State favorit
 
-Buat `app/composables/useFavorites.ts`:
+Buat `app/composables/useFavorites.ts`.
 
 ```ts
 export function useFavorites() {
@@ -167,9 +167,9 @@ export function useFavorites() {
 
 `useState` adalah state reaktif yang aman untuk server side rendering dan dibagikan lewat kunci `"favorites"`. Jangan membuat `ref` di luar fungsi, karena di server nilainya bisa terbagi antar pengunjung. State ini hilang saat halaman dimuat ulang. Kalau ingin permanen, simpan di `localStorage` atau database.
 
-## Langkah 5: Komponen kartu buku
+## 5. Komponen kartu buku
 
-Buat `app/components/BookCard.vue`:
+Buat `app/components/BookCard.vue`.
 
 ```vue
 <script setup lang="ts">
@@ -192,9 +192,9 @@ const { ids, toggle } = useFavorites();
 
 Komponen di `app/components` tidak perlu diimpor. Begitu juga composable di `app/composables`.
 
-## Langkah 6: Halaman daftar
+## 6. Halaman daftar
 
-Buat `app/pages/index.vue`:
+Buat `app/pages/index.vue`.
 
 ```vue
 <script setup lang="ts">
@@ -224,7 +224,7 @@ useSeoMeta({
 
 `useFetch` mengambil data di server saat halaman pertama dibuka, lalu hasilnya dikirim ke browser sehingga tidak diambil dua kali. Karena `search` diberikan sebagai `ref`, permintaan diulang otomatis setiap kali isinya berubah. Tipe `books` juga mengikuti isi endpoint tanpa kamu tulis ulang.
 
-## Langkah 7: Halaman detail
+## 7. Halaman detail
 
 Buat `app/pages/books/[id].vue`. Tanda kurung siku berarti bagian URL yang dinamis.
 
@@ -258,9 +258,9 @@ useSeoMeta({ title: () => book.value?.title ?? "Detail Buku" });
 
 `fatal: true` membuat halaman error tampil juga saat navigasi terjadi di browser.
 
-## Langkah 8: Pengaturan global dan build
+## 8. Pengaturan global dan build
 
-Ubah `nuxt.config.ts`:
+Ubah `nuxt.config.ts`.
 
 ```ts
 export default defineNuxtConfig({
@@ -275,7 +275,7 @@ export default defineNuxtConfig({
 });
 ```
 
-Kalau file bawaan kamu sudah punya `compatibilityDate`, biarkan tanggalnya. Untuk memeriksa hasil produksi:
+Kalau file bawaan kamu sudah punya `compatibilityDate`, biarkan tanggalnya. Untuk memeriksa hasil produksi.
 
 ```bash
 npm run build

@@ -1,11 +1,11 @@
 ---
-title: "Aplikasi Local-First Tanpa Backend: IndexedDB, Dexie, dan Backup Terenkripsi"
+title: "Aplikasi Local-First Tanpa Backend, IndexedDB, Dexie, dan Backup Terenkripsi"
 description: Cara saya membangun Mekar Ayu, pencatat siklus haid yang datanya tinggal di browser, mulai dari skema Dexie, logika prediksi, sampai backup JSON berkata sandi.
 date: 2026-12-03
 thumbnail: /blog/aplikasi-local-first-tanpa-backend-dexie.webp
 ---
 
-Mekar Ayu adalah pencatat siklus haid berbentuk PWA: pengguna mencatat aliran, gejala, mood, dan catatan harian, lalu aplikasi menghitung perkiraan haid berikutnya. Datanya sangat pribadi, jadi aplikasinya berjalan tanpa akun dan tanpa server. Stack-nya React, TypeScript, Vite, dan Dexie sebagai pembungkus IndexedDB.
+Mekar Ayu adalah pencatat siklus haid berbentuk PWA, yaitu pengguna mencatat aliran, gejala, mood, dan catatan harian, lalu aplikasi menghitung perkiraan haid berikutnya. Datanya sangat pribadi, jadi aplikasinya berjalan tanpa akun dan tanpa server. Stack-nya React, TypeScript, Vite, dan Dexie sebagai pembungkus IndexedDB.
 
 Tanpa backend bukan berarti tanpa pekerjaan. Migrasi skema, data turunan, backup, dan risiko data terhapus sekarang semuanya urusan kode di browser.
 
@@ -26,7 +26,7 @@ this.version(2).stores({
 this.version(3).stores({}).upgrade((tx) => tx.table('dailyLogs').toCollection().modify(shortenLogKeys));
 ```
 
-Versi 3 mengubah nilai seperti `heavy` atau `cramps` menjadi kode pendek `h` dan `cr`. Di server, migrasi seperti ini dijalankan sekali oleh saya. Di aplikasi local-first, ia berjalan di setiap perangkat saat database lama dibuka dengan kode baru. Fungsi konversinya aman dipanggil berulang, karena key yang tidak ada di tabel lama dibiarkan apa adanya:
+Versi 3 mengubah nilai seperti `heavy` atau `cramps` menjadi kode pendek `h` dan `cr`. Di server, migrasi seperti ini dijalankan sekali oleh saya. Di aplikasi local-first, ia berjalan di setiap perangkat saat database lama dibuka dengan kode baru. Fungsi konversinya aman dipanggil berulang, karena key yang tidak ada di tabel lama dibiarkan apa adanya.
 
 ```ts
 const short = (k: string) => LEGACY_KEYS[k] ?? k;
@@ -34,7 +34,7 @@ const short = (k: string) => LEGACY_KEYS[k] ?? k;
 
 Sifat itu berguna lagi saat restore backup, yang akan saya bahas di bawah.
 
-Untuk membaca data, saya memakai `useLiveQuery` dari `dexie-react-hooks`. Komponen ikut diperbarui ketika isi tabel berubah, tanpa state management tambahan:
+Untuk membaca data, saya memakai `useLiveQuery` dari `dexie-react-hooks`. Komponen ikut diperbarui ketika isi tabel berubah, tanpa state management tambahan.
 
 ```ts
 const cycles = useLiveQuery(() => db.cycles.toArray(), [], []);
@@ -47,7 +47,7 @@ Penulisan dari editor harian diberi debounce 350 ms, dan perubahan yang masih te
 
 Pengguna tidak memasukkan "siklus". Mereka hanya mencatat hari. Tabel `cycles` dibangun ulang dari `dailyLogs` setiap kali catatan aliran berubah.
 
-Aturan pengelompokannya: hari-hari berdarah yang berdekatan digabung menjadi satu segmen, dengan toleransi satu hari kosong (`MAX_GAP_WITHIN_PERIOD = 1`). Segmen baru dihitung sebagai haid kalau minimal ada satu hari dengan intensitas deras, sedang, atau ringan. Segmen yang isinya hanya flek dipisahkan:
+Aturan pengelompokannya. Hari-hari berdarah yang berdekatan digabung menjadi satu segmen, dengan toleransi satu hari kosong (`MAX_GAP_WITHIN_PERIOD = 1`). Segmen baru dihitung sebagai haid kalau minimal ada satu hari dengan intensitas deras, sedang, atau ringan. Segmen yang isinya hanya flek dipisahkan.
 
 ```ts
 for (const seg of segments) {
@@ -62,7 +62,7 @@ for (const seg of segments) {
 }
 ```
 
-Membangun ulang dari nol lebih sederhana daripada menambal siklus satu per satu ketika pengguna mengedit tanggal lama. Risikonya, dua rebuild bisa berjalan bertumpuk. Saya menyerialkannya dengan rantai promise:
+Membangun ulang dari nol lebih sederhana daripada menambal siklus satu per satu ketika pengguna mengedit tanggal lama. Risikonya, dua rebuild bisa berjalan bertumpuk. Saya menyerialkannya dengan rantai promise.
 
 ```ts
 let chain: Promise<void> = Promise.resolve();
@@ -75,7 +75,7 @@ export function syncCyclesTable(): Promise<void> {
 
 `rebuildCyclesTable` dipasang di kedua cabang `then`, jadi satu kegagalan tidak memacetkan antrean. Penghapusan dan pengisian ulang tabelnya sendiri dibungkus satu transaksi.
 
-## 3. Logika prediksi: sengaja sederhana
+## 3. Logika prediksi, sengaja sederhana
 
 Prediksinya aritmetika tanggal, bukan model. Panjang siklus dan lama haid dirata-rata dari maksimal enam siklus terakhir, dengan nilai awal 28 dan 5 hari kalau belum ada data.
 
@@ -93,13 +93,13 @@ Jadi perkiraan ovulasi adalah 14 hari sebelum perkiraan haid berikutnya, dan jen
 
 Fungsi `computeCycleStats` juga menghasilkan penanda berbasis ambang, misalnya siklus di bawah 21 atau di atas 35 hari pada dua siklus terakhir, selisih antarsiklus lebih dari 7 hari, haid lebih dari 8 hari, atau lebih dari 90 hari sejak haid terakhir dimulai. Penanda ini hanya aturan di kode, bukan diagnosis.
 
-Fungsinya murni: menerima `cycles`, `dailyLogs`, dan tanggal hari ini sebagai parameter, tanpa menyentuh database. Di React ia cukup dibungkus `useMemo`.
+Fungsinya murni, yaitu menerima `cycles`, `dailyLogs`, dan tanggal hari ini sebagai parameter, tanpa menyentuh database. Di React ia cukup dibungkus `useMemo`.
 
 ## 4. Backup, karena tidak ada salinan di server
 
 Kalau pengguna menghapus data situs di browser, riwayatnya ikut hilang. Aplikasi meminta penyimpanan persisten lewat `navigator.storage.persist()`, tetapi browser boleh menolak, dan itu tidak melindungi dari penghapusan manual. Maka backup adalah fitur inti.
 
-Isi backup-nya adalah tabel `cycles` dan `dailyLogs` dalam JSON, ditambah penanda aplikasi, versi, dan waktu ekspor. Kata sandi bersifat opsional. Kalau diisi, payload dienkripsi dengan Web Crypto API, tanpa library tambahan:
+Isi backup-nya adalah tabel `cycles` dan `dailyLogs` dalam JSON, ditambah penanda aplikasi, versi, dan waktu ekspor. Kata sandi bersifat opsional. Kalau diisi, payload dienkripsi dengan Web Crypto API, tanpa library tambahan.
 
 ```ts
 const PBKDF2_ITERATIONS = 210_000;
@@ -113,11 +113,11 @@ async function deriveKey(password: string, salt: Uint8Array, iterations: number)
 }
 ```
 
-Salt 16 byte dan IV 12 byte dibuat acak untuk setiap ekspor. Jumlah iterasi ikut disimpan di file, dan dekripsi membaca angka dari file itu. Kalau nanti konstantanya saya naikkan, backup lama tetap bisa dibuka. Tidak ada jalur pemulihan: lupa kata sandi berarti file itu tidak bisa dibuka.
+Salt 16 byte dan IV 12 byte dibuat acak untuk setiap ekspor. Jumlah iterasi ikut disimpan di file, dan dekripsi membaca angka dari file itu. Kalau nanti konstantanya saya naikkan, backup lama tetap bisa dibuka. Tidak ada jalur pemulihan. Lupa kata sandi berarti file itu tidak bisa dibuka.
 
 Selain diunduh, backup bisa dibagikan lewat Web Share API. Untuk jalur ini file dikirim sebagai `.txt` bertipe `text/plain`, dan kalau berbagi file tidak didukung, kode jatuh ke unduhan biasa.
 
-Restore bersifat mengganti, bukan menggabungkan, dan UI meminta konfirmasi dulu:
+Restore bersifat mengganti, bukan menggabungkan, dan UI meminta konfirmasi dulu.
 
 ```ts
 await db.transaction('rw', [db.cycles, db.dailyLogs], async () => {
@@ -134,7 +134,7 @@ Ada juga ekspor PDF, Excel, dan ringkasan WhatsApp. Ketiganya untuk dibaca, tida
 
 ## 5. Offline lewat PWA
 
-`vite-plugin-pwa` melakukan precache aset aplikasi. Library ekspor sengaja dikeluarkan dari precache dan di-`import()` hanya saat tombol PDF atau Excel ditekan:
+`vite-plugin-pwa` melakukan precache aset aplikasi. Library ekspor sengaja dikeluarkan dari precache dan di-`import()` hanya saat tombol PDF atau Excel ditekan.
 
 ```ts
 const { generateMedicalReportPDF } = await import('../../lib/export/pdf');

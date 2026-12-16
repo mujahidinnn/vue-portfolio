@@ -5,7 +5,7 @@ date: 2026-12-16
 thumbnail: /blog/dark-mode-tailwind-tanpa-kedip.webp
 ---
 
-Di tutorial ini kamu akan membuat tombol tema dengan tiga pilihan: **Terang**, **Gelap**, dan **Sistem**. Pilihan pengguna tersimpan, tetap berlaku setelah halaman dimuat ulang, ikut berubah saat tema sistem operasi berubah, dan halaman tidak berkedip putih ketika dibuka dalam mode gelap.
+Di tutorial ini kamu akan membuat tombol tema dengan tiga pilihan. **Terang**, **Gelap**, dan **Sistem**. Pilihan pengguna tersimpan, tetap berlaku setelah halaman dimuat ulang, ikut berubah saat tema sistem operasi berubah, dan halaman tidak berkedip putih ketika dibuka dalam mode gelap.
 
 Kedip itu terjadi karena urutan kerja browser. Jika HTML sudah digambar dengan warna terang, lalu JavaScript baru menambahkan tema gelap sesaat kemudian, mata menangkap kilatan putih di antaranya. Solusinya adalah menentukan tema sebelum piksel pertama digambar.
 
@@ -26,7 +26,7 @@ npm install
 npm install tailwindcss @tailwindcss/vite
 ```
 
-Tailwind CSS v4 menyediakan plugin resmi untuk Vite, jadi kamu tidak perlu `tailwind.config.js` maupun konfigurasi PostCSS. Daftarkan plugin tersebut di `vite.config.ts`:
+Tailwind CSS v4 menyediakan plugin resmi untuk Vite, jadi kamu tidak perlu `tailwind.config.js` maupun konfigurasi PostCSS. Daftarkan plugin tersebut di `vite.config.ts`.
 
 ```ts
 import { defineConfig } from "vite";
@@ -39,7 +39,7 @@ export default defineConfig({
 
 ## 2. Aktifkan varian dark berbasis class
 
-Secara bawaan, varian `dark:` di Tailwind v4 mengikuti media query `prefers-color-scheme`. Itu cukup jika situsmu hanya meniru tema sistem. Karena kita ingin tombol, varian tersebut perlu bergantung pada class `dark` di elemen `<html>`. Ganti isi `src/style.css`:
+Secara bawaan, varian `dark:` di Tailwind v4 mengikuti media query `prefers-color-scheme`. Itu cukup jika situsmu hanya meniru tema sistem. Karena kita ingin tombol, varian tersebut perlu bergantung pada class `dark` di elemen `<html>`. Ganti isi `src/style.css`.
 
 ```css
 @import "tailwindcss";
@@ -51,7 +51,7 @@ Secara bawaan, varian `dark:` di Tailwind v4 mengikuti media query `prefers-colo
 
 ## 3. Definisikan warna lewat variabel
 
-Menulis `bg-white dark:bg-neutral-900` di setiap komponen cepat melelahkan dan mudah terlewat. Lebih rapi jika warna diberi nama sesuai perannya, lalu nilainya saja yang berganti. Tambahkan di bawah baris sebelumnya:
+Menulis `bg-white dark:bg-neutral-900` di setiap komponen cepat melelahkan dan mudah terlewat. Lebih rapi jika warna diberi nama sesuai perannya, lalu nilainya saja yang berganti. Tambahkan di bawah baris sebelumnya.
 
 ```css
 @theme {
@@ -76,7 +76,7 @@ Variabel di dalam `@theme` otomatis menghasilkan utility seperti `bg-latar`, `te
 
 ## 4. Terapkan tema sebelum halaman digambar
 
-Ini langkah yang menghilangkan kedip. Taruh skrip biasa di dalam `<head>` pada `index.html`:
+Ini langkah yang menghilangkan kedip. Taruh skrip biasa di dalam `<head>` pada `index.html`.
 
 ```html
 <script>
@@ -95,11 +95,11 @@ Ini langkah yang menghilangkan kedip. Taruh skrip biasa di dalam `<head>` pada `
 
 Skrip inline tanpa `type="module"` dijalankan langsung saat parser menemukannya, sebelum `<body>` digambar. Skrip module selalu ditunda, sehingga logika ini tidak boleh dipindah ke `main.ts`. Pembungkus `try` diperlukan karena akses `localStorage` bisa melempar error jika penyimpanan diblokir browser.
 
-Perhatikan aturannya: nilai `dark` dan `light` berarti pilihan eksplisit. Tidak ada nilai berarti ikuti sistem.
+Perhatikan aturannya. Nilai `dark` dan `light` berarti pilihan eksplisit. Tidak ada nilai berarti ikuti sistem.
 
 ## 5. Buat logika tema
 
-Buat file `src/tema.ts`:
+Buat file `src/tema.ts`.
 
 ```ts
 export type Tema = "light" | "dark" | "system";
@@ -136,11 +136,11 @@ export function pantauTema() {
 }
 ```
 
-`bacaTema` hanya menerima nilai yang dikenal, sehingga isi penyimpanan yang rusak dianggap "sistem". `pilihTema` menghapus kunci saat pengguna kembali ke sistem. `pantauTema` menangani dua perubahan dari luar: tema sistem operasi berganti, dan pengguna mengganti tema di tab lain. Event `storage` memang hanya terkirim ke tab selain yang menulis.
+`bacaTema` hanya menerima nilai yang dikenal, sehingga isi penyimpanan yang rusak dianggap "sistem". `pilihTema` menghapus kunci saat pengguna kembali ke sistem. `pantauTema` menangani dua perubahan dari luar. Tema sistem operasi berganti, dan pengguna mengganti tema di tab lain. Event `storage` memang hanya terkirim ke tab selain yang menulis.
 
 ## 6. Pasang antarmuka
 
-Kita pakai tiga radio button. Elemen bawaan ini sudah bisa dioperasikan dengan keyboard dan dibaca pembaca layar. Berikut versi lengkap `index.html`:
+Kita pakai tiga radio button. Elemen bawaan ini sudah bisa dioperasikan dengan keyboard dan dibaca pembaca layar. Berikut versi lengkap `index.html`.
 
 ```html
 <!doctype html>
@@ -178,7 +178,7 @@ Kita pakai tiga radio button. Elemen bawaan ini sudah bisa dioperasikan dengan k
 </html>
 ```
 
-Lalu ganti isi `src/main.ts`:
+Lalu ganti isi `src/main.ts`.
 
 ```ts
 import "./style.css";
@@ -211,7 +211,7 @@ npm run preview
 
 Uji kedip pada hasil build. Di dev server, Vite menyuntikkan CSS lewat JavaScript sehingga halaman bisa tampil polos sesaat, sedangkan hasil build memuat CSS lewat `<link>` di `<head>`.
 
-Periksa daftar berikut: pilih Gelap lalu muat ulang, pilih Sistem lalu ganti tema di sistem operasi, buka dua tab, dan coba perlambat jaringan di DevTools.
+Periksa daftar berikut, yaitu pilih Gelap lalu muat ulang, pilih Sistem lalu ganti tema di sistem operasi, buka dua tab, dan coba perlambat jaringan di DevTools.
 
 ## Error yang sering muncul
 
@@ -227,12 +227,12 @@ Periksa daftar berikut: pilih Gelap lalu muat ulang, pilih Sistem lalu ganti tem
 
 ## Rangkuman
 
-Dark mode yang rapi terdiri dari empat bagian: varian `dark` berbasis class, warna yang dinamai menurut perannya, skrip kecil di `<head>` yang menentukan tema sebelum halaman digambar, dan modul yang menyimpan pilihan serta mengikuti perubahan sistem. Saat menambah warna baru, cukup daftarkan di `@theme` dan beri nilai gelapnya di `.dark`.
+Dark mode yang rapi terdiri dari empat bagian, yaitu varian `dark` berbasis class, warna yang dinamai menurut perannya, skrip kecil di `<head>` yang menentukan tema sebelum halaman digambar, dan modul yang menyimpan pilihan serta mengikuti perubahan sistem. Saat menambah warna baru, cukup daftarkan di `@theme` dan beri nilai gelapnya di `.dark`.
 
 ## Referensi
 
-- [Tailwind CSS: Dark mode](https://tailwindcss.com/docs/dark-mode)
-- [Tailwind CSS: Theme variables](https://tailwindcss.com/docs/theme)
-- [Tailwind CSS: Installation dengan Vite](https://tailwindcss.com/docs/installation/using-vite)
-- [MDN: prefers-color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme)
-- [MDN: color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme)
+- [Tailwind CSS, Dark mode](https://tailwindcss.com/docs/dark-mode)
+- [Tailwind CSS, Theme variables](https://tailwindcss.com/docs/theme)
+- [Tailwind CSS, Installation dengan Vite](https://tailwindcss.com/docs/installation/using-vite)
+- [MDN, prefers-color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme)
+- [MDN, color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme)

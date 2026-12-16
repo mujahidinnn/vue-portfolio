@@ -5,13 +5,13 @@ date: 2026-12-16
 thumbnail: /blog/git-workflow-untuk-tim.webp
 ---
 
-Bekerja sendirian dengan Git itu mudah: `add`, `commit`, `push`, selesai. Masalah baru muncul ketika dua atau tiga orang mengubah proyek yang sama. Tiba-tiba ada kode yang hilang, branch `main` tidak bisa dijalankan, dan riwayat commit isinya "fix", "fix lagi", "beneran fix".
+Bekerja sendirian dengan Git itu mudah. `add`, `commit`, `push`, selesai. Masalah baru muncul ketika dua atau tiga orang mengubah proyek yang sama. Tiba-tiba ada kode yang hilang, branch `main` tidak bisa dijalankan, dan riwayat commit isinya "fix", "fix lagi", "beneran fix".
 
-Di tutorial ini kita akan memakai alur yang sederhana dan banyak dipakai, yaitu GitHub Flow: `main` selalu siap dirilis, setiap pekerjaan dibuat di branch pendek, lalu digabungkan lewat pull request.
+Di tutorial ini kita akan memakai alur yang sederhana dan banyak dipakai, yaitu GitHub Flow. `main` selalu siap dirilis, setiap pekerjaan dibuat di branch pendek, lalu digabungkan lewat pull request.
 
 ## Tujuan
 
-Setelah mengikuti tutorial ini, kamu bisa:
+Setelah mengikuti tutorial ini, kamu bisa melakukan hal berikut.
 
 - membuat branch dan commit yang mudah dibaca orang lain
 - membuka, mereview, dan menggabungkan pull request
@@ -26,7 +26,7 @@ Setelah mengikuti tutorial ini, kamu bisa:
 
 Pasang Git di Ubuntu dengan `sudo apt install git`, di macOS dengan `brew install git`, dan di Windows lewat installer Git for Windows.
 
-## Step 1: Konfigurasi awal
+## 1. Konfigurasi awal
 
 ```bash
 git config --global user.name "Nama Kamu"
@@ -38,7 +38,7 @@ git config --global fetch.prune true
 
 Nama dan email menempel di setiap commit, jadi isi dengan benar. `pull.rebase true` membuat `git pull` menaruh commit lokalmu di atas commit terbaru, tanpa membuat merge commit yang tidak perlu. `fetch.prune true` membersihkan referensi branch yang sudah dihapus di server.
 
-Supaya bisa push tanpa mengetik password, buat SSH key:
+Supaya bisa push tanpa mengetik password, buat SSH key.
 
 ```bash
 ssh-keygen -t ed25519 -C "kamu@example.com"
@@ -47,9 +47,9 @@ cat ~/.ssh/id_ed25519.pub
 
 Salin isinya ke GitHub di menu Settings, SSH and GPG keys, New SSH key. Lalu uji dengan `ssh -T git@github.com`.
 
-## Step 2: Buat repository
+## 2. Buat repository
 
-Buat repository kosong di GitHub dengan nama `latihan-tim` (tanpa README). Lalu di komputer:
+Buat repository kosong di GitHub dengan nama `latihan-tim` (tanpa README). Lalu di komputer.
 
 ```bash
 mkdir latihan-tim
@@ -67,9 +67,9 @@ Ganti `USERNAME` dengan username GitHub kamu. File `.gitignore` harus ada sejak 
 
 Anggota tim lain cukup diundang lewat Settings, Collaborators, lalu menjalankan `git clone`.
 
-## Step 3: Buat branch untuk setiap pekerjaan
+## 3. Buat branch untuk setiap pekerjaan
 
-Selalu mulai dari `main` yang terbaru:
+Selalu mulai dari `main` yang terbaru.
 
 ```bash
 git switch main
@@ -81,9 +81,9 @@ Sepakati pola nama di tim, misalnya `feat/` untuk fitur, `fix/` untuk perbaikan 
 
 `git switch -c` membuat branch baru sekaligus berpindah ke sana.
 
-## Step 4: Commit kecil dengan pesan yang jelas
+## 4. Commit kecil dengan pesan yang jelas
 
-Buat file baru, lalu periksa dulu sebelum commit:
+Buat file baru, lalu periksa dulu sebelum commit.
 
 ```bash
 echo "Email: halo@example.com" > KONTAK.md
@@ -95,7 +95,7 @@ git commit -m "feat: tambah halaman kontak"
 
 `git diff --staged` menampilkan persis apa yang akan masuk ke commit. Ini cara termurah untuk menangkap `console.log` atau password yang terbawa. Untuk file yang berisi beberapa perubahan berbeda, `git add -p` memungkinkan kamu memilih potongan per potongan.
 
-Format pesan di atas mengikuti Conventional Commits, yaitu `tipe: ringkasan`. Beberapa tipe yang sering dipakai:
+Format pesan di atas mengikuti Conventional Commits, yaitu `tipe: ringkasan`. Beberapa tipe yang sering dipakai.
 
 - `feat` untuk fitur baru
 - `fix` untuk perbaikan bug
@@ -105,13 +105,13 @@ Format pesan di atas mengikuti Conventional Commits, yaitu `tipe: ringkasan`. Be
 
 Satu commit sebaiknya berisi satu perubahan logis. Kalau kamu butuh kata "dan" di ringkasannya, mungkin itu dua commit.
 
-## Step 5: Push dan buka pull request
+## 5. Push dan buka pull request
 
 ```bash
 git push -u origin feat/halaman-kontak
 ```
 
-Buka halaman repository di GitHub, klik **Compare & pull request**. Isi deskripsinya dengan tiga hal:
+Buka halaman repository di GitHub, klik **Compare & pull request**. Isi deskripsinya dengan tiga hal.
 
 ```markdown
 ## Apa yang berubah
@@ -128,15 +128,15 @@ Supaya template ini muncul otomatis, simpan di `.github/pull_request_template.md
 
 Kalau kamu memakai GitHub CLI, semuanya bisa dari terminal dengan `gh pr create --fill`.
 
-## Step 6: Review
+## 6. Review
 
-Reviewer membuka tab **Files changed**, memberi komentar di baris tertentu, lalu memilih **Approve** atau **Request changes**. Saat mereview, fokuslah pada hal yang berdampak: apakah perubahannya benar, apakah ada kasus yang terlewat, apakah orang lain bisa memahaminya. Urusan spasi dan titik koma serahkan ke formatter.
+Reviewer membuka tab **Files changed**, memberi komentar di baris tertentu, lalu memilih **Approve** atau **Request changes**. Saat mereview, fokuslah pada hal yang berdampak, yaitu apakah perubahannya benar, apakah ada kasus yang terlewat, apakah orang lain bisa memahaminya. Urusan spasi dan titik koma serahkan ke formatter.
 
 Kalau ada revisi, cukup commit di branch yang sama lalu `git push`. Pull request akan ikut terbarui.
 
-## Step 7: Sinkronkan branch dan selesaikan konflik
+## 7. Sinkronkan branch dan selesaikan konflik
 
-Mari kita buat konflik dengan sengaja. Anggap temanmu mengubah `main`:
+Mari kita buat konflik dengan sengaja. Anggap temanmu mengubah `main`.
 
 ```bash
 git switch main
@@ -145,7 +145,7 @@ git commit -am "docs: ubah judul"
 git push
 ```
 
-Lalu di branch kamu, baris yang sama juga diubah:
+Lalu di branch kamu, baris yang sama juga diubah.
 
 ```bash
 git switch feat/halaman-kontak
@@ -155,7 +155,7 @@ git fetch origin
 git rebase origin/main
 ```
 
-Git akan berhenti dan menandai bagian yang bentrok di `README.md`:
+Git akan berhenti dan menandai bagian yang bentrok di `README.md`.
 
 ```text
 <<<<<<< HEAD
@@ -165,7 +165,7 @@ Git akan berhenti dan menandai bagian yang bentrok di `README.md`:
 >>>>>>> (commit kamu)
 ```
 
-Perhatikan bahwa saat rebase, bagian `HEAD` adalah isi dari `main`, sedangkan bagian bawah adalah commit milikmu yang sedang dipasang ulang. Edit file sampai isinya sesuai keinginan, hapus semua penanda, lalu:
+Perhatikan bahwa saat rebase, bagian `HEAD` adalah isi dari `main`, sedangkan bagian bawah adalah commit milikmu yang sedang dipasang ulang. Edit file sampai isinya sesuai keinginan, hapus semua penanda, lalu.
 
 ```bash
 git add README.md
@@ -175,13 +175,13 @@ git push --force-with-lease
 
 Kalau di tengah jalan kamu bingung, `git rebase --abort` mengembalikan keadaan seperti sebelum rebase.
 
-Rebase menulis ulang commit, sehingga push biasa akan ditolak. `--force-with-lease` lebih aman daripada `--force` karena akan gagal kalau ada orang lain yang sudah mendorong commit baru ke branch itu. Aturan tim yang wajib: jangan rebase branch yang dikerjakan bersama, apalagi `main`.
+Rebase menulis ulang commit, sehingga push biasa akan ditolak. `--force-with-lease` lebih aman daripada `--force` karena akan gagal kalau ada orang lain yang sudah mendorong commit baru ke branch itu. Aturan tim yang wajib. Jangan rebase branch yang dikerjakan bersama, apalagi `main`.
 
-## Step 8: Merge dan bereskan branch
+## 8. Merge dan bereskan branch
 
-Setelah disetujui, klik **Squash and merge**. Semua commit di pull request diringkas menjadi satu, sehingga riwayat `main` rapi: satu pull request, satu commit. Pastikan judulnya mengikuti format commit.
+Setelah disetujui, klik **Squash and merge**. Semua commit di pull request diringkas menjadi satu, sehingga riwayat `main` rapi. Satu pull request, satu commit. Pastikan judulnya mengikuti format commit.
 
-Kemudian bersihkan:
+Kemudian bersihkan.
 
 ```bash
 git switch main
@@ -193,9 +193,9 @@ Kita memakai `-D` karena setelah squash, Git tidak mengenali branch lama sebagai
 
 Branch di GitHub bisa dihapus lewat tombol **Delete branch**.
 
-## Step 9: Lindungi branch main
+## 9. Lindungi branch main
 
-Kesepakatan lisan mudah dilupakan. Di GitHub, buka Settings, Rules, Rulesets, buat branch ruleset untuk default branch, lalu aktifkan:
+Kesepakatan lisan mudah dilupakan. Di GitHub, buka Settings, Rules, Rulesets, buat branch ruleset untuk default branch, lalu aktifkan.
 
 - Require a pull request before merging, dengan minimal satu approval
 - Require status checks to pass, kalau kamu sudah punya CI
@@ -237,7 +237,7 @@ Ada commit baru di server. Jalankan `git pull` dulu, baru push.
 SSH key belum terdaftar di GitHub. Ulangi Step 1 dan uji dengan `ssh -T git@github.com`.
 
 **Terlanjur commit di `main`**
-Pindahkan commit ke branch baru:
+Pindahkan commit ke branch baru.
 
 ```bash
 git branch feat/penyelamatan
@@ -256,7 +256,7 @@ Jalankan `git reflog`. Di sana tercatat ke mana saja `HEAD` pernah berada, dan k
 
 ## Rangkuman
 
-Alur kerja tim yang sehat tidak perlu rumit: `main` selalu bisa dijalankan, branch pendek, commit kecil dengan pesan jelas, review lewat pull request, dan branch protection sebagai pagar. Mulai dari aturan yang sedikit tetapi benar-benar dipatuhi, lalu tambahkan sesuai kebutuhan tim.
+Alur kerja tim yang sehat tidak perlu rumit. `main` selalu bisa dijalankan, branch pendek, commit kecil dengan pesan jelas, review lewat pull request, dan branch protection sebagai pagar. Mulai dari aturan yang sedikit tetapi benar-benar dipatuhi, lalu tambahkan sesuai kebutuhan tim.
 
 Selamat mencoba, semoga bermanfaat.
 

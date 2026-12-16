@@ -11,13 +11,13 @@ Situs ini memakai **Vue 3 + Vite + vite-ssg**. Berikut cara saya menambahkan blo
 
 ## Kenapa tidak pakai CMS?
 
-Untuk blog satu penulis yang juga developer, CMS justru menambah pekerjaan: harus login, ada database yang perlu di-backup, dan ada satu layanan lagi yang bisa down. Markdown di Git memberi versi, review lewat pull request, dan backup gratis.
+Untuk blog satu penulis yang juga developer, CMS justru menambah pekerjaan, yaitu harus login, ada database yang perlu di-backup, dan ada satu layanan lagi yang bisa down. Markdown di Git memberi versi, review lewat pull request, dan backup gratis.
 
-Syarat utamanya: artikel harus berupa **HTML statis**, bukan dirender di browser, supaya Google bisa langsung membaca isinya.
+Syarat utamanya, yaitu artikel harus berupa **HTML statis**, bukan dirender di browser, supaya Google bisa langsung membaca isinya.
 
 ## 1. Format artikel
 
-Satu file per artikel di `content/blog/`. Nama file sekaligus jadi URL:
+Satu file per artikel di `content/blog/`. Nama file sekaligus jadi URL.
 
 ```md
 ---
@@ -30,7 +30,7 @@ draft: true
 Isi artikel dalam **Markdown**.
 ```
 
-Frontmatter-nya cukup dibaca dengan regex beberapa baris. Library seperti `gray-matter` tidak perlu untuk format `kunci: nilai` sesederhana ini:
+Frontmatter-nya cukup dibaca dengan regex beberapa baris. Library seperti `gray-matter` tidak perlu untuk format `kunci: nilai` sesederhana ini.
 
 ```ts
 export function parsePost(slug: string, raw: string) {
@@ -46,7 +46,7 @@ export function parsePost(slug: string, raw: string) {
 
 ## 2. Membaca semua artikel dengan `import.meta.glob`
 
-Vite bisa mengimpor semua file yang cocok dengan sebuah pola. Dengan `?raw`, isinya masuk sebagai string, lalu diubah jadi HTML dengan `marked`:
+Vite bisa mengimpor semua file yang cocok dengan sebuah pola. Dengan `?raw`, isinya masuk sebagai string, lalu diubah jadi HTML dengan `marked`.
 
 ```ts
 import { marked } from "marked";
@@ -64,7 +64,7 @@ export const posts = Object.entries(files)
 
 ## 3. Satu rute per artikel
 
-Daripada rute dinamis `/blog/:slug`, saya membuat **satu rute statis per artikel**. vite-ssg otomatis me-*prerender* semua rute statis, jadi tidak perlu konfigurasi `includedRoutes`:
+Daripada rute dinamis `/blog/:slug`, saya membuat **satu rute statis per artikel**. vite-ssg otomatis me-*prerender* semua rute statis, jadi tidak perlu konfigurasi `includedRoutes`.
 
 ```ts
 export const routes = [
@@ -82,7 +82,7 @@ Komponen artikelnya hanya mencari post berdasarkan `slug` lalu menampilkan `v-ht
 
 ## 4. Meta tag per artikel di HTML statis
 
-Situs ini sudah mengisi `<title>`, `description`, dan `canonical` lewat hook `onPageRendered` milik vite-ssg. Untuk artikel, saya hanya perlu menambahkan datanya. `vite.config.ts` berjalan di Node, jadi file artikel dibaca langsung dengan `fs`:
+Situs ini sudah mengisi `<title>`, `description`, dan `canonical` lewat hook `onPageRendered` milik vite-ssg. Untuk artikel, saya hanya perlu menambahkan datanya. `vite.config.ts` berjalan di Node, jadi file artikel dibaca langsung dengan `fs`.
 
 ```ts
 const posts = readdirSync("content/blog")
@@ -95,7 +95,7 @@ const posts = readdirSync("content/blog")
 
 ## 5. Sitemap otomatis
 
-Sitemap halaman utama sudah ada sebagai file statis di `public/`. Setelah build selesai, hook `onFinished` menambahkan URL blog ke dalamnya:
+Sitemap halaman utama sudah ada sebagai file statis di `public/`. Setelah build selesai, hook `onFinished` menambahkan URL blog ke dalamnya.
 
 ```ts
 onFinished() {
@@ -109,11 +109,11 @@ onFinished() {
 
 ## Hasilnya
 
-- Total tambahan: dua halaman Vue, dua file TypeScript kecil, dan satu dependency (`marked`).
+- Total tambahan, yaitu dua halaman Vue, dua file TypeScript kecil, dan satu dependency (`marked`).
 - Setiap artikel jadi HTML statis dengan title, description, dan canonical sendiri.
 - Artikel `draft: true` hanya muncul di `yarn dev`.
 
-Yang sengaja belum saya tambahkan: syntax highlighting, RSS, dan tag atau kategori. Semuanya bisa menyusul kalau artikelnya sudah banyak.
+Yang sengaja belum saya tambahkan, yaitu syntax highlighting, RSS, dan tag atau kategori. Semuanya bisa menyusul kalau artikelnya sudah banyak.
 
 ## Baca juga
 

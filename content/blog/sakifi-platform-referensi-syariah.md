@@ -1,17 +1,17 @@
 ---
-title: "Sakifi: Membangun Platform Referensi Keuangan Syariah dengan React"
+title: "Sakifi, Membangun Platform Referensi Keuangan Syariah dengan React"
 description: Struktur Sakifi, mulai dari model data bertipe untuk artikel dan sitasi, pencarian di sisi klien, kalkulator, sampai generator dokumen yang bisa dicetak.
 date: 2026-12-03
 thumbnail: /blog/sakifi-platform-referensi-syariah.webp
 ---
 
-Sakifi adalah platform referensi keuangan syariah: artikel edukasi, panduan transaksi, kalkulator zakat dan faraidh, serta generator dokumen akad. Aplikasinya single-page app dengan React, TypeScript, Vite, React Router, dan Tailwind CSS. Kontennya disimpan sebagai data TypeScript di folder `src/mocks`.
+Sakifi adalah platform referensi keuangan syariah, yaitu artikel edukasi, panduan transaksi, kalkulator zakat dan faraidh, serta generator dokumen akad. Aplikasinya single-page app dengan React, TypeScript, Vite, React Router, dan Tailwind CSS. Kontennya disimpan sebagai data TypeScript di folder `src/mocks`.
 
 Di tulisan ini saya membahas sisi teknisnya, termasuk apa yang dihitung oleh kodenya.
 
 ## 1. Konten sebagai data bertipe
 
-Karena konten tinggal di repo, tipe TypeScript berperan sebagai skema. Sitasi punya bentuk sendiri dan dipakai ulang oleh artikel, transaksi, dan template akad:
+Karena konten tinggal di repo, tipe TypeScript berperan sebagai skema. Sitasi punya bentuk sendiri dan dipakai ulang oleh artikel, transaksi, dan template akad.
 
 ```ts
 export type CitationType = "quran" | "hadith" | "fatwa" | "ijma";
@@ -32,7 +32,7 @@ Komponen `ShariaCitation` memetakan `type` ke label, ikon, dan warna lewat `Reco
 
 ## 2. Pencarian dan rendering artikel
 
-Router-nya kecil: satu layout dengan halaman beranda, artikel, detail artikel (`articles/:slug`), transaksi, kalkulator, dan kontrak. Pencarian artikel cukup dengan `filter` di klien, mencocokkan bab, judul, ringkasan, dan tag:
+Router-nya kecil, yaitu satu layout dengan halaman beranda, artikel, detail artikel (`articles/:slug`), transaksi, kalkulator, dan kontrak. Pencarian artikel cukup dengan `filter` di klien, mencocokkan bab, judul, ringkasan, dan tag.
 
 ```ts
 const filtered = MOCK_ARTICLES.filter((a) => {
@@ -46,13 +46,13 @@ const filtered = MOCK_ARTICLES.filter((a) => {
 });
 ```
 
-Isi artikel tidak memakai parser Markdown. Ada fungsi `renderContent` yang memecah teks per baris kosong, lalu menebak jenis bloknya: diawali angka atau tanda `-` menjadi list, paragraf pendek yang diawali huruf kapital atau diakhiri titik dua menjadi subjudul, sisanya paragraf biasa dengan dukungan `**tebal**`. Sederhana, tetapi penulis konten harus tahu aturan tebakannya.
+Isi artikel tidak memakai parser Markdown. Ada fungsi `renderContent` yang memecah teks per baris kosong, lalu menebak jenis bloknya, yaitu diawali angka atau tanda `-` menjadi list, paragraf pendek yang diawali huruf kapital atau diakhiri titik dua menjadi subjudul, sisanya paragraf biasa dengan dukungan `**tebal**`. Sederhana, tetapi penulis konten harus tahu aturan tebakannya.
 
 Artikel terkait dipilih dari artikel yang satu bab atau berbagi minimal satu tag, dibatasi tiga.
 
 ## 3. Kalkulator
 
-Halaman kalkulator punya tiga tab. Zakat Mal berbentuk wizard tiga langkah: isi harta, isi hutang, lihat hasil. Semua input disimpan sebagai string, lalu di-parse saat dihitung dengan fallback nol. Nilai turunan tidak disimpan di state, cukup dihitung ulang setiap render:
+Halaman kalkulator punya tiga tab. Zakat Mal berbentuk wizard tiga langkah, yaitu isi harta, isi hutang, lihat hasil. Semua input disimpan sebagai string, lalu di-parse saat dihitung dengan fallback nol. Nilai turunan tidak disimpan di state, cukup dihitung ulang setiap render.
 
 ```ts
 const netAssets = totalAssets - totalDebts;
@@ -64,7 +64,7 @@ const zakatAmount = isEligible ? netAssets * 0.025 : 0;
 
 Tab Zakat Profesi mengurangi penghasilan bulanan dengan pengeluaran, mengalikannya 12, membandingkannya dengan nisab yang sama, lalu mengambil 2,5%.
 
-Tab Faraidh menghitung harta dikurangi hutang, memberi pecahan tetap untuk pasangan, ibu, dan ayah, lalu membagi sisanya ke anak dengan bobot 2 untuk anak laki-laki dan 1 untuk anak perempuan:
+Tab Faraidh menghitung harta dikurangi hutang, memberi pecahan tetap untuk pasangan, ibu, dan ayah, lalu membagi sisanya ke anak dengan bobot 2 untuk anak laki-laki dan 1 untuk anak perempuan.
 
 ```ts
 if (sons > 0 || daughters > 0) {
@@ -78,7 +78,7 @@ Cakupannya terbatas pada ahli waris di form tersebut, dan kalau tidak ada anak, 
 
 ## 4. Generator dokumen dari definisi field
 
-Setiap template akad (Mudharabah, Murabahah, Musyarakah, Ijarah, Wakalah) adalah objek berisi daftar field dan dasar hukum:
+Setiap template akad (Mudharabah, Murabahah, Musyarakah, Ijarah, Wakalah) adalah objek berisi daftar field dan dasar hukum.
 
 ```ts
 export interface ContractField {
@@ -96,7 +96,7 @@ Satu komponen `FormField` merender input sesuai `type`, dan nilainya disimpan da
 
 ## 5. Cetak tanpa library PDF
 
-Tombol Cetak hanya memanggil `window.print()`. Pekerjaan sebenarnya ada di CSS: navigasi, footer, dan form diberi `print:hidden`, lalu area dokumen dilepas dari batas scroll:
+Tombol Cetak hanya memanggil `window.print()`. Pekerjaan sebenarnya ada di CSS, yaitu navigasi, footer, dan form diberi `print:hidden`, lalu area dokumen dilepas dari batas scroll.
 
 ```css
 .print-scroll-parent {
@@ -124,5 +124,5 @@ Tanpa membuka `max-height`, area pratinjau yang bisa di-scroll berisiko terpoton
 
 ## Baca juga
 
-- [Mojepict: olah gambar di browser](/blog/mojepict-olah-gambar-di-browser)
+- [Mojepict, olah gambar di browser](/blog/mojepict-olah-gambar-di-browser)
 - [Peta keahlian dan proyek](/blog/peta-keahlian-dan-proyek)

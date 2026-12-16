@@ -5,13 +5,13 @@ date: 2026-12-16
 thumbnail: /blog/angular-dari-nol.webp
 ---
 
-Angular sering dianggap berat untuk pemula. Dulu memang banyak yang harus dipahami sebelum bisa menampilkan satu tombol. Angular yang sekarang jauh lebih ringkas: komponen berdiri sendiri tanpa NgModule, state memakai signal, dan template punya sintaks `@if` serta `@for` yang mudah dibaca.
+Angular sering dianggap berat untuk pemula. Dulu memang banyak yang harus dipahami sebelum bisa menampilkan satu tombol. Angular yang sekarang jauh lebih ringkas, yaitu komponen berdiri sendiri tanpa NgModule, state memakai signal, dan template punya sintaks `@if` serta `@for` yang mudah dibaca.
 
 Kita akan belajar dengan cara yang paling enak, yaitu membuat aplikasi catatan tugas dari nol sampai jadi. Tutorial ini memakai Angular 22.
 
 ## Tujuan
 
-Aplikasi kita nanti bisa:
+Berikut kemampuan aplikasi kita nanti.
 
 - menambah, mencentang, menghapus, dan memfilter tugas
 - menyimpan data di `localStorage`
@@ -27,7 +27,7 @@ Aplikasi kita nanti bisa:
 
 Cek versi Node dengan `node -v`. Kalau masih lama, perbarui dulu lewat nvm atau installer resmi.
 
-## Step 1: Buat proyek
+## 1. Buat proyek
 
 ```bash
 npm install -g @angular/cli@22
@@ -38,14 +38,14 @@ ng serve
 
 Saat ditanya, pilih CSS untuk stylesheet dan `No` untuk server-side rendering, pertanyaan lainnya biarkan default. Buka `http://localhost:4200` dan kamu akan melihat halaman bawaan.
 
-File yang perlu kamu kenal:
+File yang perlu kamu kenal.
 
 - `src/main.ts` menyalakan aplikasi
 - `src/app/app.ts` adalah komponen utama
 - `src/app/app.config.ts` berisi konfigurasi global
 - `src/app/app.routes.ts` berisi daftar halaman
 
-## Step 2: Buat service untuk data
+## 2. Buat service untuk data
 
 Data tugas dipakai oleh lebih dari satu halaman, jadi tempatnya di service, bukan di komponen. Buat file `src/app/tugas.service.ts`.
 
@@ -65,7 +65,7 @@ export class TugasService {
 
 `providedIn: 'root'` berarti hanya ada satu instance service untuk seluruh aplikasi. `asReadonly()` membuat komponen hanya bisa membaca, perubahan harus lewat method service. `effect` berjalan ulang setiap kali signal yang dibacanya berubah, cocok untuk sinkronisasi ke `localStorage`.
 
-Saat mengubah array, selalu buat array baru:
+Saat mengubah array, selalu buat array baru.
 
 ```ts
 tambah(judul: string): void {
@@ -76,7 +76,7 @@ tambah(judul: string): void {
 
 Kalau kamu hanya memakai `push`, referensi array tetap sama dan signal menganggap tidak ada perubahan.
 
-## Step 3: Komponen untuk satu tugas
+## 3. Komponen untuk satu tugas
 
 Buat folder dan file `src/app/item/item.ts`. Komponen ini menerima data dari induknya lewat `input` dan mengirim kejadian ke atas lewat `output`.
 
@@ -92,7 +92,7 @@ export class Item {
 
 Di template, `[checked]` mengikat properti, sedangkan `(change)` mendengarkan event.
 
-## Step 4: Halaman daftar
+## 4. Halaman daftar
 
 Buat `src/app/daftar/daftar.ts`. Di sini kita mengambil service dengan `inject` dan menyiapkan state filter.
 
@@ -110,9 +110,9 @@ protected readonly terlihat = computed(() => {
 
 `computed` adalah nilai turunan. Ia dihitung ulang hanya ketika daftar atau filter berubah. Jangan menyimpan hasil filter di signal terpisah, karena kamu jadi harus menyinkronkannya sendiri.
 
-## Step 5: Form dengan validasi
+## 5. Form dengan validasi
 
-Untuk input, kita pakai reactive forms:
+Untuk input, kita pakai reactive forms.
 
 ```ts
 protected readonly judul = new FormControl('', {
@@ -123,7 +123,7 @@ protected readonly judul = new FormControl('', {
 
 Validator `required` menolak input kosong, dan `pattern(/\S/)` menolak input yang hanya berisi spasi. `ReactiveFormsModule` harus dimasukkan ke `imports` komponen supaya `[formControl]` dikenali. Karena tidak memakai `ngSubmit`, kita panggil `preventDefault()` agar halaman tidak dimuat ulang.
 
-Di `daftar.html`, perulangan dan kondisi kosong ditulis begini:
+Di `daftar.html`, perulangan dan kondisi kosong ditulis begini.
 
 ```html
 @for (t of terlihat(); track t.id) {
@@ -135,9 +135,9 @@ Di `daftar.html`, perulangan dan kondisi kosong ditulis begini:
 
 `track` wajib diisi. Angular memakainya untuk mengenali baris mana yang berubah, sehingga tidak perlu menggambar ulang seluruh daftar.
 
-## Step 6: Ambil data dari API
+## 6. Ambil data dari API
 
-Buat `src/app/inspirasi/inspirasi.ts`. Untuk mengambil data, Angular menyediakan `httpResource`:
+Buat `src/app/inspirasi/inspirasi.ts`. Untuk mengambil data, Angular menyediakan `httpResource`.
 
 ```ts
 protected readonly todos = httpResource<Todo[]>(
@@ -149,9 +149,9 @@ Kita tidak perlu membuat state loading dan error sendiri. Resource sudah punya `
 
 `httpResource` dipakai untuk mengambil data. Untuk menyimpan atau menghapus data ke server, gunakan `HttpClient`.
 
-## Step 7: Routing
+## 7. Routing
 
-Isi `src/app/app.routes.ts`:
+Isi `src/app/app.routes.ts`.
 
 ```ts
 import { Routes } from '@angular/router';
@@ -170,7 +170,7 @@ export const routes: Routes = [
 
 `loadComponent` membuat kode halaman Inspirasi baru diunduh saat halamannya dibuka. Route `**` menangkap alamat yang tidak dikenal. Properti `title` otomatis menjadi judul tab browser.
 
-Terakhir, ganti isi `app.ts` dengan versi di bagian Kode Lengkap. Template-nya kita tulis langsung di file tersebut, jadi hapus file bawaan yang tidak dipakai:
+Terakhir, ganti isi `app.ts` dengan versi di bagian Kode Lengkap. Template-nya kita tulis langsung di file tersebut, jadi hapus file bawaan yang tidak dipakai.
 
 ```bash
 rm src/app/app.html src/app/app.css src/app/app.spec.ts
@@ -178,7 +178,7 @@ rm src/app/app.html src/app/app.css src/app/app.spec.ts
 
 Komponen utama cukup berisi menu dan `router-outlet`, yaitu tempat halaman aktif ditampilkan. Gunakan `routerLink`, bukan `href`, supaya perpindahan halaman tidak memuat ulang aplikasi.
 
-## Step 8: Build
+## 8. Build
 
 ```bash
 ng build
@@ -423,7 +423,7 @@ Server belum mengarahkan semua alamat ke `index.html`.
 
 ## Rangkuman
 
-Lewat satu aplikasi kecil, kamu sudah memakai bagian inti Angular: komponen standalone, signal, `computed` dan `effect`, `input` dan `output`, service dengan `inject`, control flow, reactive forms, routing lazy, dan `httpResource`.
+Lewat satu aplikasi kecil, kamu sudah memakai bagian inti Angular, yaitu komponen standalone, signal, `computed` dan `effect`, `input` dan `output`, service dengan `inject`, control flow, reactive forms, routing lazy, dan `httpResource`.
 
 Langkah berikutnya, coba tambahkan fitur ubah judul tugas, lalu buat unit test untuk `TugasService` dengan `ng test`.
 

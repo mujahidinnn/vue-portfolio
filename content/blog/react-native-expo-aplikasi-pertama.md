@@ -9,7 +9,7 @@ Sudah bisa React dan ingin membuat aplikasi Android atau iOS? Dengan Expo kamu b
 
 ## Tujuan
 
-Aplikasi kita bisa:
+Berikut kemampuan aplikasi kita.
 
 - Menambah barang belanjaan
 - Menandai barang yang sudah dibeli
@@ -19,11 +19,11 @@ Aplikasi kita bisa:
 ## Prasyarat
 
 - Node.js versi LTS terbaru
-- Dasar React: komponen, props, `useState`, dan `useEffect`
+- Dasar React, yaitu komponen, props, `useState`, dan `useEffect`
 - HP Android atau iPhone dengan aplikasi **Expo Go**, atau emulator
 - Komputer dan HP berada di jaringan Wi-Fi yang sama
 
-## Langkah 1: Buat proyek
+## 1. Buat proyek
 
 ```bash
 npx create-expo-app@latest daftar-belanja --template blank-typescript
@@ -35,7 +35,7 @@ Terminal akan menampilkan kode QR. Di Android, pindai dari aplikasi Expo Go. Di 
 
 Template `blank-typescript` hanya berisi satu layar di `App.tsx`, pas untuk belajar. Untuk aplikasi dengan banyak layar, nantinya kamu bisa memakai Expo Router.
 
-## Langkah 2: Pasang paket tambahan
+## 2. Pasang paket tambahan
 
 ```bash
 npx expo install @react-native-async-storage/async-storage react-native-safe-area-context
@@ -46,9 +46,9 @@ Gunakan `npx expo install`, bukan `npm install`. Perintah ini memilih versi pake
 - `async-storage` menyimpan data kecil di perangkat
 - `safe-area-context` menjaga tampilan tidak tertutup poni kamera atau tombol navigasi
 
-## Langkah 3: Kenali komponen dasar
+## 3. Kenali komponen dasar
 
-React Native tidak memakai HTML. Padanannya seperti ini:
+React Native tidak memakai HTML. Padanannya seperti ini.
 
 | Web | React Native |
 | --- | --- |
@@ -60,7 +60,7 @@ React Native tidak memakai HTML. Padanannya seperti ini:
 
 Semua teks wajib berada di dalam `Text`. Styling ditulis sebagai objek JavaScript lewat `StyleSheet.create`, dengan flexbox yang arah bawaannya `column`.
 
-## Langkah 4: Tipe data dan penyimpanan
+## 4. Tipe data dan penyimpanan
 
 Buat file `useItems.ts` di root proyek. Semua urusan data kita taruh di sini.
 
@@ -98,9 +98,9 @@ export function useItems() {
 
 Penanda `ready` penting. Tanpa itu, efek penyimpanan akan jalan lebih dulu dengan array kosong dan menimpa data lama. Kalau pembacaan gagal, `ready` tetap `false` sehingga data lama tidak tertimpa. `AsyncStorage` hanya menyimpan string, makanya dipakai `JSON.stringify` dan `JSON.parse`. Jangan simpan token atau kata sandi di sini karena tidak terenkripsi. Untuk itu ada `expo-secure-store`.
 
-## Langkah 5: Fungsi tambah, tandai, hapus
+## 5. Fungsi tambah, tandai, hapus
 
-Tambahkan di dalam `useItems`, sebelum `return`:
+Tambahkan di dalam `useItems`, sebelum `return`.
 
 ```ts
 function add(name: string) {
@@ -129,9 +129,9 @@ return { items, ready, add, toggle, remove };
 
 State selalu diperbarui dengan membuat array baru, sama seperti di React web.
 
-## Langkah 6: Komponen baris
+## 6. Komponen baris
 
-Buat `ItemRow.tsx`:
+Buat `ItemRow.tsx`.
 
 ```tsx
 import { Pressable, StyleSheet, Text } from "react-native";
@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
 
 Ketuk untuk menandai, tekan lama untuk menghapus. Properti `style` menerima array, sehingga gaya tambahan bisa dipasang sesuai kondisi.
 
-## Langkah 7: Susun layar utama
+## 7. Susun layar utama
 
 Di `App.tsx`, kita gabungkan input, tombol, dan `FlatList`. `FlatList` hanya merender baris yang terlihat di layar, jadi lebih ringan daripada `map` di dalam `ScrollView`.
 
@@ -190,7 +190,7 @@ Di `App.tsx`, kita gabungkan input, tombol, dan `FlatList`. `FlatList` hanya mer
 
 `keyboardShouldPersistTaps="handled"` membuat ketukan pada baris langsung bekerja walau keyboard sedang terbuka. Konfirmasi hapus memakai `Alert.alert`, dialog bawaan sistem operasi.
 
-## Langkah 8: Jalankan dan periksa
+## 8. Jalankan dan periksa
 
 ```bash
 npx tsc --noEmit

@@ -9,7 +9,7 @@ Hampir semua aplikasi frontend butuh tempat menyimpan data. Di tutorial ini kita
 
 ## Tujuan
 
-Di akhir tutorial kamu punya API dengan endpoint berikut:
+Di akhir tutorial kamu punya API dengan endpoint berikut.
 
 | Method | Path | Fungsi |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ Datanya disimpan di SQLite, input divalidasi, dan semua error dibalas dalam bent
 
 Kita memakai `node:sqlite`, modul SQLite bawaan Node.js, jadi tidak perlu memasang server database apa pun.
 
-## Langkah 1: Siapkan proyek
+## 1. Siapkan proyek
 
 ```bash
 mkdir api-tugas
@@ -44,14 +44,14 @@ npm install express zod helmet cors
 
 `type=module` membuat kita bisa memakai `import`. Opsi `--watch` menyalakan ulang server setiap kali file disimpan, sehingga kamu tidak perlu nodemon.
 
-Fungsi tiap paket:
+Fungsi tiap paket.
 
 - `express` untuk routing dan middleware
 - `zod` untuk memvalidasi input
 - `helmet` untuk memasang header keamanan
 - `cors` agar API bisa dipanggil dari frontend di origin lain
 
-Struktur akhirnya seperti ini:
+Struktur akhirnya seperti ini.
 
 ```text
 api-tugas/
@@ -62,9 +62,9 @@ api-tugas/
 |_ package.json
 ```
 
-## Langkah 2: Server pertama
+## 2. Server pertama
 
-Buat `app.js`:
+Buat `app.js`.
 
 ```js
 import express from "express";
@@ -76,7 +76,7 @@ app.get("/", (req, res) => {
 });
 ```
 
-Lalu `server.js`:
+Lalu `server.js`.
 
 ```js
 import { app } from "./app.js";
@@ -93,9 +93,9 @@ Aplikasi sengaja dipisah dari `listen`. Nanti saat pengujian, kita bisa mengimpo
 
 Jalankan `npm run dev`, lalu buka `http://localhost:3000`.
 
-## Langkah 3: Siapkan database
+## 3. Siapkan database
 
-Buat `db.js`:
+Buat `db.js`.
 
 ```js
 import { DatabaseSync } from "node:sqlite";
@@ -113,9 +113,9 @@ db.exec(`
 
 `CREATE TABLE IF NOT EXISTS` aman dijalankan berulang kali. SQLite tidak punya tipe boolean, jadi kolom `done` berisi `0` atau `1`. Lokasi file database bisa diganti lewat `DB_FILE`, berguna untuk pengujian dengan database di memori.
 
-## Langkah 4: Baca data
+## 4. Baca data
 
-Tambahkan di `app.js`:
+Tambahkan di `app.js`.
 
 ```js
 import { db } from "./db.js";
@@ -142,13 +142,13 @@ app.get("/tasks/:id", (req, res) => {
 });
 ```
 
-Perhatikan tanda `?` pada query. Itu prepared statement: nilai dari pengguna dikirim terpisah dari perintah SQL, sehingga aman dari SQL injection. Jangan pernah menyusun query dengan menempelkan input pengguna ke dalam string.
+Perhatikan tanda `?` pada query. Itu prepared statement. Nilai dari pengguna dikirim terpisah dari perintah SQL, sehingga aman dari SQL injection. Jangan pernah menyusun query dengan menempelkan input pengguna ke dalam string.
 
 `req.params.id` selalu string, makanya diubah dengan `Number`. Kalau isinya bukan angka, hasilnya `NaN`, baris tidak ditemukan, dan pengguna mendapat 404.
 
-## Langkah 5: Validasi dan tambah data
+## 5. Validasi dan tambah data
 
-Jangan percaya input dari luar. Kita buat skema dengan Zod:
+Jangan percaya input dari luar. Kita buat skema dengan Zod.
 
 ```js
 import { z } from "zod";
@@ -173,7 +173,7 @@ app.post("/tasks", (req, res) => {
 
 Status `201` artinya data baru berhasil dibuat.
 
-## Langkah 6: Ubah dan hapus
+## 6. Ubah dan hapus
 
 ```js
 app.patch("/tasks/:id", (req, res) => {
@@ -204,11 +204,11 @@ app.delete("/tasks/:id", (req, res) => {
 
 `partial()` membuat semua field opsional, cocok untuk PATCH yang hanya mengirim bagian yang berubah. Status `204` berarti berhasil tanpa isi balasan.
 
-## Langkah 7: Penanganan error
+## 7. Penanganan error
 
 Di Express 5, error yang dilempar dari handler, termasuk dari handler `async`, otomatis diteruskan ke middleware error. Jadi kamu tidak perlu membungkus setiap route dengan `try` dan `catch`.
 
-Letakkan ini setelah semua route:
+Letakkan ini setelah semua route.
 
 ```js
 app.use((req, res) => {
@@ -231,9 +231,9 @@ Middleware error dikenali dari jumlah parameternya, yaitu empat. Walaupun `next`
 
 Terakhir, pasang `helmet()` dan `cors()` di bagian paling atas. Saat produksi, batasi `cors` ke domain frontend kamu lewat variabel `CORS_ORIGIN`.
 
-## Langkah 8: Uji API
+## 8. Uji API
 
-Coba dulu secara manual:
+Coba dulu secara manual.
 
 ```bash
 curl -X POST http://localhost:3000/tasks \

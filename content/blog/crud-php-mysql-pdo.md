@@ -5,13 +5,13 @@ date: 2026-12-16
 thumbnail: /blog/crud-php-mysql-pdo.webp
 ---
 
-Hampir semua aplikasi web ujung-ujungnya melakukan empat hal terhadap data: menambah, menampilkan, mengubah, dan menghapus. Kalau kamu sudah paham CRUD dengan benar, kamu akan jauh lebih mudah mempelajari framework apa pun setelahnya, karena framework pada dasarnya hanya merapikan pekerjaan yang sama.
+Hampir semua aplikasi web ujung-ujungnya melakukan empat hal terhadap data, yaitu menambah, menampilkan, mengubah, dan menghapus. Kalau kamu sudah paham CRUD dengan benar, kamu akan jauh lebih mudah mempelajari framework apa pun setelahnya, karena framework pada dasarnya hanya merapikan pekerjaan yang sama.
 
 Di tutorial ini kita akan membuat aplikasi pencatatan buku dengan PHP polos, MySQL, dan PDO. Tanpa framework dan tanpa library tambahan, supaya kamu bisa melihat setiap bagiannya.
 
 ## Tujuan
 
-Setelah selesai, kamu punya aplikasi yang bisa:
+Setelah selesai, kamu punya aplikasi dengan fitur berikut.
 
 - menampilkan dan mencari daftar buku
 - menambah dan mengubah buku dengan validasi di server
@@ -20,21 +20,21 @@ Setelah selesai, kamu punya aplikasi yang bisa:
 
 ## Persiapan
 
-Yang kamu butuhkan:
+Yang kamu butuhkan.
 
 - PHP 8.2 atau lebih baru, dengan ekstensi `pdo_mysql` dan `mbstring`
 - MySQL 8 atau MariaDB yang masih didukung
 - editor kode dan terminal
 - secangkir kopi
 
-Kalau kamu memakai Ubuntu atau Debian, pasang semuanya dengan perintah ini:
+Kalau kamu memakai Ubuntu atau Debian, pasang semuanya dengan perintah ini.
 
 ```bash
 sudo apt update
 sudo apt install php-cli php-mysql php-mbstring mysql-server
 ```
 
-Pengguna Windows bisa memakai XAMPP atau Laragon, sedangkan pengguna macOS bisa memakai Homebrew (`brew install php mysql`). Setelah itu pastikan PHP dan ekstensinya terbaca:
+Pengguna Windows bisa memakai XAMPP atau Laragon, sedangkan pengguna macOS bisa memakai Homebrew (`brew install php mysql`). Setelah itu pastikan PHP dan ekstensinya terbaca.
 
 ```bash
 php -v
@@ -43,14 +43,14 @@ php -m
 
 Di daftar hasil `php -m` harus ada `pdo_mysql` dan `mbstring`.
 
-## Step 1: Siapkan struktur folder
+## 1. Siapkan struktur folder
 
 ```bash
 mkdir -p crud-buku/public crud-buku/src
 cd crud-buku
 ```
 
-Susunannya nanti seperti ini:
+Susunannya nanti seperti ini.
 
 ```text
 crud-buku/
@@ -65,9 +65,9 @@ crud-buku/
 
 Hanya folder `public` yang akan dibuka oleh web server. File konfigurasi di `src` tidak bisa diakses langsung lewat browser. Kebiasaan kecil ini menghindarkan kamu dari kebocoran kredensial ketika server salah konfigurasi.
 
-## Step 2: Buat database dan user
+## 2. Buat database dan user
 
-Buat file `schema.sql` di folder utama:
+Buat file `schema.sql` di folder utama.
 
 ```sql
 CREATE DATABASE IF NOT EXISTS perpustakaan
@@ -86,13 +86,13 @@ CREATE TABLE IF NOT EXISTS buku (
 
 Kita memakai `utf8mb4` supaya semua karakter, termasuk emoji, tersimpan dengan benar. Kolom `id` menjadi primary key yang nilainya naik otomatis, dan `dibuat_pada` terisi sendiri saat data dimasukkan.
 
-Jalankan file tersebut:
+Jalankan file tersebut.
 
 ```bash
 sudo mysql < schema.sql
 ```
 
-Jangan menghubungkan aplikasi memakai user `root`. Buka shell MySQL dengan `sudo mysql`, lalu buat user khusus:
+Jangan menghubungkan aplikasi memakai user `root`. Buka shell MySQL dengan `sudo mysql`, lalu buat user khusus.
 
 ```sql
 CREATE USER 'app'@'localhost' IDENTIFIED BY 'ganti-dengan-password-kuat';
@@ -101,7 +101,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON perpustakaan.* TO 'app'@'localhost';
 
 User ini hanya boleh membaca dan memanipulasi data di satu database. Kalau suatu saat ada celah di aplikasi, dampaknya tidak merembet ke seluruh server.
 
-## Step 3: Koneksi dan fungsi bantu
+## 3. Koneksi dan fungsi bantu
 
 Buat `src/bootstrap.php`. File ini dipanggil oleh semua halaman.
 
@@ -120,7 +120,7 @@ function db(): PDO
 }
 ```
 
-Ada tiga opsi yang penting di sini:
+Ada tiga opsi yang penting di sini.
 
 - `ERRMODE_EXCEPTION` membuat kesalahan query langsung melempar exception, jadi tidak ada kegagalan yang lewat diam-diam. Sejak PHP 8 ini sudah default, tetapi menuliskannya membuat niat kita jelas.
 - `FETCH_ASSOC` membuat hasil query berupa array dengan nama kolom sebagai key.
@@ -132,9 +132,9 @@ Di file yang sama ada tiga fungsi bantu. Fungsi `e()` mengubah karakter khusus H
 
 Versi lengkapnya ada di bagian kode akhir. Kredensial dibaca dari environment variable, jadi password tidak ikut masuk ke repository.
 
-## Step 4: Tampilkan dan cari data (Read)
+## 4. Tampilkan dan cari data (Read)
 
-Buat `public/index.php`. Bagian atasnya mengambil data:
+Buat `public/index.php`. Bagian atasnya mengambil data.
 
 ```php
 $cari = input_teks($_GET, 'cari');
@@ -155,21 +155,21 @@ $daftar = $stmt->fetchAll();
 
 `addcslashes` membuat karakter `%` dan `_` yang diketik pengguna dicari apa adanya, bukan sebagai wildcard. Perhatikan juga kita memakai dua placeholder, `:judul` dan `:penulis`, karena saat emulasi dimatikan satu nama placeholder tidak bisa dipakai dua kali.
 
-Di bagian HTML, setiap nilai dari database dibungkus `e()`:
+Di bagian HTML, setiap nilai dari database dibungkus `e()`.
 
 ```php
 <td><?= e($buku['judul']) ?></td>
 ```
 
-## Step 5: Tambah dan ubah data (Create dan Update)
+## 5. Tambah dan ubah data (Create dan Update)
 
-Form tambah dan form ubah isinya sama, jadi cukup satu file: `public/form.php`. Kalau URL membawa `?id=3`, artinya mode ubah. Kalau tidak, mode tambah.
+Form tambah dan form ubah isinya sama, jadi cukup satu file. `public/form.php`. Kalau URL membawa `?id=3`, artinya mode ubah. Kalau tidak, mode tambah.
 
 ```php
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT) ?: null;
 ```
 
-Ketika form dikirim, urutannya selalu sama: cek CSRF, ambil input, validasi, baru simpan.
+Ketika form dikirim, urutannya selalu sama, yaitu cek CSRF, ambil input, validasi, baru simpan.
 
 ```php
 if ($errors === []) {
@@ -190,9 +190,9 @@ Redirect dengan status 303 setelah menyimpan membuat tombol refresh tidak mengir
 
 Atribut `required` dan `maxlength` di HTML hanya membantu pengguna. Validasi yang benar-benar menjaga data adalah yang ada di PHP, sebab request bisa dikirim tanpa melewati form.
 
-## Step 6: Hapus data (Delete)
+## 6. Hapus data (Delete)
 
-Penghapusan tidak boleh lewat link biasa. Link dikirim dengan method GET, dan GET bisa dipicu oleh crawler, prefetch browser, atau gambar di situs lain. Karena itu tombol hapus di daftar berupa form kecil bermethod POST, dan `public/hapus.php` menolak method lain:
+Penghapusan tidak boleh lewat link biasa. Link dikirim dengan method GET, dan GET bisa dipicu oleh crawler, prefetch browser, atau gambar di situs lain. Karena itu tombol hapus di daftar berupa form kecil bermethod POST, dan `public/hapus.php` menolak method lain.
 
 ```php
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -202,9 +202,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 cek_csrf();
 ```
 
-## Step 7: Jalankan aplikasinya
+## 7. Jalankan aplikasinya
 
-PHP sudah punya server bawaan untuk pengembangan:
+PHP sudah punya server bawaan untuk pengembangan.
 
 ```bash
 DB_USER=app DB_PASS='ganti-dengan-password-kuat' php -S localhost:8000 -t public
@@ -457,7 +457,7 @@ Session habis atau form dibuka terlalu lama. Muat ulang halaman lalu kirim lagi.
 
 ## Rangkuman
 
-Kamu sudah membuat CRUD lengkap dengan PHP dan MySQL. Ingat empat aturan ini di proyek apa pun: semua input masuk query lewat prepared statement, semua output di-escape, semua perubahan data memakai POST dengan token CSRF, dan validasi selalu dilakukan di server.
+Kamu sudah membuat CRUD lengkap dengan PHP dan MySQL. Ingat empat aturan ini di proyek apa pun, yaitu semua input masuk query lewat prepared statement, semua output di-escape, semua perubahan data memakai POST dengan token CSRF, dan validasi selalu dilakukan di server.
 
 Sebagai latihan berikutnya, coba tambahkan pagination dengan `LIMIT` dan `OFFSET`, atau fitur login memakai `password_hash()` dan `password_verify()`.
 

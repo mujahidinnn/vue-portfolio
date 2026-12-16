@@ -1,17 +1,17 @@
 ---
-title: "CV Builder di Browser Tanpa Server: State, Template, dan Export PDF"
+title: "CV Builder di Browser Tanpa Server, State, Template, dan Export PDF"
 description: Cara VISTEE menyimpan data CV di localStorage, merender banyak template dari satu sumber data, memotong foto, dan membuat PDF lewat window.print().
 date: 2026-12-03
 thumbnail: /blog/cv-builder-di-browser-tanpa-server.webp
 ---
 
-VISTEE adalah CV builder yang saya buat dengan React: isi data diri, pengalaman, pendidikan, skill, dan bahasa, lalu lihat pratinjau A4-nya berubah langsung di sebelah form. Tidak ada akun dan tidak ada backend untuk data CV. Nama, kontak, dan riwayat kerja diolah dan disimpan di browser.
+VISTEE adalah CV builder yang saya buat dengan React, yaitu isi data diri, pengalaman, pendidikan, skill, dan bahasa, lalu lihat pratinjau A4-nya berubah langsung di sebelah form. Tidak ada akun dan tidak ada backend untuk data CV. Nama, kontak, dan riwayat kerja diolah dan disimpan di browser.
 
 Konsekuensinya, hal-hal yang biasanya dibereskan server (penyimpanan, migrasi data, pengolahan foto, pembuatan PDF) harus punya jawaban di sisi client. Begini bentuknya di kode.
 
 ## 1. Satu store Zustand, disimpan ke localStorage
 
-Seluruh isi CV ada di satu objek `cvData` di dalam store Zustand. Setiap form hanya memanggil action seperti `updatePersonalInfo` atau `updateExperience`, dan kanvas pratinjau berlangganan ke objek yang sama. Penyimpanannya memakai middleware `persist`:
+Seluruh isi CV ada di satu objek `cvData` di dalam store Zustand. Setiap form hanya memanggil action seperti `updatePersonalInfo` atau `updateExperience`, dan kanvas pratinjau berlangganan ke objek yang sama. Penyimpanannya memakai middleware `persist`.
 
 ```ts
 {
@@ -23,7 +23,7 @@ Seluruh isi CV ada di satu objek `cvData` di dalam store Zustand. Setiap form ha
 
 `partialize` memastikan yang ditulis ke localStorage hanya `cvData`. State navigasi seperti `activeSection` tidak ikut, jadi tab yang sedang terbuka tidak diperlakukan sebagai bagian dari dokumen. Preferensi bahasa UI (Indonesia atau Inggris) disimpan terpisah di key sendiri, dengan fallback ke `navigator.language` kalau belum pernah dipilih.
 
-Update-nya ditulis immutable dengan spread biasa:
+Update-nya ditulis immutable dengan spread biasa.
 
 ```ts
 updateExperience: (id, data) =>
@@ -41,7 +41,7 @@ Item baru mendapat id dari `crypto.randomUUID()`, tanpa library tambahan.
 
 ## 2. Data lama di browser pengguna tetap harus terbaca
 
-Tanpa server, tidak ada tempat untuk menjalankan migrasi. Data yang tersimpan di browser bisa saja berasal dari versi aplikasi yang belum punya field tertentu. Karena itu `persist` diberi fungsi `merge` sendiri:
+Tanpa server, tidak ada tempat untuk menjalankan migrasi. Data yang tersimpan di browser bisa saja berasal dari versi aplikasi yang belum punya field tertentu. Karena itu `persist` diberi fungsi `merge` sendiri.
 
 ```ts
 merge: (persisted, current) => {
@@ -69,7 +69,7 @@ Nilai default dipakai sebagai alas, lalu data tersimpan menimpanya. `personalInf
 
 ## 3. Zod sebagai sumber tipe
 
-Bentuk data CV didefinisikan sebagai schema Zod, lalu tipe TypeScript diturunkan darinya:
+Bentuk data CV didefinisikan sebagai schema Zod, lalu tipe TypeScript diturunkan darinya.
 
 ```ts
 export const ExperienceSchema = z.object({
@@ -89,11 +89,11 @@ Schema tersebut menjadi satu sumber definisi tipe untuk seluruh data CV.
 
 Saat runtime, penjagaannya ada di form. Mencentang "masih bekerja di sini" mengosongkan dan menonaktifkan tanggal selesai, input foto dibatasi dengan `accept="image/*"`, dan item kontak yang kosong tidak dirender.
 
-## 4. Template: warna dan layout dipisah
+## 4. Template, warna dan layout dipisah
 
-Tampilan CV ditentukan dua pilihan: 15 preset tema (8 kreatif, 7 bergaya ATS) dan 10 layout (5 dan 5). Preset tema adalah data murni berisi warna, font, dan gaya judul section. Layout adalah komponen React yang menerima `cvData`, `preset`, dan `settings`.
+Tampilan CV ditentukan dua pilihan. 15 preset tema (8 kreatif, 7 bergaya ATS) dan 10 layout (5 dan 5). Preset tema adalah data murni berisi warna, font, dan gaya judul section. Layout adalah komponen React yang menerima `cvData`, `preset`, dan `settings`.
 
-Pengaturan pengguna diterjemahkan dulu menjadi nilai siap pakai, misalnya spacing menjadi angka skala dan bentuk avatar menjadi `border-radius`:
+Pengaturan pengguna diterjemahkan dulu menjadi nilai siap pakai, misalnya spacing menjadi angka skala dan bentuk avatar menjadi `border-radius`.
 
 ```ts
 const SPACING_MAP: Record<ThemeConfig["spacing"], number> = {
@@ -103,7 +103,7 @@ const SPACING_MAP: Record<ThemeConfig["spacing"], number> = {
 };
 ```
 
-Panel tema hanya menampilkan layout dari keluarga yang sama dengan temanya. Tetapi pengguna bisa berganti tema dari kreatif ke ATS sementara layout lama masih tersimpan. `CvCanvas` menangani kombinasi itu saat render:
+Panel tema hanya menampilkan layout dari keluarga yang sama dengan temanya. Tetapi pengguna bisa berganti tema dari kreatif ke ATS sementara layout lama masih tersimpan. `CvCanvas` menangani kombinasi itu saat render.
 
 ```ts
 let effectiveLayout = layout;
@@ -117,7 +117,7 @@ Pilihan di store tidak diubah, hanya hasil rendernya yang dikoreksi. Karena kont
 
 ## 5. Foto diproses di canvas
 
-Foto dibaca dengan `FileReader` menjadi data URL dan masuk ke `personalInfo.photo`, tanpa upload ke mana pun. Untuk memotongnya, `react-easy-crop` menyediakan UI dengan rasio 1:1 dan slider zoom, lalu hasil koordinat pikselnya digambar ulang di elemen canvas:
+Foto dibaca dengan `FileReader` menjadi data URL dan masuk ke `personalInfo.photo`, tanpa upload ke mana pun. Untuk memotongnya, `react-easy-crop` menyediakan UI dengan rasio 1:1 dan slider zoom, lalu hasil koordinat pikselnya digambar ulang di elemen canvas.
 
 ```ts
 ctx.drawImage(
@@ -139,7 +139,7 @@ Hasilnya data URL JPEG yang menggantikan foto sebelumnya di store.
 
 ## 6. PDF lewat dialog print browser
 
-Saya tidak memakai library PDF. Tombol Print dan Download PDF sama-sama memanggil `window.print()`:
+Saya tidak memakai library PDF. Tombol Print dan Download PDF sama-sama memanggil `window.print()`.
 
 ```ts
 const triggerPrint = (filename: string, onDone?: () => void) => {
@@ -159,7 +159,7 @@ const triggerPrint = (filename: string, onDone?: () => void) => {
 
 Judul dokumen diganti sementara menjadi `CV-Nama-Lengkap`, yang umumnya dipakai browser sebagai nama file saat menyimpan PDF, lalu dikembalikan pada event `afterprint`. Bedanya, tombol Download PDF juga membuka modal dukungan setelah dialog print ditutup.
 
-Sisanya dikerjakan CSS:
+Sisanya dikerjakan CSS.
 
 ```css
 @media print {
@@ -193,7 +193,7 @@ Di layar, kanvas berukuran tetap 794 × 1123 px. Supaya muat di panel sempit, ko
 
 ## 7. Cakupan privasi
 
-"Tanpa server" di sini berarti data CV tidak dikirim ke backend, karena memang tidak ada backend yang menerimanya. Itu tidak sama dengan halaman tanpa request pihak ketiga: font web, misalnya, masih dimuat dari Google Fonts. Penyimpanan lokal juga berarti data terikat pada browser tersebut. Pindah perangkat atau menghapus data situs berarti mulai dari awal.
+"Tanpa server" di sini berarti data CV tidak dikirim ke backend, karena memang tidak ada backend yang menerimanya. Itu tidak sama dengan halaman tanpa request pihak ketiga, yaitu font web, misalnya, masih dimuat dari Google Fonts. Penyimpanan lokal juga berarti data terikat pada browser tersebut. Pindah perangkat atau menghapus data situs berarti mulai dari awal.
 
 ## Pelajaran
 

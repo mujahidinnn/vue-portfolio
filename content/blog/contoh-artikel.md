@@ -7,7 +7,7 @@ draft: true
 ---
 
 Artikel `draft: true` hanya muncul saat `yarn dev`, tidak ikut build. Hapus baris itu untuk menerbitkan.
-Nama file = URL: `content/blog/contoh-artikel.md` → `/blog/contoh-artikel`.
+Nama file = URL. `content/blog/contoh-artikel.md` → `/blog/contoh-artikel`.
 
 ## Subjudul
 

@@ -5,13 +5,13 @@ date: 2026-12-01
 thumbnail: /blog/latihan-kode-di-browser-ruang-materi.webp
 ---
 
-Ruang Materi adalah platform belajar ngoding berbahasa Indonesia yang saya bangun dengan Astro, React, dan Supabase. Di setiap bab ada latihan kode: pelajar menulis HTML/CSS, JavaScript, Express, Python, PHP, bahkan perintah MikroTik, lalu menekan **Periksa** dan langsung tahu kodenya lolos atau belum.
+Ruang Materi adalah platform belajar ngoding berbahasa Indonesia yang saya bangun dengan Astro, React, dan Supabase. Di setiap bab ada latihan kode, yaitu pelajar menulis HTML/CSS, JavaScript, Express, Python, PHP, bahkan perintah MikroTik, lalu menekan **Periksa** dan langsung tahu kodenya lolos atau belum.
 
-Pilihan termudahnya adalah mengirim kode ke server lalu menjalankannya di container. Tapi itu berarti biaya, antrean, dan risiko keamanan dari kode orang lain yang jalan di mesin saya. Jadi saya memilih cara lain: **semua kode dijalankan di browser pelajar sendiri**, di dalam sandbox. Yang tetap dinilai di server hanya satu hal yang memang harus bisa dipercaya, yaitu ujian akhir.
+Pilihan termudahnya adalah mengirim kode ke server lalu menjalankannya di container. Tapi itu berarti biaya, antrean, dan risiko keamanan dari kode orang lain yang jalan di mesin saya. Jadi saya memilih cara lain. **semua kode dijalankan di browser pelajar sendiri**, di dalam sandbox. Yang tetap dinilai di server hanya satu hal yang memang harus bisa dipercaya, yaitu ujian akhir.
 
 ## 1. Iframe sandbox tanpa same-origin
 
-Setiap kali kode dijalankan, saya membuat dokumen HTML utuh lalu memasukkannya ke iframe lewat `srcdoc`. Iframe-nya hanya diberi `allow-scripts`, tanpa `allow-same-origin`. Akibatnya iframe punya origin `null`: script di dalamnya jalan, tapi tidak bisa membaca cookie, localStorage, atau sesi login halaman induk.
+Setiap kali kode dijalankan, saya membuat dokumen HTML utuh lalu memasukkannya ke iframe lewat `srcdoc`. Iframe-nya hanya diberi `allow-scripts`, tanpa `allow-same-origin`. Akibatnya iframe punya origin `null`, yaitu script di dalamnya jalan, tapi tidak bisa membaca cookie, localStorage, atau sesi login halaman induk.
 
 ```ts
 const nonce = crypto.randomUUID();
@@ -39,7 +39,7 @@ Untuk latihan HTML/CSS, iframe ini sekaligus menjadi pratinjau yang dilihat pela
 
 ## 2. Worker di dalam iframe, dan dua lapis batas waktu
 
-Musuh utama runner di browser adalah `while (true) {}`. Kalau loop seperti itu jalan di thread halaman, tab langsung beku. Karena itu latihan JavaScript dan Express dijalankan di **Web Worker** yang dibuat dari Blob di dalam iframe:
+Musuh utama runner di browser adalah `while (true) {}`. Kalau loop seperti itu jalan di thread halaman, tab langsung beku. Karena itu latihan JavaScript dan Express dijalankan di **Web Worker** yang dibuat dari Blob di dalam iframe.
 
 ```js
 const w = new Worker(URL.createObjectURL(new Blob([workerSrc], { type: "text/javascript" })));
@@ -49,7 +49,7 @@ w.onerror = (e) => { e.preventDefault(); post({ logs: [], results: [], error: e.
 
 Halaman induk memasang timer 3 detik. Kalau waktu habis, `srcdoc` iframe dikosongkan. Mengganti dokumen ikut mematikan worker di dalamnya, sehingga loop yang kabur benar-benar berhenti.
 
-Masih ada kasus kode yang harus jalan di thread halaman, misalnya latihan DOM. Untuk itu ada lapis kedua: sebelum dijalankan, kode pelajar dilewatkan ke `guardLoops`, yang menyisipkan pemanggilan `__lp()` di awal setiap badan `for`, `while`, dan `do`. String, template literal, dan komentar dilewati.
+Masih ada kasus kode yang harus jalan di thread halaman, misalnya latihan DOM. Untuk itu ada lapis kedua, yaitu sebelum dijalankan, kode pelajar dilewatkan ke `guardLoops`, yang menyisipkan pemanggilan `__lp()` di awal setiap badan `for`, `while`, dan `do`. String, template literal, dan komentar dilewati.
 
 ```ts
 const start = Date.now();
@@ -60,9 +60,9 @@ g.__lp = () => {
 
 Batas di dalam sandbox (2,5 detik) sengaja lebih pendek dari batas di halaman induk (3 detik), supaya loop sempat melempar error yang rapi sebelum dipotong paksa. Penjagaan ini menyasar loop berkurung kurawal, tanpa perlu parser penuh.
 
-## 3. Memeriksa jawaban: tes sebagai ekspresi
+## 3. Memeriksa jawaban, tes sebagai ekspresi
 
-Setiap latihan punya daftar tes berbentuk `{ name, check }`. `check` adalah ekspresi yang harus bernilai `true` setelah kode pelajar dijalankan. Engine sandbox menjalankan setup, lalu kode pelajar, lalu setiap tes satu per satu:
+Setiap latihan punya daftar tes berbentuk `{ name, check }`. `check` adalah ekspresi yang harus bernilai `true` setelah kode pelajar dijalankan. Engine sandbox menjalankan setup, lalu kode pelajar, lalu setiap tes satu per satu.
 
 ```ts
 const err = load(p.setup) ?? load(p.code);
@@ -78,9 +78,9 @@ for (const t of p.tests) {
 
 `load` menjalankan kode sebagai *classic script*, bukan `eval`. Alasannya, classic script berbagi lingkup leksikal global, jadi `const total = ...` yang ditulis pelajar tetap terlihat oleh tes berikutnya. Semua `console.log` juga dialihkan ke array `logs` agar bisa ditampilkan di panel output.
 
-Satu detail kecil yang sempat bikin bug: data yang disisipkan ke `<script>` di-escape karakter `<`-nya. Tanpa itu, kode pelajar yang mengandung `</script>` bisa menutup harness lebih awal.
+Satu detail kecil yang sempat bikin bug. Data yang disisipkan ke `<script>` di-escape karakter `<`-nya. Tanpa itu, kode pelajar yang mengandung `</script>` bisa menutup harness lebih awal.
 
-## 4. Python dan PHP: tetap di browser, lewat WebAssembly
+## 4. Python dan PHP, tetap di browser, lewat WebAssembly
 
 Python dijalankan dengan **Pyodide**, dan PHP dengan **php-wasm**, keduanya di worker dalam iframe yang sama. Masalahnya, mengunduh runtime bisa makan belasan detik. Kalau timer 3 detik langsung berlaku, latihan pertama selalu gagal.
 
@@ -88,11 +88,11 @@ Solusinya, timer awal untuk Python/PHP dibuat 60 detik. Begitu runtime siap, wor
 
 Untuk Python, iframe-nya juga dipakai ulang selama halaman terbuka agar Pyodide cukup dimuat sekali. Supaya run sebelumnya tidak mengotori run berikutnya, setiap run memakai `globals` baru dan isi `builtins` dikembalikan ke kondisi awal. Fungsi `input()` sengaja diganti dengan fungsi yang melempar pesan "input() tidak tersedia di latihan ini", karena tidak ada keyboard interaktif di sandbox.
 
-## 5. Ujian akhir: dinilai di database, bukan di browser
+## 5. Ujian akhir, dinilai di database, bukan di browser
 
 Untuk latihan, saya menerima kenyataan bahwa tesnya publik. Di database, baris `code_progress` hanya berarti "sudah dijalankan dan lolos", bukan bukti. Pelajar yang mau curang di latihan hanya merugikan dirinya sendiri.
 
-Ujian akhir berbeda, karena hasilnya menjadi sertifikat. Di sini kunci jawaban **tidak pernah dikirim ke browser**. Semua logikanya ada di fungsi Postgres `security definer` di Supabase:
+Ujian akhir berbeda, karena hasilnya menjadi sertifikat. Di sini kunci jawaban **tidak pernah dikirim ke browser**. Semua logikanya ada di fungsi Postgres `security definer` di Supabase.
 
 - `start_exam_attempt` mengambil soal acak dari bank soal, mengacak urutan opsi per soal, lalu menyimpan urutan itu di baris percobaan beserta tenggat waktu.
 - `exam_attempt_questions` mengembalikan soal dan opsi dalam urutan yang sudah diacak, tanpa kunci.
@@ -110,7 +110,7 @@ select count(*) filter (
 from public.exam_questions q where q.id = any(a.question_ids);
 ```
 
-Fungsi ini juga mengunci baris percobaan dengan `for update`, menolak jawaban untuk soal yang bukan bagian dari percobaan itu, dan menolak pengumpulan ganda. Timer di browser hanya tampilan: hitung mundurnya diambil dari selisih tenggat server, jadi HP yang jamnya salah tetap mengumpulkan tepat waktu, dan yang benar-benar menentukan tetap `now()` di database.
+Fungsi ini juga mengunci baris percobaan dengan `for update`, menolak jawaban untuk soal yang bukan bagian dari percobaan itu, dan menolak pengumpulan ganda. Timer di browser hanya tampilan, yaitu hitung mundurnya diambil dari selisih tenggat server, jadi HP yang jamnya salah tetap mengumpulkan tepat waktu, dan yang benar-benar menentukan tetap `now()` di database.
 
 ## Hasilnya
 
@@ -124,4 +124,4 @@ Pelajaran terbesar buat saya adalah memisahkan apa yang perlu dipercaya dan apa 
 ## Baca juga
 
 - [Aplikasi local-first tanpa backend](/blog/aplikasi-local-first-tanpa-backend-dexie)
-- [Ruang Materi: dari slide jadi kursus online](/blog/ruang-materi-dari-slide-ke-kursus-online)
+- [Ruang Materi, dari slide jadi kursus online](/blog/ruang-materi-dari-slide-ke-kursus-online)

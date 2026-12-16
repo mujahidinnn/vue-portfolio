@@ -6,7 +6,7 @@ thumbnail: /blog/menangani-kerentanan-dependensi-nodejs.webp
 ---
 `npm install` selesai, lalu muncul tulisan seperti "5 vulnerabilities". Di tutorial ini kamu akan belajar membaca peringatan itu, menentukan mana yang mendesak, memperbaikinya tanpa merusak aplikasi, dan memasang pemeriksaan otomatis.
 
-Peringatan kerentanan tidak selalu berarti aplikasimu bisa diserang. Sebaliknya, mengabaikan semuanya juga berbahaya. Yang kamu butuhkan adalah alur yang jelas: lihat, nilai, perbaiki, verifikasi, lalu cegah.
+Peringatan kerentanan tidak selalu berarti aplikasimu bisa diserang. Sebaliknya, mengabaikan semuanya juga berbahaya. Yang kamu butuhkan adalah alur yang jelas, yaitu lihat, nilai, perbaiki, verifikasi, lalu cegah.
 
 ## Prasyarat
 
@@ -16,7 +16,7 @@ Peringatan kerentanan tidak selalu berarti aplikasimu bisa diserang. Sebaliknya,
 
 Pada contoh di bawah, `nama-paket` adalah pengganti nama paket yang muncul di laporanmu.
 
-## Langkah 1: Mulai dari kondisi bersih
+## 1. Mulai dari kondisi bersih
 
 ```bash
 git status
@@ -30,14 +30,14 @@ Buat branch khusus dan pastikan test serta build lolos sebelum mengubah apa pun.
 
 Jika proyek belum punya lockfile, buat dengan `npm install --package-lock-only`, karena `npm audit` membutuhkannya.
 
-## Langkah 2: Baca hasil audit
+## 2. Baca hasil audit
 
 ```bash
 npm audit
 npm audit --json > audit.json
 ```
 
-`npm audit` mengirim daftar dependensimu ke registry, lalu menampilkan paket yang cocok dengan advisory keamanan. Bentuk laporannya kira-kira begini:
+`npm audit` mengirim daftar dependensimu ke registry, lalu menampilkan paket yang cocok dengan advisory keamanan. Bentuk laporannya kira-kira begini.
 
 ```text
 nama-paket  <2.1.4
@@ -49,27 +49,27 @@ node_modules/nama-paket
   Depends on vulnerable versions of nama-paket
 ```
 
-Perhatikan lima hal: rentang versi yang terdampak, tingkat keparahan (`low`, `moderate`, `high`, `critical`), tautan advisory, ketersediaan perbaikan, dan paket mana yang bergantung padanya. Buka tautan advisory-nya. Di sana dijelaskan fungsi atau konfigurasi mana yang rentan, serta versi yang sudah diperbaiki. File JSON berguna jika laporannya panjang atau ingin diolah. Hapus setelah selesai agar tidak ikut ter-commit.
+Perhatikan lima hal, yaitu rentang versi yang terdampak, tingkat keparahan (`low`, `moderate`, `high`, `critical`), tautan advisory, ketersediaan perbaikan, dan paket mana yang bergantung padanya. Buka tautan advisory-nya. Di sana dijelaskan fungsi atau konfigurasi mana yang rentan, serta versi yang sudah diperbaiki. File JSON berguna jika laporannya panjang atau ingin diolah. Hapus setelah selesai agar tidak ikut ter-commit.
 
-## Langkah 3: Cari asal paketnya
+## 3. Cari asal paketnya
 
 ```bash
 npm ls nama-paket
 npm explain nama-paket
 ```
 
-`npm ls` menampilkan pohon dependensi yang mengarah ke paket itu, sedangkan `npm explain` menjelaskan alasan paket tersebut terpasang. Hasilnya menentukan cara memperbaiki:
+`npm ls` menampilkan pohon dependensi yang mengarah ke paket itu, sedangkan `npm explain` menjelaskan alasan paket tersebut terpasang. Hasilnya menentukan cara memperbaiki.
 
-- **Dependensi langsung:** tercantum di `package.json`, dan bisa kamu perbarui sendiri.
-- **Dependensi transitif:** dibawa oleh paket lain, sehingga pembaruannya bergantung pada rentang versi yang diizinkan paket induk.
+- **Dependensi langsung.** tercantum di `package.json`, dan bisa kamu perbarui sendiri.
+- **Dependensi transitif.** dibawa oleh paket lain, sehingga pembaruannya bergantung pada rentang versi yang diizinkan paket induk.
 
-## Langkah 4: Tentukan prioritas
+## 4. Tentukan prioritas
 
 ```bash
 npm audit --omit=dev
 ```
 
-Perintah ini mengabaikan `devDependencies`, sehingga yang tersisa adalah paket yang ikut ke produksi. Lalu jawab tiga pertanyaan:
+Perintah ini mengabaikan `devDependencies`, sehingga yang tersisa adalah paket yang ikut ke produksi. Lalu jawab tiga pertanyaan.
 
 1. Apakah paketnya berjalan di produksi, atau hanya alat build dan test?
 2. Apakah fungsi yang rentan benar-benar dipanggil?
@@ -77,9 +77,9 @@ Perintah ini mengabaikan `devDependencies`, sehingga yang tersisa adalah paket y
 
 Kerentanan di parser yang memproses unggahan pengguna jauh lebih mendesak daripada di alat yang hanya berjalan di komputer developer. Namun jangan menganggap dev dependency selalu aman, karena alat build punya akses ke kode dan secret di mesin CI. Tingkat keparahan adalah titik awal, konteks aplikasimu yang menentukan urutan.
 
-## Langkah 5: Perbaiki dari cara paling aman
+## 5. Perbaiki dari cara paling aman
 
-Coba pembaruan otomatis dalam rentang versi yang sudah diizinkan:
+Coba pembaruan otomatis dalam rentang versi yang sudah diizinkan.
 
 ```bash
 npm audit fix --dry-run
@@ -89,7 +89,7 @@ git diff package.json package-lock.json
 
 `--dry-run` memperlihatkan rencana tanpa mengubah apa pun. Setelah itu baca diff-nya supaya kamu tahu apa yang berganti.
 
-Jika masih tersisa dan paketnya dependensi langsung, naikkan versinya secara eksplisit:
+Jika masih tersisa dan paketnya dependensi langsung, naikkan versinya secara eksplisit.
 
 ```bash
 npm outdated
@@ -101,9 +101,9 @@ npm install nama-paket@^2.1.4
 
 `npm audit fix --force` bisa memasang versi mayor baru, bahkan menurunkan versi paket induk. Jangan jalankan tanpa memeriksa rencananya.
 
-## Langkah 6: Paksa versi transitif dengan overrides
+## 6. Paksa versi transitif dengan overrides
 
-Kadang versi perbaikan sudah ada, tetapi paket induk masih meminta versi lama. Gunakan `overrides` di `package.json`:
+Kadang versi perbaikan sudah ada, tetapi paket induk masih meminta versi lama. Gunakan `overrides` di `package.json`.
 
 ```json
 {
@@ -113,7 +113,7 @@ Kadang versi perbaikan sudah ada, tetapi paket induk masih meminta versi lama. G
 }
 ```
 
-Jika hanya ingin berlaku untuk satu induk:
+Jika hanya ingin berlaku untuk satu induk.
 
 ```json
 {
@@ -125,7 +125,7 @@ Jika hanya ingin berlaku untuk satu induk:
 }
 ```
 
-Lalu terapkan dan periksa:
+Lalu terapkan dan periksa.
 
 ```bash
 npm install
@@ -136,7 +136,7 @@ npm ls nama-paket
 
 Kalau belum ada versi perbaikan, pertimbangkan mematikan fitur yang terdampak, memvalidasi atau membatasi masukan sebelum sampai ke paket itu, atau menggantinya dengan paket lain.
 
-## Langkah 7: Verifikasi
+## 7. Verifikasi
 
 ```bash
 npm ci
@@ -147,9 +147,9 @@ npm audit --omit=dev
 
 Instalasi ulang dari lockfile memastikan hasilnya bisa diulang di mesin lain. Test dan build memastikan aplikasi tetap bekerja. Coba juga secara manual fitur yang memakai paket tersebut, lalu commit `package.json` dan `package-lock.json` bersama-sama.
 
-## Langkah 8: Periksa runtime Node.js
+## 8. Periksa runtime Node.js
 
-Node.js sendiri juga menerima rilis keamanan, dan `npm audit` tidak memeriksanya. Pakai versi LTS yang masih didukung dan catat di proyek:
+Node.js sendiri juga menerima rilis keamanan, dan `npm audit` tidak memeriksanya. Pakai versi LTS yang masih didukung dan catat di proyek.
 
 ```json
 { "engines": { "node": ">=24" } }
@@ -162,9 +162,9 @@ node -v
 
 `engines` hanya menghasilkan peringatan, kecuali kamu menambahkan `engine-strict=true` di `.npmrc`. Perbarui juga base image Docker dan versi Node di CI.
 
-## Versi final: otomatisasi
+## Versi final, otomatisasi
 
-Buat `.github/dependabot.yml`:
+Buat `.github/dependabot.yml`.
 
 ```yaml
 version: 2
@@ -178,7 +178,7 @@ updates:
         update-types: [minor, patch]
 ```
 
-Lalu `.github/workflows/audit.yml`:
+Lalu `.github/workflows/audit.yml`.
 
 ```yaml
 name: Audit
@@ -217,7 +217,7 @@ Dependabot membuka pull request pembaruan setiap minggu, dan `groups` menggabung
 
 ## Jika paketnya berbahaya, bukan sekadar rentan
 
-Paket yang sengaja disusupi kode jahat berbeda ceritanya. Memperbarui saja tidak cukup. Anggap mesin yang memasangnya sudah terekspos: hapus paketnya, ikuti petunjuk di advisory, dan ganti semua token serta kunci yang tersimpan di mesin dan CI tersebut.
+Paket yang sengaja disusupi kode jahat berbeda ceritanya. Memperbarui saja tidak cukup. Anggap mesin yang memasangnya sudah terekspos, yaitu hapus paketnya, ikuti petunjuk di advisory, dan ganti semua token serta kunci yang tersimpan di mesin dan CI tersebut.
 
 ## Ringkasan
 
@@ -226,8 +226,8 @@ Baca advisory, cari asal paket, prioritaskan berdasarkan paparan nyata, perbaiki
 ## Referensi
 
 - [npm audit](https://docs.npmjs.com/cli/commands/npm-audit)
-- [package.json: overrides](https://docs.npmjs.com/cli/configuring-npm/package-json#overrides)
+- [package.json, overrides](https://docs.npmjs.com/cli/configuring-npm/package-json#overrides)
 - [npm explain](https://docs.npmjs.com/cli/commands/npm-explain)
 - [GitHub Advisory Database](https://github.com/advisories)
-- [GitHub Docs: Dependabot](https://docs.github.com/en/code-security/dependabot)
-- [Node.js: Release schedule](https://nodejs.org/en/about/previous-releases)
+- [GitHub Docs, Dependabot](https://docs.github.com/en/code-security/dependabot)
+- [Node.js, Release schedule](https://nodejs.org/en/about/previous-releases)

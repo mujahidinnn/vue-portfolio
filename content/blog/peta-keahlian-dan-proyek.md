@@ -1,5 +1,5 @@
 ---
-title: "Peta Keahlian: Bahasa, Framework, dan Tools yang Saya Pakai"
+title: "Peta Keahlian, Bahasa, Framework, dan Tools yang Saya Pakai"
 description: Rangkuman stack saya, dari bahasa dan framework sampai peta, tooling, dan desain, beserta proyek dan tutorial terkait.
 date: 2026-12-03
 thumbnail: /blog/peta-keahlian-dan-proyek.webp
@@ -20,8 +20,8 @@ Halaman uses menampilkan logonya. Di sini saya ceritakan untuk apa masing-masing
 - **Vue dan Nuxt.** FinDesk, Sopi, dan [blog di portofolio ini](/blog/blog-markdown-vue-vite-ssg) memakai Vue.
 - **Angular.** Aplikasi terstruktur dengan komponen, dependency injection, dan RxJS.
 - **React Native.** Aplikasi mobile dengan cara pikir React.
-- **State:** Redux, Zustand, dan Pinia, dipilih sesuai ukuran aplikasi.
-- **UI:** Tailwind CSS dan Bootstrap.
+- **State.** Redux, Zustand, dan Pinia, dipilih sesuai ukuran aplikasi.
+- **UI.** Tailwind CSS dan Bootstrap.
 
 ## Backend
 
@@ -34,9 +34,9 @@ Halaman uses menampilkan logonya. Di sini saya ceritakan untuk apa masing-masing
 
 ## Tooling
 
-- **Kerja harian:** Git, npm, Yarn, pnpm, dan Claude.
-- **API:** Postman, Insomnia, dan Swagger.
-- **Deploy:** [Docker dan Nginx](/blog/deploy-react-docker-nginx), Vercel, dan Netlify.
+- **Kerja harian.** Git, npm, Yarn, pnpm, dan Claude.
+- **API.** Postman, Insomnia, dan Swagger.
+- **Deploy.** [Docker dan Nginx](/blog/deploy-react-docker-nginx), Vercel, dan Netlify.
 
 ## Desain
 

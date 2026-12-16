@@ -5,7 +5,7 @@ date: 2026-12-16
 thumbnail: /blog/ekspor-excel-dan-pdf-di-browser.webp
 ---
 
-Pengguna dashboard sering meminta tombol "Unduh laporan". Kalau datanya sudah ada di browser, kamu tidak perlu membuat endpoint khusus: file Excel dan PDF bisa dirakit langsung di sisi klien lalu diunduh.
+Pengguna dashboard sering meminta tombol "Unduh laporan". Kalau datanya sudah ada di browser, kamu tidak perlu membuat endpoint khusus. File Excel dan PDF bisa dirakit langsung di sisi klien lalu diunduh.
 
 Di tutorial ini kamu akan membuat dua tombol ekspor. File Excel-nya punya lebar kolom, header tebal yang membeku, format rupiah dan tanggal, serta baris total dengan rumus. File PDF-nya berisi judul, tabel yang otomatis berlanjut ke halaman berikutnya, dan nomor halaman.
 
@@ -88,7 +88,7 @@ sheet.getRow(1).font = { bold: true };
 sheet.autoFilter = `A1:E${akhir}`;
 ```
 
-Kirim tipe data yang benar, bukan teks yang sudah diformat. Tanggal dikirim sebagai `Date` dan angka sebagai `number`, supaya pengguna bisa mengurutkan dan menjumlahkan di Excel. Baris data dimulai dari nomor 2 karena nomor 1 dipakai header. Untuk rumus, sertakan juga `result`: ExcelJS tidak menghitung rumus, dan sebagian penampil file hanya membaca hasil yang tersimpan. `autoFilter` berhenti sebelum baris total supaya total tidak ikut tersaring.
+Kirim tipe data yang benar, bukan teks yang sudah diformat. Tanggal dikirim sebagai `Date` dan angka sebagai `number`, supaya pengguna bisa mengurutkan dan menjumlahkan di Excel. Baris data dimulai dari nomor 2 karena nomor 1 dipakai header. Untuk rumus, sertakan juga `result`. ExcelJS tidak menghitung rumus, dan sebagian penampil file hanya membaca hasil yang tersimpan. `autoFilter` berhenti sebelum baris total supaya total tidak ikut tersaring.
 
 ## 5. Ubah workbook menjadi unduhan
 

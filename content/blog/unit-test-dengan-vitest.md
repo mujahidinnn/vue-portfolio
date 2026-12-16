@@ -6,7 +6,7 @@ thumbnail: /blog/unit-test-dengan-vitest.webp
 ---
 Di tutorial ini kamu akan menulis unit test dengan Vitest, mulai dari proyek kosong sampai bisa menguji fungsi perhitungan, logika yang bergantung pada tanggal, dan pemanggilan API tanpa server sungguhan.
 
-Unit test adalah kode kecil yang memanggil kodemu dengan masukan tertentu lalu memeriksa hasilnya. Gunanya, kamu bisa mengubah kode dengan tenang karena perilaku lama diperiksa ulang dalam hitungan detik. Mulailah dari logika yang mahal jika salah: uang, tanggal, parser, dan penanganan error.
+Unit test adalah kode kecil yang memanggil kodemu dengan masukan tertentu lalu memeriksa hasilnya. Gunanya, kamu bisa mengubah kode dengan tenang karena perilaku lama diperiksa ulang dalam hitungan detik. Mulailah dari logika yang mahal jika salah, yaitu uang, tanggal, parser, dan penanganan error.
 
 ## Prasyarat
 
@@ -14,7 +14,7 @@ Unit test adalah kode kecil yang memanggil kodemu dengan masukan tertentu lalu m
 - npm.
 - Dasar JavaScript. Contoh memakai TypeScript, tetapi tipenya sederhana.
 
-## Langkah 1: Buat proyek
+## 1. Buat proyek
 
 ```bash
 mkdir belajar-vitest && cd belajar-vitest
@@ -27,9 +27,9 @@ mkdir src
 
 Perintah ini membuat proyek baru, memakai ES Modules, dan memasang Vitest sebagai dependensi pengembangan. `vitest run` menjalankan test sekali (cocok untuk CI), sedangkan `vitest` memantau file dan menjalankan ulang test yang terkait setiap kamu menyimpan. Vitest langsung memahami TypeScript tanpa konfigurasi tambahan. Jika proyekmu sudah memakai Vite, cukup jalankan `npm i -D vitest`.
 
-## Langkah 2: Test pertama untuk fungsi murni
+## 2. Test pertama untuk fungsi murni
 
-Buat `src/diskon.ts`:
+Buat `src/diskon.ts`.
 
 ```ts
 export function totalBayar(harga: number, diskon: number): number {
@@ -41,7 +41,7 @@ export function totalBayar(harga: number, diskon: number): number {
 }
 ```
 
-Lalu `src/diskon.test.ts`:
+Lalu `src/diskon.test.ts`.
 
 ```ts
 import { expect, test } from "vitest";
@@ -54,9 +54,9 @@ test("memotong harga sesuai persen", () => {
 
 Jalankan `npm test`. Vitest otomatis menemukan file yang namanya mengandung `.test.` atau `.spec.`. `test` berisi deskripsi dan fungsi pengujian, sedangkan `expect(...).toBe(...)` adalah pemeriksaannya. Tulis deskripsi sebagai perilaku yang diharapkan, supaya ketika gagal kamu langsung tahu apa yang rusak.
 
-## Langkah 3: Uji banyak kasus sekaligus
+## 3. Uji banyak kasus sekaligus
 
-Ganti isi `src/diskon.test.ts`:
+Ganti isi `src/diskon.test.ts`.
 
 ```ts
 import { describe, expect, test } from "vitest";
@@ -78,13 +78,13 @@ describe("totalBayar", () => {
 });
 ```
 
-`describe` mengelompokkan test, dan `test.each` menjalankan isi yang sama untuk setiap baris data. Perhatikan kasus pinggirnya: diskon nol, hasil pembulatan, dan diskon di atas 100 persen. Di situlah bug biasanya bersembunyi. Untuk memeriksa error, `expect` harus menerima fungsi (`() => ...`), bukan hasil pemanggilannya.
+`describe` mengelompokkan test, dan `test.each` menjalankan isi yang sama untuk setiap baris data. Perhatikan kasus pinggirnya, yaitu diskon nol, hasil pembulatan, dan diskon di atas 100 persen. Di situlah bug biasanya bersembunyi. Untuk memeriksa error, `expect` harus menerima fungsi (`() => ...`), bukan hasil pemanggilannya.
 
 Gunakan `toBe` untuk angka, string, dan boolean. Untuk objek atau array gunakan `toEqual`, karena `toBe` membandingkan referensi, bukan isi. Untuk bilangan desimal seperti `0.1 + 0.2`, gunakan `toBeCloseTo`.
 
-## Langkah 4: Kendalikan waktu
+## 4. Kendalikan waktu
 
-Buat `src/jatuhTempo.ts`:
+Buat `src/jatuhTempo.ts`.
 
 ```ts
 export function sudahLewat(jatuhTempo: string): boolean {
@@ -92,7 +92,7 @@ export function sudahLewat(jatuhTempo: string): boolean {
 }
 ```
 
-Test yang bergantung pada jam komputer bisa lolos hari ini dan gagal besok. Buat waktunya tetap di `src/jatuhTempo.test.ts`:
+Test yang bergantung pada jam komputer bisa lolos hari ini dan gagal besok. Buat waktunya tetap di `src/jatuhTempo.test.ts`.
 
 ```ts
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
@@ -119,9 +119,9 @@ test("lewat pada hari berikutnya", () => {
 
 `vi` adalah kumpulan alat bantu Vitest. `useFakeTimers` mengganti jam dan timer dengan versi tiruan, lalu `setSystemTime` menentukan "sekarang". `useRealTimers` di `afterEach` memastikan jam asli kembali, bahkan ketika test gagal. Kedua tanggal ditulis tanpa zona waktu sehingga sama-sama dibaca sebagai waktu lokal.
 
-## Langkah 5: Tiru pemanggilan API
+## 5. Tiru pemanggilan API
 
-Buat `src/produk.ts`:
+Buat `src/produk.ts`.
 
 ```ts
 export type Produk = { id: number; nama: string };
@@ -135,7 +135,7 @@ export async function ambilProduk(baseUrl: string): Promise<Produk[]> {
 }
 ```
 
-Lalu `src/produk.test.ts`:
+Lalu `src/produk.test.ts`.
 
 ```ts
 import { afterEach, expect, test, vi } from "vitest";
@@ -164,13 +164,13 @@ test("melempar error saat server gagal", async () => {
 
 `vi.fn()` membuat fungsi tiruan yang mencatat setiap pemanggilan, dan `vi.stubGlobal` memasangnya sebagai `fetch`. Tidak ada request yang benar-benar keluar, sehingga test cepat dan hasilnya tetap. Jalur gagal sama pentingnya dengan jalur berhasil, karena jalur itu jarang dicoba secara manual. Selalu tulis `await` di depan `resolves` dan `rejects`.
 
-## Langkah 6: Lihat coverage
+## 6. Lihat coverage
 
 ```bash
 npm i -D @vitest/coverage-v8
 ```
 
-Buat `vitest.config.ts`:
+Buat `vitest.config.ts`.
 
 ```ts
 import { defineConfig } from "vitest/config";
@@ -194,7 +194,7 @@ Coverage menunjukkan baris dan cabang mana yang dijalankan oleh test. `include` 
 
 ## Versi final
 
-Struktur proyek:
+Struktur proyek.
 
 ```text
 belajar-vitest/
@@ -209,7 +209,7 @@ belajar-vitest/
   package.json
 ```
 
-Bagian `scripts` di `package.json`:
+Bagian `scripts` di `package.json`.
 
 ```json
 {
@@ -243,9 +243,9 @@ Kamu sudah memasang Vitest, menguji fungsi murni dengan banyak kasus, membekukan
 
 ## Referensi
 
-- [Vitest: Getting Started](https://vitest.dev/guide/)
-- [Vitest: Expect API](https://vitest.dev/api/expect)
-- [Vitest: Mocking](https://vitest.dev/guide/mocking)
-- [Vitest: Vi API](https://vitest.dev/api/vi)
-- [Vitest: Coverage](https://vitest.dev/guide/coverage)
-- [Vitest: Configuring](https://vitest.dev/config/)
+- [Vitest, Getting Started](https://vitest.dev/guide/)
+- [Vitest, Expect API](https://vitest.dev/api/expect)
+- [Vitest, Mocking](https://vitest.dev/guide/mocking)
+- [Vitest, Vi API](https://vitest.dev/api/vi)
+- [Vitest, Coverage](https://vitest.dev/guide/coverage)
+- [Vitest, Configuring](https://vitest.dev/config/)

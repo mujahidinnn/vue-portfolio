@@ -1,17 +1,17 @@
 ---
-title: "Mojepict: Mengolah Gambar dan Peta Langsung di Browser"
+title: "Mojepict, Mengolah Gambar dan Peta Langsung di Browser"
 description: Teknik client-side di Mojepict, dari hapus background dengan model AI, encode AVIF lewat WASM, merakit file ICO byte per byte, sampai editor poligon GeoJSON.
 date: 2026-12-03
 thumbnail: /blog/mojepict-olah-gambar-di-browser.webp
 ---
 
-Mojepict adalah kumpulan tool web yang saya buat dengan Next.js: olah gambar, PDF, konverter, generator, editor peta, dan banyak lagi. Hampir semua pemrosesan file terjadi di browser lewat Web API, Canvas, dan WASM. Pengecualiannya mode opsional "AI Enhanced" di Remove Background dan Image Compressor, yang memakai API pihak ketiga lewat route server.
+Mojepict adalah kumpulan tool web yang saya buat dengan Next.js, yaitu olah gambar, PDF, konverter, generator, editor peta, dan banyak lagi. Hampir semua pemrosesan file terjadi di browser lewat Web API, Canvas, dan WASM. Pengecualiannya mode opsional "AI Enhanced" di Remove Background dan Image Compressor, yang memakai API pihak ketiga lewat route server.
 
 Di tulisan ini saya bahas beberapa teknik client-side yang menurut saya paling menarik.
 
 ## 1. Hapus background di perangkat sendiri
 
-Mode lokal Remove Background memakai `@imgly/background-removal`. Library-nya baru di-import ketika tombol proses ditekan, jadi tidak ikut membebani muatan awal halaman:
+Mode lokal Remove Background memakai `@imgly/background-removal`. Library-nya baru di-import ketika tombol proses ditekan, jadi tidak ikut membebani muatan awal halaman.
 
 ```ts
 const imgly = await import("@imgly/background-removal");
@@ -32,7 +32,7 @@ const blob = await removeFn(inputImage, {
 
 Modelnya diunduh dari CDN img.ly, tetapi gambarnya tetap diproses di perangkat.
 
-Ada konsekuensi yang harus ditangani di UI. Tanpa WebGPU, inferensi berjalan di main thread dan halaman bisa terasa macet. Karena itu, sebelum mulai, kode memberi jeda 50 ms supaya overlay peringatan sempat tergambar:
+Ada konsekuensi yang harus ditangani di UI. Tanpa WebGPU, inferensi berjalan di main thread dan halaman bisa terasa macet. Karena itu, sebelum mulai, kode memberi jeda 50 ms supaya overlay peringatan sempat tergambar.
 
 ```ts
 // Let the "may be unresponsive" overlay paint before local inference blocks the main thread.
@@ -43,9 +43,9 @@ Mode AI mengirim file ke `/api/remove-bg`, yang meneruskannya ke remove.bg denga
 
 ## 2. AVIF lewat WASM
 
-Konverter gambar mengandalkan `canvas.toBlob` untuk JPG, PNG, dan WebP. Satu detail kecil: JPEG tidak punya alpha, jadi canvas diisi putih dulu supaya piksel transparan tidak berubah hitam.
+Konverter gambar mengandalkan `canvas.toBlob` untuk JPG, PNG, dan WebP. Satu detail kecil. JPEG tidak punya alpha, jadi canvas diisi putih dulu supaya piksel transparan tidak berubah hitam.
 
-AVIF beda cerita. Canvas tidak bisa diandalkan untuk meng-encode-nya, sehingga `ImageData` dikirim ke encoder WASM dari `@jsquash/avif`. Fungsi `encode()` bawaannya otomatis memilih codec multi-thread kalau browser mengaku mendukung thread. Padahal codec itu butuh cross-origin isolation (header COOP/COEP) yang tidak dipasang situs ini, dan ketidakcocokannya membuat tab crash. Solusinya, codec single-thread di-import langsung:
+AVIF beda cerita. Canvas tidak bisa diandalkan untuk meng-encode-nya, sehingga `ImageData` dikirim ke encoder WASM dari `@jsquash/avif`. Fungsi `encode()` bawaannya otomatis memilih codec multi-thread kalau browser mengaku mendukung thread. Padahal codec itu butuh cross-origin isolation (header COOP/COEP) yang tidak dipasang situs ini, dan ketidakcocokannya membuat tab crash. Solusinya, codec single-thread di-import langsung.
 
 ```ts
 async function getModule() {
@@ -61,7 +61,7 @@ Yang disimpan adalah promise-nya, jadi modul hanya diinisialisasi sekali.
 
 ## 3. Merakit file ICO sendiri
 
-Format ICO boleh berisi frame PNG mentah. Artinya tidak perlu library: cukup header 6 byte, satu entri direktori 16 byte per frame, lalu data PNG-nya.
+Format ICO boleh berisi frame PNG mentah. Artinya tidak perlu library, yaitu cukup header 6 byte, satu entri direktori 16 byte per frame, lalu data PNG-nya.
 
 ```ts
 view.setUint16(0, 0, true);
@@ -87,7 +87,7 @@ Soal SVG, konverter hanya membungkus gambar raster di dalam elemen `<image>`. Un
 
 ## 4. Editor peta dan poligon
 
-Map Editor menggabungkan Leaflet, Geoman untuk menggambar, dan Turf untuk perhitungan. Hambatan pertamanya soal modul: build Geoman mengharapkan variabel global `L`. Jawabannya file kecil yang di-import **sebelum** Geoman:
+Map Editor menggabungkan Leaflet, Geoman untuk menggambar, dan Turf untuk perhitungan. Hambatan pertamanya soal modul. Build Geoman mengharapkan variabel global `L`. Jawabannya file kecil yang di-import **sebelum** Geoman.
 
 ```ts
 import L from "leaflet";
@@ -101,7 +101,7 @@ export default L;
 
 Ini bekerja karena modul ESM dievaluasi sesuai urutan deklarasi import.
 
-Setiap bentuk yang digambar diukur: garis mendapat jarak, poligon mendapat luas dan keliling, lingkaran dihitung dari radiusnya. Menggabungkan poligon terpilih cukup dengan `union` dari Turf:
+Setiap bentuk yang digambar diukur, yaitu garis mendapat jarak, poligon mendapat luas dan keliling, lingkaran dihitung dari radiusnya. Menggabungkan poligon terpilih cukup dengan `union` dari Turf.
 
 ```ts
 const merged = union(featureCollection(features));
@@ -110,9 +110,9 @@ layers.forEach((l) => featureGroupRef.current?.removeLayer(l));
 const newLayer = L.geoJSON(merged).getLayers()[0];
 ```
 
-Layer lama baru dihapus setelah hasil gabungan benar-benar ada. Prinsip serupa dipakai saat import: GeoJSON divalidasi dan di-parse dulu, baru isi peta diganti. JSON yang salah di editor teks tidak akan menghapus gambar yang sudah ada.
+Layer lama baru dihapus setelah hasil gabungan benar-benar ada. Prinsip serupa dipakai saat import. GeoJSON divalidasi dan di-parse dulu, baru isi peta diganti. JSON yang salah di editor teks tidak akan menghapus gambar yang sudah ada.
 
-Untuk "split", saya memanfaatkan mode cut Geoman: gambar bentuk yang memotong poligon, lalu selisihnya menjadi hasil. Dua potongan itu kembali sebagai satu fitur MultiPolygon, yang tetap GeoJSON valid. Gambar juga bisa ditempel sebagai overlay, dengan persegi putus-putus sebagai pegangan untuk menggeser dan mengubah ukurannya.
+Untuk "split", saya memanfaatkan mode cut Geoman. Gambar bentuk yang memotong poligon, lalu selisihnya menjadi hasil. Dua potongan itu kembali sebagai satu fitur MultiPolygon, yang tetap GeoJSON valid. Gambar juga bisa ditempel sebagai overlay, dengan persegi putus-putus sebagai pegangan untuk menggeser dan mengubah ukurannya.
 
 ## Pelajaran
 
@@ -125,4 +125,4 @@ Untuk "split", saya memanfaatkan mode cut Geoman: gambar bentuk yang memotong po
 ## Baca juga
 
 - [CV builder di browser tanpa server](/blog/cv-builder-di-browser-tanpa-server)
-- [Sakifi: platform referensi transaksi syariah](/blog/sakifi-platform-referensi-syariah)
+- [Sakifi, platform referensi transaksi syariah](/blog/sakifi-platform-referensi-syariah)

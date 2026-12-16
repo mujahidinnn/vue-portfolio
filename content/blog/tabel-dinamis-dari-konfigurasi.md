@@ -5,14 +5,14 @@ date: 2026-12-16
 thumbnail: /blog/tabel-dinamis-dari-konfigurasi.webp
 ---
 
-Di dashboard admin, belasan halaman sering berisi tabel yang hampir sama: daftar produk, daftar pengguna, daftar transaksi. Yang berbeda hanya kolomnya, cara nilainya ditampilkan, dan sumber datanya. Kalau setiap halaman menyalin markup `<table>` sendiri, satu perubahan kecil (misalnya pesan saat data kosong) harus diulang di semua halaman.
+Di dashboard admin, belasan halaman sering berisi tabel yang hampir sama, yaitu daftar produk, daftar pengguna, daftar transaksi. Yang berbeda hanya kolomnya, cara nilainya ditampilkan, dan sumber datanya. Kalau setiap halaman menyalin markup `<table>` sendiri, satu perubahan kecil (misalnya pesan saat data kosong) harus diulang di semua halaman.
 
 Di tutorial ini kamu akan membuat satu komponen `Tabel` yang dikendalikan oleh konfigurasi kolom. Komponennya mendukung format angka dan tanggal, tampilan khusus per sel, menyembunyikan kolom, keadaan data kosong, dan konfigurasi kolom yang dikirim dari server. Semuanya tanpa library tambahan.
 
 ## Prasyarat
 
 - Node.js versi LTS yang didukung Vite dan npm.
-- Sudah mengenal dasar React: komponen, props, dan `useState`.
+- Sudah mengenal dasar React, yaitu komponen, props, dan `useState`.
 - Sedikit TypeScript, terutama `type`. Bagian generik dijelaskan sambil jalan.
 
 ## 1. Siapkan proyek
@@ -45,7 +45,7 @@ export const produk: Produk[] = [
 ];
 ```
 
-Data ini sengaja memuat beberapa jenis nilai: teks, angka biasa, uang, dan tanggal. Ada juga stok nol, supaya nanti terlihat bahwa angka `0` tetap tampil dan tidak dianggap kosong. Tanggal disimpan sebagai string `YYYY-MM-DD`, bentuk yang lazim kamu terima dari API.
+Data ini sengaja memuat beberapa jenis nilai, yaitu teks, angka biasa, uang, dan tanggal. Ada juga stok nol, supaya nanti terlihat bahwa angka `0` tetap tampil dan tidak dianggap kosong. Tanggal disimpan sebagai string `YYYY-MM-DD`, bentuk yang lazim kamu terima dari API.
 
 ## 3. Kumpulkan format di satu tempat
 
@@ -68,7 +68,7 @@ export const FORMAT = {
 export type NamaFormat = keyof typeof FORMAT;
 ```
 
-`Intl.NumberFormat` sudah tersedia di browser, jadi tidak perlu library untuk format rupiah. Objek formatter dibuat sekali di luar fungsi karena pembuatannya relatif mahal jika diulang untuk setiap sel. Opsi `timeZone: "UTC"` penting: string tanggal tanpa jam dibaca sebagai tengah malam UTC, sehingga di zona waktu negatif tanggalnya bisa mundur sehari. Tipe `NamaFormat` membuat salah ketik nama format langsung ditolak TypeScript.
+`Intl.NumberFormat` sudah tersedia di browser, jadi tidak perlu library untuk format rupiah. Objek formatter dibuat sekali di luar fungsi karena pembuatannya relatif mahal jika diulang untuk setiap sel. Opsi `timeZone: "UTC"` penting. String tanggal tanpa jam dibaca sebagai tengah malam UTC, sehingga di zona waktu negatif tanggalnya bisa mundur sehari. Tipe `NamaFormat` membuat salah ketik nama format langsung ditolak TypeScript.
 
 ## 4. Definisikan bentuk kolom
 
@@ -85,7 +85,7 @@ export type Kolom<T> = {
 };
 ```
 
-Inilah inti tutorialnya: kolom menjadi data biasa. `keyof T & string` berarti `key` harus salah satu nama properti dari baris, jadi menulis `"hargaa"` akan gagal saat kompilasi, bukan diam-diam menghasilkan kolom kosong. Ada dua cara mengatur tampilan. `format` dipakai untuk kasus umum dan bisa disimpan sebagai string biasa. `render` dipakai saat kamu butuh JSX, misalnya badge atau tombol, dan menerima seluruh baris sehingga bisa menggabungkan beberapa nilai.
+Inilah inti tutorialnya. Kolom menjadi data biasa. `keyof T & string` berarti `key` harus salah satu nama properti dari baris, jadi menulis `"hargaa"` akan gagal saat kompilasi, bukan diam-diam menghasilkan kolom kosong. Ada dua cara mengatur tampilan. `format` dipakai untuk kasus umum dan bisa disimpan sebagai string biasa. `render` dipakai saat kamu butuh JSX, misalnya badge atau tombol, dan menerima seluruh baris sehingga bisa menggabungkan beberapa nilai.
 
 ## 5. Buat komponen tabel
 
@@ -153,7 +153,7 @@ export function Tabel<T extends { id: string | number }>({
 }
 ```
 
-`<T extends { id: string | number }>` membuat komponen ini menerima jenis baris apa pun asalkan punya `id`. `id` itu dipakai sebagai `key` React, sehingga state di dalam baris tidak tertukar ketika urutan data berubah. Urutan prioritas isi sel jelas: `render` menang, lalu `format`, lalu teks biasa. Elemen `caption` dan `scope="col"` membantu pembaca layar memahami tabel, sedangkan pembungkus `overflowX` mencegah tabel lebar merusak tata letak di ponsel.
+`<T extends { id: string | number }>` membuat komponen ini menerima jenis baris apa pun asalkan punya `id`. `id` itu dipakai sebagai `key` React, sehingga state di dalam baris tidak tertukar ketika urutan data berubah. Urutan prioritas isi sel jelas. `render` menang, lalu `format`, lalu teks biasa. Elemen `caption` dan `scope="col"` membantu pembaca layar memahami tabel, sedangkan pembungkus `overflowX` mencegah tabel lebar merusak tata letak di ponsel.
 
 ## 6. Izinkan pengguna menyembunyikan kolom
 
@@ -172,7 +172,7 @@ Yang disimpan di state hanya daftar `key` yang disembunyikan, bukan salinan konf
 
 ## 7. Terima konfigurasi dari server
 
-Kadang susunan kolom ditentukan server, misalnya berbeda per peran pengguna. Server cukup mengirim data polos seperti ini:
+Kadang susunan kolom ditentukan server, misalnya berbeda per peran pengguna. Server cukup mengirim data polos seperti ini.
 
 ```ts
 const dariServer = `[
@@ -181,7 +181,7 @@ const dariServer = `[
 ]`;
 ```
 
-JSON tidak bisa membawa fungsi, dan itu justru bagus. Server memilih format lewat nama, sedangkan kode formatnya tetap ada di frontend. Jangan pernah menjalankan kode atau menyisipkan HTML kiriman server sebagai "format", karena itu membuka celah XSS. Karena data dari luar tidak dijamin cocok dengan tipe TypeScript, periksa sebelum dipakai:
+JSON tidak bisa membawa fungsi, dan itu justru bagus. Server memilih format lewat nama, sedangkan kode formatnya tetap ada di frontend. Jangan pernah menjalankan kode atau menyisipkan HTML kiriman server sebagai "format", karena itu membuka celah XSS. Karena data dari luar tidak dijamin cocok dengan tipe TypeScript, periksa sebelum dipakai.
 
 ```ts
 // src/kolomServer.ts
@@ -271,11 +271,11 @@ Perhatikan bahwa halaman ini hampir seluruhnya berisi konfigurasi. Untuk tabel p
 
 ## Ringkasan
 
-Kamu sudah membuat tabel yang digerakkan konfigurasi: kolom ditulis sebagai data, format dikumpulkan di satu objek, tampilan khusus memakai `render`, dan konfigurasi dari server divalidasi sebelum dipakai. Kalau nanti butuh sorting, pagination, atau pemilihan baris, pertimbangkan TanStack Table daripada menambah semuanya sendiri. Array kolom yang kamu tulis mudah dipetakan ke definisi kolomnya.
+Kamu sudah membuat tabel yang digerakkan konfigurasi, yaitu kolom ditulis sebagai data, format dikumpulkan di satu objek, tampilan khusus memakai `render`, dan konfigurasi dari server divalidasi sebelum dipakai. Kalau nanti butuh sorting, pagination, atau pemilihan baris, pertimbangkan TanStack Table daripada menambah semuanya sendiri. Array kolom yang kamu tulis mudah dipetakan ke definisi kolomnya.
 
 ## Referensi
 
-- [React: Rendering Lists](https://react.dev/learn/rendering-lists)
-- [TypeScript Handbook: Generics](https://www.typescriptlang.org/docs/handbook/2/generics.html)
-- [MDN: Intl.NumberFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat)
-- [Vite: Getting Started](https://vite.dev/guide/)
+- [React, Rendering Lists](https://react.dev/learn/rendering-lists)
+- [TypeScript Handbook, Generics](https://www.typescriptlang.org/docs/handbook/2/generics.html)
+- [MDN, Intl.NumberFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat)
+- [Vite, Getting Started](https://vite.dev/guide/)

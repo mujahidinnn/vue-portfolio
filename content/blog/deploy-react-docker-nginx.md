@@ -14,7 +14,7 @@ Kenapa tidak menjalankan `npm run dev` saja di server? Dev server dibuat untuk m
 - Docker Engine atau Docker Desktop, lengkap dengan plugin Compose.
 - Terbiasa menjalankan perintah di terminal.
 
-Pastikan keduanya tersedia:
+Pastikan keduanya tersedia.
 
 ```bash
 node -v
@@ -22,7 +22,7 @@ docker -v
 docker compose version
 ```
 
-## Langkah 1: Siapkan proyek React
+## 1. Siapkan proyek React
 
 ```bash
 npm create vite@latest web -- --template react-ts
@@ -35,9 +35,9 @@ Perintah di atas membuat proyek React dengan TypeScript, memasang dependensinya,
 
 Kalau kamu sudah punya proyek sendiri, lewati perintah pertama. Pastikan `package-lock.json` ada dan ikut di-commit.
 
-## Langkah 2: Tambahkan .dockerignore
+## 2. Tambahkan .dockerignore
 
-Buat file `.dockerignore` di akar proyek:
+Buat file `.dockerignore` di akar proyek.
 
 ```text
 node_modules
@@ -50,9 +50,9 @@ compose.yaml
 
 File ini menentukan apa saja yang tidak dikirim ke Docker saat build. `node_modules` dari komputermu bisa berisi binary untuk sistem operasi yang berbeda, sehingga harus dipasang ulang di dalam container. File `.env` dikecualikan agar isinya tidak ikut tersalin ke lapisan image. Manfaat tambahannya, proses build lebih cepat karena file yang dikirim lebih sedikit.
 
-## Langkah 3: Tulis konfigurasi Nginx
+## 3. Tulis konfigurasi Nginx
 
-Buat file `nginx.conf`:
+Buat file `nginx.conf`.
 
 ```nginx
 server {
@@ -84,9 +84,9 @@ Kedua, cache. Vite menaruh hasil build di `assets/` dengan hash pada nama file, 
 
 Ketiga, `try_files $uri =404` di `/assets/` mencegah file JavaScript yang sudah tidak ada dibalas dengan `index.html`. Tanpa baris itu, browser menerima HTML saat meminta JavaScript dan memunculkan error yang membingungkan. `gzip` mengompres file teks agar lebih cepat diunduh.
 
-## Langkah 4: Buat Dockerfile dua tahap
+## 4. Buat Dockerfile dua tahap
 
-Buat file bernama `Dockerfile`:
+Buat file bernama `Dockerfile`.
 
 ```dockerfile
 FROM node:24-alpine AS build
@@ -107,7 +107,7 @@ Tahap `build` memakai image Node untuk memasang dependensi dan membangun aplikas
 
 Urutan `COPY` juga disengaja. Docker menyimpan cache per instruksi. Karena `package*.json` disalin lebih dulu, `npm ci` tidak diulang selama daftar dependensi tidak berubah, walaupun kamu mengubah kode. `npm ci` memasang versi persis seperti di lockfile dan gagal jika lockfile tidak cocok dengan `package.json`.
 
-## Langkah 5: Build dan jalankan
+## 5. Build dan jalankan
 
 ```bash
 docker build -t web:1.0 .
@@ -115,29 +115,29 @@ docker run -d --name web -p 8080:80 web:1.0
 docker images web
 ```
 
-Opsi `-t` memberi nama dan tag pada image. Opsi `-d` menjalankan container di latar belakang, sedangkan `-p 8080:80` meneruskan port 8080 di komputermu ke port 80 di container. Buka `http://localhost:8080`, lalu periksa header dari terminal:
+Opsi `-t` memberi nama dan tag pada image. Opsi `-d` menjalankan container di latar belakang, sedangkan `-p 8080:80` meneruskan port 8080 di komputermu ke port 80 di container. Buka `http://localhost:8080`, lalu periksa header dari terminal.
 
 ```bash
 curl -I http://localhost:8080/
 curl -I http://localhost:8080/halaman-apa-saja
 ```
 
-Keduanya seharusnya berstatus `200` dengan `Cache-Control: no-cache`. Untuk melihat log dan membersihkan container:
+Keduanya seharusnya berstatus `200` dengan `Cache-Control: no-cache`. Untuk melihat log dan membersihkan container.
 
 ```bash
 docker logs web
 docker rm -f web
 ```
 
-## Langkah 6: Kirim konfigurasi saat build
+## 6. Kirim konfigurasi saat build
 
-Misalkan aplikasimu membaca alamat API seperti ini:
+Misalkan aplikasimu membaca alamat API seperti ini.
 
 ```ts
 const baseUrl = import.meta.env.VITE_API_URL;
 ```
 
-Kirim nilainya lewat `--build-arg`:
+Kirim nilainya lewat `--build-arg`.
 
 ```bash
 docker build --build-arg VITE_API_URL=https://api.example.com -t web:1.0 .
@@ -147,7 +147,7 @@ Vite mengganti `import.meta.env.VITE_API_URL` dengan teks nilainya saat build. A
 
 ## Versi final dengan Compose
 
-Agar tidak perlu mengingat opsi yang panjang, buat `compose.yaml`:
+Agar tidak perlu mengingat opsi yang panjang, buat `compose.yaml`.
 
 ```yaml
 services:
@@ -167,14 +167,14 @@ services:
       retries: 3
 ```
 
-Jalankan:
+Jalankan.
 
 ```bash
 docker compose up -d --build
 docker compose ps
 ```
 
-`build.args` mengisi `ARG` di Dockerfile, `restart: unless-stopped` menyalakan lagi container setelah server reboot, dan `healthcheck` menandai container sebagai `unhealthy` jika Nginx berhenti merespons. Struktur akhir proyekmu:
+`build.args` mengisi `ARG` di Dockerfile, `restart: unless-stopped` menyalakan lagi container setelah server reboot, dan `healthcheck` menandai container sebagai `unhealthy` jika Nginx berhenti merespons. Struktur akhir proyekmu.
 
 ```text
 web/
@@ -203,13 +203,13 @@ Untuk memperbarui aplikasi di server, tarik kode terbaru lalu jalankan lagi `doc
 
 ## Ringkasan
 
-Kamu sudah membuat image dua tahap yang ramping, mengatur routing SPA, memberi cache panjang pada file ber-hash dan validasi pada `index.html`, serta menjalankannya dengan Compose. Ingat satu aturan utamanya: konfigurasi `VITE_` ditentukan saat build, dan nilainya bersifat publik.
+Kamu sudah membuat image dua tahap yang ramping, mengatur routing SPA, memberi cache panjang pada file ber-hash dan validasi pada `index.html`, serta menjalankannya dengan Compose. Ingat satu aturan utamanya. Konfigurasi `VITE_` ditentukan saat build, dan nilainya bersifat publik.
 
 ## Referensi
 
-- [Docker: Multi-stage builds](https://docs.docker.com/build/building/multi-stage/)
+- [Docker, Multi-stage builds](https://docs.docker.com/build/building/multi-stage/)
 - [Dockerfile reference](https://docs.docker.com/reference/dockerfile/)
 - [Docker Compose file reference](https://docs.docker.com/reference/compose-file/)
-- [Nginx: try_files](https://nginx.org/en/docs/http/ngx_http_core_module.html#try_files)
-- [Vite: Env Variables and Modes](https://vite.dev/guide/env-and-mode)
-- [Vite: Building for Production](https://vite.dev/guide/build)
+- [Nginx, try_files](https://nginx.org/en/docs/http/ngx_http_core_module.html#try_files)
+- [Vite, Env Variables and Modes](https://vite.dev/guide/env-and-mode)
+- [Vite, Building for Production](https://vite.dev/guide/build)

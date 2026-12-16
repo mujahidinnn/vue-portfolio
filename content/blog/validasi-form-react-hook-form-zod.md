@@ -7,7 +7,7 @@ thumbnail: /blog/validasi-form-react-hook-form-zod.webp
 
 Form terlihat sederhana sampai kamu harus mengurus pesan error per field, tombol yang tidak boleh diklik dua kali, angka yang ternyata berupa string, dan error yang baru diketahui server. Menulis semuanya dengan `useState` cepat sekali menjadi berantakan.
 
-Di tutorial ini kamu akan membuat form pesanan dengan React Hook Form dan Zod. React Hook Form mengelola nilai dan status form, sedangkan Zod menyimpan aturan validasi dalam satu skema yang sekaligus menghasilkan tipe TypeScript. Hasil akhirnya: validasi per field, aturan yang bergantung antar field, error dari server, dan form yang tetap aksesibel.
+Di tutorial ini kamu akan membuat form pesanan dengan React Hook Form dan Zod. React Hook Form mengelola nilai dan status form, sedangkan Zod menyimpan aturan validasi dalam satu skema yang sekaligus menghasilkan tipe TypeScript. Hasil akhirnya, yaitu validasi per field, aturan yang bergantung antar field, error dari server, dan form yang tetap aksesibel.
 
 ## Prasyarat
 
@@ -25,7 +25,7 @@ npm install react-hook-form zod @hookform/resolvers
 npm run dev
 ```
 
-Tiga paket tambahan punya peran berbeda: `react-hook-form` untuk state form, `zod` untuk skema, dan `@hookform/resolvers` sebagai jembatan yang mengubah error Zod menjadi error form.
+Tiga paket tambahan punya peran berbeda. `react-hook-form` untuk state form, `zod` untuk skema, dan `@hookform/resolvers` sebagai jembatan yang mengubah error Zod menjadi error form.
 
 ## 2. Tulis skema
 
@@ -56,7 +56,7 @@ export type Data = z.output<typeof skema>;
 
 Skema ini adalah satu-satunya tempat aturan ditulis. `z.coerce.number()` diperlukan karena nilai `<input>` selalu berupa string. Perhatikan bahwa string kosong dikonversi menjadi `0`, sehingga input kosong akan memunculkan pesan "Harus lebih dari 0". `refine` di tingkat objek dipakai untuk aturan antar field, dan `path` menentukan di field mana pesannya muncul.
 
-Ada dua tipe karena data sebelum dan sesudah validasi bisa berbeda. `Masukan` adalah apa yang dipegang form, sedangkan `Data` adalah hasil bersih: teks sudah di-trim dan `jumlah` sudah pasti `number`.
+Ada dua tipe karena data sebelum dan sesudah validasi bisa berbeda. `Masukan` adalah apa yang dipegang form, sedangkan `Data` adalah hasil bersih. Teks sudah di-trim dan `jumlah` sudah pasti `number`.
 
 ## 3. Hubungkan skema ke form
 
@@ -123,7 +123,7 @@ const pengiriman = useWatch({ control, name: "pengiriman" });
 
 ## 6. Kirim data dan tangani error server
 
-Beberapa aturan hanya bisa diperiksa server, misalnya email yang sudah terdaftar. Kita tiru server dengan fungsi kecil:
+Beberapa aturan hanya bisa diperiksa server, misalnya email yang sudah terdaftar. Kita tiru server dengan fungsi kecil.
 
 ```ts
 // src/api.ts
@@ -138,7 +138,7 @@ export async function kirimPesanan(data: Data) {
 }
 ```
 
-Fungsi ini mengembalikan hasil yang bentuknya jelas: berhasil, atau gagal beserta nama field dan pesannya. Di handler submit, pesan server dipasang ke field dengan `setError`:
+Fungsi ini mengembalikan hasil yang bentuknya jelas. Berhasil, atau gagal beserta nama field dan pesannya. Di handler submit, pesan server dipasang ke field dengan `setError`.
 
 ```tsx
 const kirim = handleSubmit(async (data) => {
@@ -268,7 +268,7 @@ Satu skema Zod memberimu aturan validasi dan tipe sekaligus. React Hook Form men
 
 ## Referensi
 
-- [React Hook Form: useForm](https://react-hook-form.com/docs/useform)
-- [React Hook Form: setError](https://react-hook-form.com/docs/useform/seterror)
-- [Zod: dokumentasi](https://zod.dev/)
+- [React Hook Form, useForm](https://react-hook-form.com/docs/useform)
+- [React Hook Form, setError](https://react-hook-form.com/docs/useform/seterror)
+- [Zod, dokumentasi](https://zod.dev/)
 - [@hookform/resolvers](https://github.com/react-hook-form/resolvers)

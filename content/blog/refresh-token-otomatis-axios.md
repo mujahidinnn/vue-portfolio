@@ -24,7 +24,7 @@ npm install
 npm install axios axios-auth-refresh
 ```
 
-Kita memakai `axios-auth-refresh` versi 5 karena bagian tersulit sudah ditanganinya: hanya satu refresh yang berjalan walaupun banyak request gagal bersamaan, dan request lain menunggu sampai token baru tersedia.
+Kita memakai `axios-auth-refresh` versi 5 karena bagian tersulit sudah ditanganinya. Hanya satu refresh yang berjalan walaupun banyak request gagal bersamaan, dan request lain menunggu sampai token baru tersedia.
 
 ## 2. Buat API tiruan
 
@@ -70,9 +70,9 @@ createServer(async (req, res) => {
 }).listen(4000, () => console.log("API tiruan di http://localhost:4000"));
 ```
 
-Server ini menerapkan *rotation*: setiap refresh menghasilkan refresh token baru dan yang lama dicabut. Perilaku itu umum di server autentikasi, dan menjadi alasan kedua refresh tidak boleh berjalan bersamaan. Login di sini tidak memeriksa kata sandi karena hanya untuk latihan.
+Server ini menerapkan *rotation*. Setiap refresh menghasilkan refresh token baru dan yang lama dicabut. Perilaku itu umum di server autentikasi, dan menjadi alasan kedua refresh tidak boleh berjalan bersamaan. Login di sini tidak memeriksa kata sandi karena hanya untuk latihan.
 
-Arahkan request `/api` ke server tersebut lewat `vite.config.ts`, sehingga tidak perlu mengatur CORS:
+Arahkan request `/api` ke server tersebut lewat `vite.config.ts`, sehingga tidak perlu mengatur CORS.
 
 ```ts
 import { defineConfig } from "vite";
@@ -91,7 +91,7 @@ export default defineConfig({
 
 ## 3. Kumpulkan akses token di satu tempat
 
-Buat `src/auth.ts`:
+Buat `src/auth.ts`.
 
 ```ts
 type Tokens = { access_token: string; refresh_token: string };
@@ -114,7 +114,7 @@ Seluruh aplikasi membaca dan menulis token lewat fungsi ini. Kalau nanti cara pe
 
 ## 4. Pasang token di setiap request
 
-Buat `src/api.ts`:
+Buat `src/api.ts`.
 
 ```ts
 import axios from "axios";
@@ -134,7 +134,7 @@ Token dibaca di dalam interceptor, bukan sekali saat instance dibuat. Dengan beg
 
 ## 5. Tambahkan refresh otomatis
 
-Ubah baris import di `src/api.ts`, lalu tambahkan kode berikut di bawahnya:
+Ubah baris import di `src/api.ts`, lalu tambahkan kode berikut di bawahnya.
 
 ```ts
 import { createAuthRefresh } from "axios-auth-refresh";
@@ -153,7 +153,7 @@ Opsi `deduplicateRefresh: false` perlu penjelasan karena namanya mengecoh. Denga
 
 ## 6. Arahkan ke halaman masuk dengan aman
 
-Jika refresh gagal, simpan alamat saat ini supaya pengguna bisa kembali setelah masuk. Alamat dari query string bisa dimanipulasi, jadi terima hanya alamat internal:
+Jika refresh gagal, simpan alamat saat ini supaya pengguna bisa kembali setelah masuk. Alamat dari query string bisa dimanipulasi, jadi terima hanya alamat internal.
 
 ```ts
 export function tujuanAman(nilai: string | null) {
@@ -169,7 +169,7 @@ Tanpa pemeriksaan ini, tautan seperti `/masuk?tujuan=https://situs-jahat.example
 
 ## Kode akhir
 
-`src/api.ts`:
+`src/api.ts`.
 
 ```ts
 import axios from "axios";
@@ -225,9 +225,9 @@ export function tujuanAman(nilai: string | null) {
 }
 ```
 
-`skipAuthRefresh` pada login penting: di API sungguhan, kata sandi salah juga bisa membalas `401`, dan itu tidak boleh memicu refresh.
+`skipAuthRefresh` pada login penting, yaitu di API sungguhan, kata sandi salah juga bisa membalas `401`, dan itu tidak boleh memicu refresh.
 
-Ganti `src/main.ts`:
+Ganti `src/main.ts`.
 
 ```ts
 import { masuk, request, tujuanAman } from "./api";
@@ -285,8 +285,8 @@ Alur refresh yang baik terdiri dari request interceptor yang membaca token terba
 
 ## Referensi
 
-- [Axios: Interceptors](https://axios-http.com/docs/interceptors)
+- [Axios, Interceptors](https://axios-http.com/docs/interceptors)
 - [axios-auth-refresh di GitHub](https://github.com/Flyrell/axios-auth-refresh)
-- [Vite: server.proxy](https://vite.dev/config/server-options.html#server-proxy)
-- [MDN: Web Locks API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Locks_API)
-- [OWASP: Unvalidated Redirects and Forwards Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html)
+- [Vite, server.proxy](https://vite.dev/config/server-options.html#server-proxy)
+- [MDN, Web Locks API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Locks_API)
+- [OWASP, Unvalidated Redirects and Forwards Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html)

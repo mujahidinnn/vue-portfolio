@@ -22,7 +22,7 @@ MapLibre GL JS menampilkan peta vektor dengan WebGL, sedangkan Turf.js menghitun
 
 Kita memakai TypeScript tanpa framework supaya fokus pada petanya. Konsepnya sama kalau nanti kamu pindahkan ke Vue atau React.
 
-## Langkah 1: Buat proyek
+## 1. Buat proyek
 
 ```bash
 npm create vite@latest peta-radius -- --template vanilla-ts
@@ -31,7 +31,7 @@ npm install
 npm install maplibre-gl @turf/turf
 ```
 
-Ganti isi `index.html` agar punya wadah peta dan panel kecil:
+Ganti isi `index.html` agar punya wadah peta dan panel kecil.
 
 ```html
 <div id="panel">
@@ -44,9 +44,9 @@ Ganti isi `index.html` agar punya wadah peta dan panel kecil:
 
 Hapus juga file contoh yang tidak dipakai, yaitu `src/counter.ts` dan folder `src/assets`.
 
-## Langkah 2: Tampilkan peta
+## 2. Tampilkan peta
 
-Isi `src/main.ts`:
+Isi `src/main.ts`.
 
 ```ts
 import * as maplibregl from "maplibre-gl";
@@ -73,7 +73,7 @@ Ada tiga hal yang perlu kamu perhatikan.
 - MapLibre memproses data di Web Worker. Dengan Vite, alamat worker perlu diberikan lewat `setWorkerUrl`, dan akhiran `?worker&url` memastikan worker ikut di-bundle.
 - Wadah peta harus punya tinggi. Kalau tingginya nol, peta tidak terlihat.
 
-Style `demotiles` hanya berisi garis batas negara, sehingga di zoom kota akan tampak polos. Agar jalan terlihat, ganti dengan style dari OpenFreeMap:
+Style `demotiles` hanya berisi garis batas negara, sehingga di zoom kota akan tampak polos. Agar jalan terlihat, ganti dengan style dari OpenFreeMap.
 
 ```ts
 style: "https://tiles.openfreemap.org/styles/liberty",
@@ -81,7 +81,7 @@ style: "https://tiles.openfreemap.org/styles/liberty",
 
 Periksa ketentuan pemakaian penyedia peta sebelum dipakai di produksi.
 
-## Langkah 3: Siapkan data GeoJSON
+## 3. Siapkan data GeoJSON
 
 Buat `src/places.ts`. Koordinatnya contoh di sekitar pusat kota Yogyakarta, cukup untuk latihan.
 
@@ -99,9 +99,9 @@ export const places = featureCollection([
 
 Fungsi `point` dan `featureCollection` dari Turf menghasilkan GeoJSON yang valid, jadi kamu tidak perlu menulis strukturnya manual.
 
-## Langkah 4: Source dan layer
+## 4. Source dan layer
 
-MapLibre memisahkan data (source) dari cara menggambarnya (layer). Tambahkan setelah peta selesai dimuat:
+MapLibre memisahkan data (source) dari cara menggambarnya (layer). Tambahkan setelah peta selesai dimuat.
 
 ```ts
 map.on("load", () => {
@@ -122,7 +122,7 @@ map.on("load", () => {
 
 Memanggil `addSource` sebelum event `load` akan menimbulkan error karena style belum siap.
 
-## Langkah 5: Popup saat titik diklik
+## 5. Popup saat titik diklik
 
 ```ts
 map.on("click", "places", (e) => {
@@ -145,7 +145,7 @@ map.on("mouseleave", "places", () => {
 
 Pakai `setText`, bukan `setHTML`, untuk isi yang berasal dari data. Dengan begitu teks berisi tag HTML tidak akan dijalankan.
 
-## Langkah 6: Buffer radius dengan Turf
+## 6. Buffer radius dengan Turf
 
 Saat peta diklik, kita buat lingkaran, mencari titik di dalamnya, lalu menentukan yang terdekat.
 
@@ -163,9 +163,9 @@ const km = distance(point(center), nearest, { units: "kilometers" });
 
 Ingat, ini jarak garis lurus, bukan jarak tempuh lewat jalan. Untuk rute jalan kamu butuh layanan routing.
 
-## Langkah 7: Perbarui layer
+## 7. Perbarui layer
 
-Kita tidak membuat layer baru setiap klik. Cukup ganti data source dengan `setData`. Untuk menyorot titik terpilih, ubah properti warna dengan `setPaintProperty` memakai expression:
+Kita tidak membuat layer baru setiap klik. Cukup ganti data source dengan `setData`. Untuk menyorot titik terpilih, ubah properti warna dengan `setPaintProperty` memakai expression.
 
 ```ts
 map.setPaintProperty("places", "circle-color", [
@@ -176,7 +176,7 @@ map.setPaintProperty("places", "circle-color", [
 ]);
 ```
 
-Artinya: kalau nama titik ada di daftar `names`, warnai merah, selain itu biru.
+Artinya, yaitu kalau nama titik ada di daftar `names`, warnai merah, selain itu biru.
 
 ## Kode lengkap
 

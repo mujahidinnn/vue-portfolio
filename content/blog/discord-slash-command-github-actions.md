@@ -5,7 +5,7 @@ date: 2026-12-01
 thumbnail: /blog/discord-slash-command-github-actions.webp
 ---
 
-Saya punya pipeline yang membuat video podcast pendek secara otomatis: naskah ditulis AI, suara dari text-to-speech, lalu dirender dengan ffmpeg. Awalnya semua jalan di laptop. Masalahnya, laptop harus selalu menyala dan saya harus membuka terminal setiap kali mau merevisi naskah.
+Saya punya pipeline yang membuat video podcast pendek secara otomatis, yaitu naskah ditulis AI, suara dari text-to-speech, lalu dirender dengan ffmpeg. Awalnya semua jalan di laptop. Masalahnya, laptop harus selalu menyala dan saya harus membuka terminal setiap kali mau merevisi naskah.
 
 Akhirnya pipeline saya pindahkan ke **GitHub Actions**, dengan **Discord** sebagai "remote control". Saya cukup mengetik `/buat` atau `/revisi catatan:"..."` di Discord, dan 5–15 menit kemudian videonya masuk ke channel yang sama.
 
@@ -28,7 +28,7 @@ Kenapa ada Worker di tengah? Discord mewajibkan *interaction endpoint* membalas 
 
 ## 1. Verifikasi tanda tangan dari Discord
 
-Discord menandatangani setiap request. Endpoint yang tidak memverifikasinya akan ditolak saat didaftarkan. Di Worker, ini cukup dengan Web Crypto bawaan, tanpa library:
+Discord menandatangani setiap request. Endpoint yang tidak memverifikasinya akan ditolak saat didaftarkan. Di Worker, ini cukup dengan Web Crypto bawaan, tanpa library.
 
 ```js
 const sig = req.headers.get("x-signature-ed25519");
@@ -50,7 +50,7 @@ Yang diverifikasi adalah gabungan `timestamp + body` mentah. Karena itu body har
 
 ## 2. Memicu workflow
 
-Opsi dari slash command diteruskan sebagai `inputs` ke `workflow_dispatch`:
+Opsi dari slash command diteruskan sebagai `inputs` ke `workflow_dispatch`.
 
 ```js
 const opt = Object.fromEntries((it.data.options || []).map((o) => [o.name, o.value]));
@@ -68,14 +68,14 @@ await fetch(`https://api.github.com/repos/${env.GH_REPO}/actions/workflows/podca
 return Response.json({ type: 4, data: { content: "🚀 Diproses, hasilnya masuk ±5–15 menit lagi." } });
 ```
 
-Dua hal yang sempat membuat saya tersandung:
+Dua hal yang sempat membuat saya tersandung.
 
 - Header **`User-Agent` wajib** untuk GitHub API. Tanpa header itu, request ditolak.
-- Token cukup *fine-grained* dengan izin **Actions: read/write** di satu repo saja. Jangan pakai token klasik yang aksesnya ke semua repo.
+- Token cukup *fine-grained* dengan izin **Actions. Read/write** di satu repo saja. Jangan pakai token klasik yang aksesnya ke semua repo.
 
 ## 3. Sisi GitHub Actions
 
-Workflow-nya menerima input yang sama, menjalankan script, lalu meng-commit "state" (episode berjalan, riwayat topik) kembali ke repo. Dengan begitu run berikutnya tahu harus melanjutkan dari mana, tanpa database:
+Workflow-nya menerima input yang sama, menjalankan script, lalu meng-commit "state" (episode berjalan, riwayat topik) kembali ke repo. Dengan begitu run berikutnya tahu harus melanjutkan dari mana, tanpa database.
 
 ```yaml
 on:
@@ -103,9 +103,9 @@ jobs:
 
 `concurrency` penting di sini. Tanpa itu, dua perintah yang masuk berdekatan bisa jalan bersamaan dan menghasilkan video ganda. `ref: main` juga penting supaya run yang sempat antre membaca state paling baru.
 
-## 4. Jadwal: pakai Cron Cloudflare, bukan cron GitHub
+## 4. Jadwal, pakai Cron Cloudflare, bukan cron GitHub
 
-GitHub Actions punya `on: schedule`, tapi di jam sibuk eksekusinya bisa **telat berjam-jam**. Untuk konten yang harus siap di jam tertentu, itu tidak bisa dipakai. Solusinya, Worker yang sama juga punya *Cron Trigger*, dan cron Cloudflare jalan tepat waktu:
+GitHub Actions punya `on: schedule`, tapi di jam sibuk eksekusinya bisa **telat berjam-jam**. Untuk konten yang harus siap di jam tertentu, itu tidak bisa dipakai. Solusinya, Worker yang sama juga punya *Cron Trigger*, dan cron Cloudflare jalan tepat waktu.
 
 ```toml
 # wrangler.toml — waktu dalam UTC
@@ -129,7 +129,7 @@ export default {
 - Revisi naskah cukup dari HP lewat Discord.
 - Kalau gagal, script mengirim notifikasi ❌ beserta tahap yang gagal ke channel yang sama.
 
-Pola **Discord → Worker → workflow_dispatch** ini bisa dipakai untuk hal lain juga: deploy manual, membuat laporan, atau menjalankan script apa pun yang terlalu lama untuk serverless biasa.
+Pola **Discord → Worker → workflow_dispatch** ini bisa dipakai untuk hal lain juga, yaitu deploy manual, membuat laporan, atau menjalankan script apa pun yang terlalu lama untuk serverless biasa.
 
 ## Baca juga
 

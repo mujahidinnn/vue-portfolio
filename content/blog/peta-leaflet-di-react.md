@@ -1,27 +1,27 @@
 ---
-title: "Peta Interaktif di React dengan Leaflet: Konfigurasi Dasar"
+title: "Peta Interaktif di React dengan Leaflet, Konfigurasi Dasar"
 description: Memasang react-leaflet, tile layer, marker dengan ikon sendiri, popup, dan menyesuaikan tampilan peta ke data.
 date: 2026-12-16
 thumbnail: /blog/peta-leaflet-di-react.webp
 ---
 
-Hampir semua aplikasi WebGIS dimulai dari susunan yang sama: satu peta, beberapa pilihan basemap, lalu data di atasnya. Di tutorial ini kamu akan membangun susunan dasar itu dari folder kosong memakai React dan Leaflet.
+Hampir semua aplikasi WebGIS dimulai dari susunan yang sama, yaitu satu peta, beberapa pilihan basemap, lalu data di atasnya. Di tutorial ini kamu akan membangun susunan dasar itu dari folder kosong memakai React dan Leaflet.
 
 ## Apa yang akan dibuat
 
-Sebuah peta layar penuh dengan:
+Hasilnya sebuah peta layar penuh. Isinya sebagai berikut.
 
 - dua basemap yang bisa dipilih pengguna;
 - beberapa marker dengan warna mengikuti status data;
 - popup berisi detail tiap titik;
 - tampilan yang otomatis menyesuaikan diri agar semua titik terlihat.
 
-Leaflet adalah pustaka peta JavaScript yang ringan. React Leaflet membungkusnya menjadi komponen, sehingga peta bisa disusun dengan JSX. Pemisahan ini penting dipahami: React Leaflet hanya jembatan, sedangkan perilaku petanya tetap milik Leaflet. Jadi ketika mencari cara melakukan sesuatu, dokumentasi Leaflet sama pentingnya.
+Leaflet adalah pustaka peta JavaScript yang ringan. React Leaflet membungkusnya menjadi komponen, sehingga peta bisa disusun dengan JSX. Pemisahan ini penting dipahami. React Leaflet hanya jembatan, sedangkan perilaku petanya tetap milik Leaflet. Jadi ketika mencari cara melakukan sesuatu, dokumentasi Leaflet sama pentingnya.
 
 ## Prasyarat
 
 - Node.js 20.19 ke atas atau 22.12 ke atas (syarat Vite versi terbaru).
-- Dasar React: komponen, props, dan `useEffect`.
+- Dasar React, yaitu komponen, props, dan `useEffect`.
 - Koneksi internet untuk mengunduh tile peta.
 
 ## Menyiapkan proyek
@@ -47,9 +47,9 @@ body,
 }
 ```
 
-## Langkah 1: Tampilkan peta pertama
+## 1. Tampilkan peta pertama
 
-Ganti isi `src/App.tsx`:
+Ganti isi `src/App.tsx`.
 
 ```tsx
 import { MapContainer, TileLayer } from "react-leaflet";
@@ -71,7 +71,7 @@ Jalankan `npm run dev` dan buka alamat yang muncul di terminal. Ada tiga hal yan
 
 `TileLayer` mengambil gambar persegi berukuran kecil sesuai area dan zoom yang sedang dilihat. Bagian `{z}`, `{x}`, dan `{y}` di URL diisi otomatis. Server tile OpenStreetMap punya kebijakan pemakaian, jadi baca dulu sebelum memakainya untuk aplikasi dengan trafik besar, dan jangan hapus atribusinya.
 
-## Langkah 2: Tambahkan pilihan basemap
+## 2. Tambahkan pilihan basemap
 
 ```tsx
 <LayersControl position="topright">
@@ -93,7 +93,7 @@ Jalankan `npm run dev` dan buka alamat yang muncul di terminal. Ada tiga hal yan
 
 `LayersControl` menampilkan tombol kecil di pojok peta untuk berpindah basemap. `BaseLayer` bersifat saling menggantikan, dan yang diberi `checked` tampil pertama. Perhatikan urutan `{z}/{y}/{x}` pada layanan Esri yang berbeda dari OpenStreetMap. Kalau tertukar, potongan peta akan muncul di lokasi yang salah. Periksa juga ketentuan pemakaian setiap penyedia tile sebelum dipakai di produksi.
 
-## Langkah 3: Marker dengan ikon sendiri
+## 3. Marker dengan ikon sendiri
 
 Ikon marker bawaan Leaflet sering hilang setelah proses bundling, karena Leaflet menebak lokasi file gambarnya. Cara paling praktis adalah membuat ikon dari HTML dengan `L.divIcon`.
 
@@ -109,9 +109,9 @@ const pin = (warna: string) =>
 
 `iconSize` menentukan ukuran kotak ikon, sedangkan `iconAnchor` menentukan titik pada ikon yang menempel di koordinat. Untuk bulatan, jangkarnya ada di tengah. `className: ""` menghapus kotak putih bawaan `divIcon`. Karena warnanya berupa parameter, kamu bisa membedakan status hanya dengan memanggil `pin` dengan warna lain.
 
-Satu peringatan: isi `html` disisipkan apa adanya ke halaman. Jangan memasukkan teks dari pengguna ke dalamnya.
+Satu peringatan. Isi `html` disisipkan apa adanya ke halaman. Jangan memasukkan teks dari pengguna ke dalamnya.
 
-## Langkah 4: Tampilkan data dan popup
+## 4. Tampilkan data dan popup
 
 ```tsx
 {lokasi.map((l) => (
@@ -127,7 +127,7 @@ Satu peringatan: isi `html` disisipkan apa adanya ke halaman. Jangan memasukkan 
 
 Setiap `Marker` diberi `key` unik seperti daftar React pada umumnya. `Popup` yang ditaruh sebagai anak marker otomatis terbuka saat marker diklik. Isinya JSX biasa dan teksnya di-escape oleh React, sehingga aman untuk menampilkan data dari server. Objek ikon dibuat sekali di luar komponen agar tidak dibuat ulang pada setiap render.
 
-## Langkah 5: Sesuaikan tampilan dengan data
+## 5. Sesuaikan tampilan dengan data
 
 Prop `center` dan `zoom` pada `MapContainer` hanya dibaca saat peta pertama kali dibuat. Mengubah nilainya lewat state tidak akan menggeser peta. Untuk itu kamu perlu mengakses instance peta lewat hook `useMap`.
 
@@ -145,7 +145,7 @@ Komponen ini tidak menampilkan apa pun. Tugasnya hanya menjalankan efek, dan ia 
 
 ## Komponen lengkap
 
-Isi akhir `src/App.tsx`:
+Isi akhir `src/App.tsx`.
 
 ```tsx
 import { useEffect } from "react";
@@ -236,12 +236,12 @@ Perhatikan `semuaTitik` dibuat di luar komponen. Kalau array itu dibuat di dalam
 
 ## Ringkasan
 
-Kamu sudah punya fondasi peta interaktif: `MapContainer` dengan tinggi yang jelas, `TileLayer` sebagai basemap, `LayersControl` untuk berpindah tampilan, `divIcon` untuk marker yang bisa diwarnai, `Popup` untuk detail, dan `useMap` untuk mengendalikan peta setelah dibuat. Langkah berikutnya yang wajar adalah mengganti data contoh dengan data dari API-mu, lalu menambahkan layer GeoJSON untuk batas wilayah.
+Kamu sudah punya fondasi peta interaktif. `MapContainer` dengan tinggi yang jelas, `TileLayer` sebagai basemap, `LayersControl` untuk berpindah tampilan, `divIcon` untuk marker yang bisa diwarnai, `Popup` untuk detail, dan `useMap` untuk mengendalikan peta setelah dibuat. Langkah berikutnya yang wajar adalah mengganti data contoh dengan data dari API-mu, lalu menambahkan layer GeoJSON untuk batas wilayah.
 
 ## Referensi
 
-- [React Leaflet: instalasi](https://react-leaflet.js.org/docs/start-installation/)
-- [React Leaflet: komponen](https://react-leaflet.js.org/docs/api-components/)
-- [Leaflet: API reference](https://leafletjs.com/reference.html)
+- [React Leaflet, instalasi](https://react-leaflet.js.org/docs/start-installation/)
+- [React Leaflet, komponen](https://react-leaflet.js.org/docs/api-components/)
+- [Leaflet, API reference](https://leafletjs.com/reference.html)
 - [Kebijakan pemakaian tile OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/)
-- [Vite: panduan memulai](https://vite.dev/guide/)
+- [Vite, panduan memulai](https://vite.dev/guide/)

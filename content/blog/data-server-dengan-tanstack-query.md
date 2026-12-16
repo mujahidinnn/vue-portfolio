@@ -1,5 +1,5 @@
 ---
-title: "Tutorial TanStack Query: Ambil, Cache, dan Perbarui Data Server"
+title: "Tutorial TanStack Query, Ambil, Cache, dan Perbarui Data Server"
 description: Query key, status loading dan error, mutation, serta menyegarkan data setelah berubah.
 date: 2026-12-16
 thumbnail: /blog/data-server-dengan-tanstack-query.webp
@@ -61,7 +61,7 @@ export async function hapusProduk(id: number) {
 }
 ```
 
-Modul ini meniru server di memori, lengkap dengan jeda dan kemungkinan gagal, sehingga kamu bisa melihat semua status tanpa backend. Di aplikasi sungguhan, isinya diganti panggilan HTTP. Ingat bahwa `fetch` tidak melempar error untuk status 404 atau 500, padahal TanStack Query baru menganggap gagal jika fungsimu melempar:
+Modul ini meniru server di memori, lengkap dengan jeda dan kemungkinan gagal, sehingga kamu bisa melihat semua status tanpa backend. Di aplikasi sungguhan, isinya diganti panggilan HTTP. Ingat bahwa `fetch` tidak melempar error untuk status 404 atau 500, padahal TanStack Query baru menganggap gagal jika fungsimu melempar.
 
 ```ts
 async function daftarProdukHttp(cari: string, signal: AbortSignal): Promise<Produk[]> {
@@ -108,7 +108,7 @@ const { data, isPending, isError, error, isFetching } = useQuery({
 
 `staleTime` menyatakan berapa lama data dianggap segar. Nilai bawaannya `0`, sehingga data langsung dianggap basi dan diambil ulang saat komponen dipasang lagi atau jendela kembali fokus. `keepPreviousData` mempertahankan hasil lama selama kata kunci baru dimuat, jadi daftar tidak berkedip kosong.
 
-Bedakan dua status ini: `isPending` berarti belum ada data sama sekali, sedangkan `isFetching` berarti ada request yang berjalan, termasuk penyegaran di belakang layar.
+Bedakan dua status ini. `isPending` berarti belum ada data sama sekali, sedangkan `isFetching` berarti ada request yang berjalan, termasuk penyegaran di belakang layar.
 
 ## 5. Ubah data dengan useMutation
 
@@ -211,7 +211,7 @@ export default function App() {
 }
 ```
 
-Coba tambah produk dengan nama dua huruf untuk melihat pesan error, lalu ketik ulang kata pencarian yang pernah kamu pakai. Hasilnya langsung muncul dari cache. Satu hal lagi: `onSuccess` yang dioper ke `mutate` dipakai untuk urusan tampilan (mengosongkan input), sedangkan yang di `useMutation` untuk urusan data.
+Coba tambah produk dengan nama dua huruf untuk melihat pesan error, lalu ketik ulang kata pencarian yang pernah kamu pakai. Hasilnya langsung muncul dari cache. Satu hal lagi. `onSuccess` yang dioper ke `mutate` dipakai untuk urusan tampilan (mengosongkan input), sedangkan yang di `useMutation` untuk urusan data.
 
 ## Error umum dan cara memperbaikinya
 
@@ -233,7 +233,7 @@ Coba tambah produk dengan nama dua huruf untuk melihat pesan error, lalu ketik u
 
 ## Referensi
 
-- [TanStack Query: Overview](https://tanstack.com/query/latest/docs/framework/react/overview)
-- [TanStack Query: Query Keys](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys)
-- [TanStack Query: Mutations](https://tanstack.com/query/latest/docs/framework/react/guides/mutations)
-- [TanStack Query: Important Defaults](https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults)
+- [TanStack Query, Overview](https://tanstack.com/query/latest/docs/framework/react/overview)
+- [TanStack Query, Query Keys](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys)
+- [TanStack Query, Mutations](https://tanstack.com/query/latest/docs/framework/react/guides/mutations)
+- [TanStack Query, Important Defaults](https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults)

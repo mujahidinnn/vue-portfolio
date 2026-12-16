@@ -1,5 +1,5 @@
 ---
-title: "Choropleth di Leaflet: Mewarnai Wilayah Berdasarkan Data"
+title: "Choropleth di Leaflet, Mewarnai Wilayah Berdasarkan Data"
 description: Menampilkan GeoJSON di react-leaflet, memberi warna per kelas nilai, tooltip, sorotan saat hover, dan legenda.
 date: 2026-12-16
 thumbnail: /blog/choropleth-geojson-leaflet.webp
@@ -9,14 +9,14 @@ Tabel berisi puluhan wilayah dan angkanya sulit dibaca sekilas. Choropleth, yait
 
 ## Apa yang akan dibuat
 
-Peta dengan beberapa wilayah contoh yang:
+Hasilnya peta dengan beberapa wilayah contoh, lengkap dengan fitur berikut.
 
 - diwarnai menurut kelas nilai;
 - menampilkan tooltip nama dan angka;
 - menebalkan garis tepi saat disorot;
 - punya legenda dan pilihan periode data.
 
-Bahannya hanya dua: batas wilayah dalam format GeoJSON dan satu angka per wilayah. Keduanya disambungkan lewat kode wilayah yang sama.
+Bahannya hanya dua. Batas wilayah dalam format GeoJSON dan satu angka per wilayah. Keduanya disambungkan lewat kode wilayah yang sama.
 
 ## Prasyarat
 
@@ -34,7 +34,7 @@ npm i leaflet react-leaflet
 npm i -D @types/leaflet @types/geojson
 ```
 
-Ganti isi `src/index.css`:
+Ganti isi `src/index.css`.
 
 ```css
 html, body, #root { margin: 0; height: 100%; }
@@ -48,7 +48,7 @@ html, body, #root { margin: 0; height: 100%; }
 
 `z-index: 1000` diperlukan agar panel berada di atas lapisan internal Leaflet.
 
-## Langkah 1: Siapkan GeoJSON
+## 1. Siapkan GeoJSON
 
 Buat file `public/wilayah.geojson`. Isinya tiga kotak rekaan, cukup untuk belajar. Nanti kamu tinggal menggantinya dengan batas wilayah asli.
 
@@ -68,7 +68,7 @@ Buat file `public/wilayah.geojson`. Isinya tiga kotak rekaan, cukup untuk belaja
 
 GeoJSON menulis koordinat dengan urutan `[bujur, lintang]`, kebalikan dari `[lintang, bujur]` milik Leaflet. Layer GeoJSON membaliknya sendiri, jadi jangan diubah manual. Titik pertama dan terakhir setiap ring poligon juga harus sama.
 
-## Langkah 2: Tentukan kelas warna
+## 2. Tentukan kelas warna
 
 ```ts
 const KELAS = [
@@ -86,7 +86,7 @@ Ambang, warna, dan label disimpan dalam satu array agar peta dan legenda tidak p
 
 Pilih ambang berdasarkan sebaran datamu. Kalau hampir semua wilayah jatuh di satu kelas, petanya tidak menyampaikan apa-apa.
 
-## Langkah 3: Muat batas wilayah
+## 3. Muat batas wilayah
 
 ```ts
 const [wilayah, setWilayah] = useState<FeatureCollection<Geometry, Props>>();
@@ -103,9 +103,9 @@ useEffect(() => {
 }, []);
 ```
 
-Geometri diambil sekali saat komponen tampil. Pemeriksaan `res.ok` perlu karena `fetch` tidak menganggap status 404 sebagai error. Memisahkan geometri dari angka juga menguntungkan: batas wilayah jarang berubah dan bisa di-cache, sedangkan angkanya boleh diambil ulang kapan saja.
+Geometri diambil sekali saat komponen tampil. Pemeriksaan `res.ok` perlu karena `fetch` tidak menganggap status 404 sebagai error. Memisahkan geometri dari angka juga menguntungkan. Batas wilayah jarang berubah dan bisa di-cache, sedangkan angkanya boleh diambil ulang kapan saja.
 
-## Langkah 4: Gambar layer GeoJSON
+## 4. Gambar layer GeoJSON
 
 ```tsx
 <GeoJSON
@@ -134,7 +134,7 @@ Bagian `key={periode}` penting. Komponen `GeoJSON` hanya memperbarui `style` ket
 
 Tooltip diisi dengan string yang dibaca sebagai HTML. Kalau nama wilayah berasal dari masukan pengguna, escape dulu sebelum dipakai.
 
-## Langkah 5: Tambahkan legenda
+## 5. Tambahkan legenda
 
 ```tsx
 <div className="panel">
@@ -151,7 +151,7 @@ Legenda cukup berupa elemen HTML biasa yang diposisikan di atas peta. Tanpa lege
 
 ## Komponen lengkap
 
-Isi `src/App.tsx`:
+Isi `src/App.tsx`.
 
 ```tsx
 import { useEffect, useState } from "react";
@@ -266,8 +266,8 @@ Choropleth terdiri dari geometri, angka, dan aturan warna yang disambungkan lewa
 
 ## Referensi
 
-- [Leaflet: tutorial choropleth](https://leafletjs.com/examples/choropleth/)
-- [Leaflet: memakai GeoJSON](https://leafletjs.com/examples/geojson/)
-- [React Leaflet: komponen](https://react-leaflet.js.org/docs/api-components/)
-- [RFC 7946: spesifikasi GeoJSON](https://datatracker.ietf.org/doc/html/rfc7946)
+- [Leaflet, tutorial choropleth](https://leafletjs.com/examples/choropleth/)
+- [Leaflet, memakai GeoJSON](https://leafletjs.com/examples/geojson/)
+- [React Leaflet, komponen](https://react-leaflet.js.org/docs/api-components/)
+- [RFC 7946, spesifikasi GeoJSON](https://datatracker.ietf.org/doc/html/rfc7946)
 - [Mapshaper](https://github.com/mbloch/mapshaper)

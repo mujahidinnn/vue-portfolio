@@ -1,5 +1,5 @@
 ---
-title: "State Management: Pinia, Zustand, dan Redux Toolkit"
+title: "State Management, Pinia, Zustand, dan Redux Toolkit"
 description: Membangun keranjang belanja yang sama dengan Pinia, Zustand, dan Redux Toolkit, lalu membandingkan cara kerja dan kapan memilihnya.
 date: 2026-12-16
 thumbnail: /blog/state-management-pinia-zustand-redux.webp
@@ -9,7 +9,7 @@ Awalnya state cukup disimpan di dalam komponen. Lalu keranjang belanja perlu tam
 
 ## Tujuan
 
-Setiap versi keranjang punya:
+Setiap versi keranjang punya.
 
 - Tambah produk, jumlahnya naik kalau sudah ada
 - Hapus produk
@@ -24,11 +24,11 @@ Setiap versi keranjang punya:
 
 ## Kapan perlu state global
 
-Tanyakan dulu: apakah state ini dipakai oleh banyak komponen yang berjauhan? Kalau hanya satu form atau satu dropdown, `ref` atau `useState` sudah cukup. Data dari server juga sebaiknya diurus pustaka data fetching seperti TanStack Query atau RTK Query, bukan disalin manual ke store.
+Tanyakan dulu. Apakah state ini dipakai oleh banyak komponen yang berjauhan? Kalau hanya satu form atau satu dropdown, `ref` atau `useState` sudah cukup. Data dari server juga sebaiknya diurus pustaka data fetching seperti TanStack Query atau RTK Query, bukan disalin manual ke store.
 
-Satu prinsip berlaku di semua pustaka: simpan data mentah, hitung turunannya. Total harga tidak perlu disimpan karena bisa dihitung dari isi keranjang.
+Satu prinsip berlaku di semua pustaka. Simpan data mentah, hitung turunannya. Total harga tidak perlu disimpan karena bisa dihitung dari isi keranjang.
 
-## Langkah 1: Siapkan proyek
+## 1. Siapkan proyek
 
 ```bash
 npm create vite@latest keranjang-vue -- --template vue-ts
@@ -39,16 +39,16 @@ cd keranjang-react && npm install
 npm install zustand @reduxjs/toolkit react-redux
 ```
 
-Di kedua proyek, buat `src/types.ts` yang isinya sama:
+Di kedua proyek, buat `src/types.ts` yang isinya sama.
 
 ```ts
 export type Product = { id: number; name: string; price: number };
 export type CartItem = Product & { qty: number };
 ```
 
-## Langkah 2: Pinia untuk Vue
+## 2. Pinia untuk Vue
 
-Buat `src/stores/cart.ts`:
+Buat `src/stores/cart.ts`.
 
 ```ts
 import { defineStore } from "pinia";
@@ -82,9 +82,9 @@ export const useCartStore = defineStore("cart", () => {
 });
 ```
 
-Ini gaya setup store: `ref` menjadi state, `computed` menjadi getter, dan fungsi menjadi action. Di Pinia, state boleh diubah langsung karena reaktivitas Vue yang melacaknya. Opsi `deep: true` diperlukan agar perubahan `qty` di dalam array ikut terpantau.
+Ini gaya setup store. `ref` menjadi state, `computed` menjadi getter, dan fungsi menjadi action. Di Pinia, state boleh diubah langsung karena reaktivitas Vue yang melacaknya. Opsi `deep: true` diperlukan agar perubahan `qty` di dalam array ikut terpantau.
 
-Daftarkan Pinia di `src/main.ts`:
+Daftarkan Pinia di `src/main.ts`.
 
 ```ts
 import { createPinia } from "pinia";
@@ -94,7 +94,7 @@ import App from "./App.vue";
 createApp(App).use(createPinia()).mount("#app");
 ```
 
-Pakai di `src/App.vue`:
+Pakai di `src/App.vue`.
 
 ```vue
 <script setup lang="ts">
@@ -123,9 +123,9 @@ const products = [
 
 Jangan melakukan destructuring biasa seperti `const { total } = cart`, karena reaktivitasnya hilang. Gunakan `storeToRefs(cart)` untuk state dan getter. Fungsi boleh diambil langsung.
 
-## Langkah 3: Zustand untuk React
+## 3. Zustand untuk React
 
-Pindah ke proyek React, buat `src/cartZustand.ts`:
+Pindah ke proyek React, buat `src/cartZustand.ts`.
 
 ```ts
 import { create } from "zustand";
@@ -160,7 +160,7 @@ export const useCart = create<CartState>()(
 
 Store Zustand adalah sebuah hook. Tidak perlu Provider. Pembaruannya harus immutable, artinya kita membuat array dan objek baru. Middleware `persist` mengurus `localStorage`.
 
-Komponennya:
+Komponennya.
 
 ```tsx
 const items = useCart((state) => state.items);
@@ -170,9 +170,9 @@ const total = items.reduce((sum, i) => sum + i.price * i.qty, 0);
 
 Fungsi di dalam `useCart(...)` disebut selector. Komponen hanya dirender ulang kalau nilai yang dipilih berubah. Kalau selector mengembalikan objek atau array baru, bungkus dengan `useShallow`.
 
-## Langkah 4: Redux Toolkit
+## 4. Redux Toolkit
 
-Redux Toolkit adalah cara resmi menulis Redux. Buat `src/store.ts`:
+Redux Toolkit adalah cara resmi menulis Redux. Buat `src/store.ts`.
 
 ```ts
 import { configureStore, createSlice, type PayloadAction } from "@reduxjs/toolkit";
@@ -218,7 +218,7 @@ export const useAppSelector = useSelector.withTypes<RootState>();
 
 Kode di reducer terlihat mengubah state secara langsung, tetapi Redux Toolkit memakai Immer sehingga hasilnya tetap immutable. Perubahan hanya lewat action yang dikirim dengan `dispatch`, jadi alurnya mudah dilacak di Redux DevTools.
 
-## Langkah 5: Gabungkan di React
+## 5. Gabungkan di React
 
 Redux butuh `Provider` di akar aplikasi. Kita tampilkan versi Zustand dan Redux berdampingan agar mudah dibandingkan. Kodenya ada di bagian berikut, lalu jalankan `npm run dev`.
 
@@ -499,7 +499,7 @@ Untuk Vue, pilihannya mudah karena Pinia adalah pustaka resmi. Untuk React, mula
 
 ## Ringkasan
 
-Ketiga pustaka menjawab masalah yang sama: satu sumber data yang bisa dibaca banyak komponen. Bedanya ada pada seberapa ketat aturan mengubah data. Coba tambahkan tombol kurangi jumlah di ketiganya sebagai latihan.
+Ketiga pustaka menjawab masalah yang sama. Satu sumber data yang bisa dibaca banyak komponen. Bedanya ada pada seberapa ketat aturan mengubah data. Coba tambahkan tombol kurangi jumlah di ketiganya sebagai latihan.
 
 Terima kasih sudah mampir, semoga bermanfaat.
 

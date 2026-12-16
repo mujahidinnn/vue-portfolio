@@ -4,7 +4,7 @@ description: Memberi konteks, batasan, dan kriteria selesai supaya jawaban AI bi
 date: 2026-12-16
 thumbnail: /blog/cara-menulis-prompt-untuk-coding.webp
 ---
-Di tutorial ini kamu akan belajar menyusun prompt untuk asisten AI coding sehingga jawabannya sesuai dengan proyekmu dan bisa langsung diuji. Kuncinya bukan kalimat ajaib. Prompt yang baik mirip tiket kerja yang baik: orang yang belum pernah melihat proyekmu bisa mengerjakannya tanpa bertanya ulang.
+Di tutorial ini kamu akan belajar menyusun prompt untuk asisten AI coding sehingga jawabannya sesuai dengan proyekmu dan bisa langsung diuji. Kuncinya bukan kalimat ajaib. Prompt yang baik mirip tiket kerja yang baik. Orang yang belum pernah melihat proyekmu bisa mengerjakannya tanpa bertanya ulang.
 
 AI hanya tahu apa yang ada di dalam percakapan dan file yang bisa ia baca. Setiap hal yang tidak kamu sebutkan akan ditebak, dan tebakan itulah yang biasanya membuat hasilnya meleset.
 
@@ -12,9 +12,9 @@ AI hanya tahu apa yang ada di dalam percakapan dan file yang bisa ia baca. Setia
 
 - Akses ke asisten AI, baik berupa chat, ekstensi editor, maupun agent di terminal.
 - Proyek dengan Git, supaya perubahan bisa diperiksa dan dibatalkan.
-- Satu pekerjaan nyata: bug, fitur kecil, atau refactor.
+- Satu pekerjaan nyata, yaitu bug, fitur kecil, atau refactor.
 
-## Persiapan: titik aman dan pemeriksaan
+## Persiapan, titik aman dan pemeriksaan
 
 ```bash
 git status
@@ -24,7 +24,7 @@ npm test
 
 Mulai dari working tree yang bersih di branch terpisah, sehingga `git diff` hanya menampilkan perubahan dari pekerjaan ini. Catat juga perintah yang dipakai untuk memeriksa hasil, misalnya test, typecheck, atau build. Perintah itu nanti masuk ke prompt.
 
-## Langkah 1: Tulis tujuan dan alasannya
+## 1. Tulis tujuan dan alasannya
 
 ```text
 Kurang: Buatkan fungsi export CSV.
@@ -35,7 +35,7 @@ staf keuangan di spreadsheet untuk dicocokkan dengan mutasi bank.
 
 Alasan membantu AI mengambil keputusan yang tidak kamu sebutkan. Dari kalimat kedua, ia bisa menyimpulkan bahwa angka harus tetap terbaca sebagai angka dan format tanggal harus konsisten. Tanpa itu, ia hanya tahu bahwa kamu ingin sebuah file.
 
-## Langkah 2: Beri konteks yang spesifik
+## 2. Beri konteks yang spesifik
 
 ```text
 Stack: React 19, TypeScript, Vite, TanStack Table.
@@ -45,9 +45,9 @@ Data berasal dari hook useLaporan, bentuknya: { tanggal: string; nominal: number
 
 Sebutkan versi library utama, lokasi file, dan bentuk datanya. Versi penting karena API antar versi mayor bisa berbeda. Kalau alatnya bisa membaca repositori, cukup tunjuk file-nya. Kalau hanya chat, tempelkan bagian kode yang relevan, bukan seluruh proyek. Terlalu banyak konteks yang tidak berkaitan membuat hal pentingnya tenggelam.
 
-## Langkah 3: Sertakan bukti, bukan ringkasan
+## 3. Sertakan bukti, bukan ringkasan
 
-Untuk bug, tempelkan pesan error utuh beserta langkah reproduksinya:
+Untuk bug, tempelkan pesan error utuh beserta langkah reproduksinya.
 
 ```text
 Langkah: buka /laporan, pilih rentang tanggal kosong, klik "Export".
@@ -59,7 +59,7 @@ TypeError: Cannot read properties of undefined (reading 'tanggal')
 
 Kalimat "export-nya error" membuka puluhan kemungkinan. Stack trace dan langkah reproduksi mempersempitnya menjadi beberapa baris kode. Sebutkan juga apa yang sudah kamu coba, agar saran yang sama tidak diulang.
 
-## Langkah 4: Tetapkan batasan
+## 4. Tetapkan batasan
 
 ```text
 - Jangan tambah dependensi baru.
@@ -72,7 +72,7 @@ Tanpa batasan, AI bisa saja memasang library, merapikan file yang tidak kamu min
 
 Sebutkan hal yang kamu inginkan, bukan hanya yang dilarang. "Tulis fungsi terpisah di src/lib/csv.ts" lebih mudah diikuti daripada "jangan berantakan".
 
-## Langkah 5: Definisikan kriteria selesai
+## 5. Definisikan kriteria selesai
 
 ```text
 Selesai jika:
@@ -82,7 +82,7 @@ Selesai jika:
 - npm run typecheck dan npm test lolos.
 ```
 
-Kriteria yang bisa diperiksa mengubah "kelihatannya benar" menjadi "terbukti benar". Contoh masukan dan keluaran lebih kuat lagi:
+Kriteria yang bisa diperiksa mengubah "kelihatannya benar" menjadi "terbukti benar". Contoh masukan dan keluaran lebih kuat lagi.
 
 ```ts
 buatCsv([{ tanggal: "2026-01-05", nominal: 15000, catatan: 'kopi, "susu"' }]);
@@ -93,9 +93,9 @@ buatCsv([{ tanggal: "2026-01-05", nominal: 15000, catatan: 'kopi, "susu"' }]);
 
 Satu contoh seperti ini menjelaskan aturan escape tanpa paragraf panjang, dan bisa langsung dijadikan test.
 
-## Langkah 6: Minta rencana sebelum kode
+## 6. Minta rencana sebelum kode
 
-Untuk pekerjaan yang menyentuh banyak file, pisahkan menjadi dua tahap:
+Untuk pekerjaan yang menyentuh banyak file, pisahkan menjadi dua tahap.
 
 ```text
 Baca file terkait dulu. Jangan ubah kode.
@@ -105,9 +105,9 @@ langkahnya. Jika ada informasi yang kurang, tanyakan.
 
 Mengoreksi rencana jauh lebih murah daripada mengoreksi ratusan baris kode. Setelah rencananya masuk akal, minta implementasi satu langkah demi satu langkah. Kalimat "jika kurang, tanyakan" memberi ruang untuk bertanya alih-alih menebak.
 
-## Versi final: template lengkap
+## Versi final, template lengkap
 
-Simpan template ini dan isi sesuai pekerjaan:
+Simpan template ini dan isi sesuai pekerjaan.
 
 ```text
 TUJUAN
@@ -163,7 +163,7 @@ npm test
 
 **Jawabannya terlalu umum.** Konteksnya kurang. Tambahkan file, versi, dan pesan error.
 
-**Mengubah terlalu banyak.** Tulis lingkupnya: file mana yang boleh diubah dan apa yang harus dibiarkan.
+**Mengubah terlalu banyak.** Tulis lingkupnya. File mana yang boleh diubah dan apa yang harus dibiarkan.
 
 **Memakai API yang tidak ada.** Sebutkan versi library, tempelkan potongan dokumentasinya, dan biarkan typecheck memverifikasi.
 
@@ -177,7 +177,7 @@ Tulis tujuan beserta alasannya, beri konteks dan bukti, tetapkan batasan, lalu d
 
 ## Referensi
 
-- [Anthropic: Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
-- [Claude Code: Memory dan CLAUDE.md](https://code.claude.com/docs/en/memory)
-- [OpenAI: Prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering)
-- [GitHub Docs: Prompt engineering for Copilot Chat](https://docs.github.com/en/copilot/concepts/prompting/prompt-engineering)
+- [Anthropic, Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
+- [Claude Code, Memory dan CLAUDE.md](https://code.claude.com/docs/en/memory)
+- [OpenAI, Prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering)
+- [GitHub Docs, Prompt engineering for Copilot Chat](https://docs.github.com/en/copilot/concepts/prompting/prompt-engineering)

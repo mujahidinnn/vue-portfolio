@@ -6,7 +6,7 @@ thumbnail: /blog/ci-github-actions-untuk-frontend.webp
 ---
 Di tutorial ini kamu akan membuat pipeline CI (Continuous Integration) untuk proyek frontend. Setiap ada pull request, GitHub akan memasang dependensi dari nol, menjalankan lint, pemeriksaan tipe, test, dan build. Jika salah satunya gagal, pull request ditandai merah dan tidak bisa di-merge.
 
-Manfaatnya sederhana: kode yang hanya berjalan di satu komputer ketahuan sebelum masuk ke `main`. File yang lupa di-commit, dependensi yang lupa dicatat, atau error tipe akan muncul di CI, bukan saat deploy.
+Manfaatnya sederhana. Kode yang hanya berjalan di satu komputer ketahuan sebelum masuk ke `main`. File yang lupa di-commit, dependensi yang lupa dicatat, atau error tipe akan muncul di CI, bukan saat deploy.
 
 ## Prasyarat
 
@@ -16,7 +16,7 @@ Manfaatnya sederhana: kode yang hanya berjalan di satu komputer ketahuan sebelum
 
 Contoh di bawah memakai Vite dengan React dan TypeScript, tetapi polanya sama untuk Vue atau Svelte.
 
-## Langkah 1: Siapkan proyek
+## 1. Siapkan proyek
 
 ```bash
 npm create vite@latest web -- --template react-ts
@@ -28,9 +28,9 @@ git init -b main
 
 Vite membuat proyek, lalu Vitest ditambahkan sebagai test runner. Jika kamu sudah punya proyek dan repositori, cukup pastikan `package-lock.json` sudah di-commit dan `node_modules` tercantum di `.gitignore`.
 
-## Langkah 2: Rapikan script di package.json
+## 2. Rapikan script di package.json
 
-CI sebaiknya memanggil script yang juga bisa kamu jalankan sendiri. Sesuaikan bagian `scripts`:
+CI sebaiknya memanggil script yang juga bisa kamu jalankan sendiri. Sesuaikan bagian `scripts`.
 
 ```json
 {
@@ -47,15 +47,15 @@ CI sebaiknya memanggil script yang juga bisa kamu jalankan sendiri. Sesuaikan ba
 
 Biarkan script `lint` sesuai bawaan proyekmu (bisa `oxlint` atau `eslint .`). `typecheck` memeriksa tipe tanpa membuat bundle. `vitest run` menjalankan test satu kali lalu keluar, berbeda dengan `vitest` yang terus memantau perubahan file.
 
-## Langkah 3: Tambahkan satu test
+## 3. Tambahkan satu test
 
-Buat `src/format.ts`:
+Buat `src/format.ts`.
 
 ```ts
 export const formatRupiah = (nilai: number) => `Rp${nilai.toLocaleString("id-ID")}`;
 ```
 
-Lalu `src/format.test.ts`:
+Lalu `src/format.test.ts`.
 
 ```ts
 import { expect, test } from "vitest";
@@ -66,7 +66,7 @@ test("memisahkan ribuan dengan titik", () => {
 });
 ```
 
-Vitest keluar dengan status gagal jika tidak menemukan satu pun file test, jadi minimal satu test diperlukan. Sekarang jalankan seluruh pemeriksaan di komputermu:
+Vitest keluar dengan status gagal jika tidak menemukan satu pun file test, jadi minimal satu test diperlukan. Sekarang jalankan seluruh pemeriksaan di komputermu.
 
 ```bash
 npm ci
@@ -78,9 +78,9 @@ npm run build
 
 Kalau semuanya lolos di sini, kamu punya dasar yang jelas. Kegagalan di CI nanti berarti ada perbedaan lingkungan atau file yang tertinggal.
 
-## Langkah 4: Buat workflow
+## 4. Buat workflow
 
-Buat file `.github/workflows/ci.yml`:
+Buat file `.github/workflows/ci.yml`.
 
 ```yaml
 name: CI
@@ -109,15 +109,15 @@ jobs:
       - run: npm run build
 ```
 
-`on` menentukan pemicunya: semua pull request, dan setiap push ke `main`. `permissions` membatasi token otomatis hanya untuk membaca isi repositori, karena pemeriksaan ini tidak perlu menulis apa pun. Job `build` berjalan di mesin Ubuntu baru yang kosong setiap kali.
+`on` menentukan pemicunya. Semua pull request, dan setiap push ke `main`. `permissions` membatasi token otomatis hanya untuk membaca isi repositori, karena pemeriksaan ini tidak perlu menulis apa pun. Job `build` berjalan di mesin Ubuntu baru yang kosong setiap kali.
 
 `actions/checkout` mengambil kode, sedangkan `actions/setup-node` memasang Node.js. Opsi `cache: npm` menyimpan cache unduhan npm berdasarkan isi lockfile, sehingga instalasi berikutnya lebih cepat. Cache ini bukan `node_modules`, jadi `npm ci` tetap dijalankan. Perintah `npm ci` memasang persis sesuai `package-lock.json` dan gagal jika lockfile tidak cocok.
 
 Setiap `run` adalah satu langkah. Jika satu langkah gagal, langkah sesudahnya tidak dijalankan.
 
-## Langkah 5: Push dan buka pull request
+## 5. Push dan buka pull request
 
-Buat repositori kosong di GitHub, lalu hubungkan:
+Buat repositori kosong di GitHub, lalu hubungkan.
 
 ```bash
 git add .
@@ -129,9 +129,9 @@ git switch -c fitur/coba-ci
 
 Ubah sesuatu, commit, push branch tersebut, lalu buka pull request. Di bagian bawah halaman pull request akan muncul pemeriksaan `build`. Klik untuk melihat log tiap langkah. Coba juga sengaja merusak test (ubah `Rp15.000` menjadi nilai lain) supaya kamu tahu bagaimana tampilan kegagalannya.
 
-## Langkah 6: Kelola konfigurasi build
+## 6. Kelola konfigurasi build
 
-Aplikasi Vite sering butuh nilai seperti alamat API. Di GitHub, buka **Settings > Secrets and variables > Actions**, tambahkan variable `VITE_API_URL`, lalu pakai di langkah build:
+Aplikasi Vite sering butuh nilai seperti alamat API. Di GitHub, buka **Settings > Secrets and variables > Actions**, tambahkan variable `VITE_API_URL`, lalu pakai di langkah build.
 
 ```yaml
       - run: npm run build
@@ -143,7 +143,7 @@ Pakai `vars` untuk nilai publik dan `secrets` untuk nilai rahasia seperti token 
 
 ## Versi final
 
-Workflow lengkap berikut menambahkan tiga hal: pembatalan run yang usang, batas waktu, dan penyimpanan hasil build.
+Workflow lengkap berikut menambahkan tiga hal, yaitu pembatalan run yang usang, batas waktu, dan penyimpanan hasil build.
 
 ```yaml
 name: CI
@@ -186,9 +186,9 @@ jobs:
 
 `concurrency` membatalkan run lama di branch yang sama ketika kamu push lagi. `timeout-minutes` mencegah job yang macet berjalan berjam-jam. Artifact `dist` bisa diunduh dari halaman run untuk memeriksa hasil build.
 
-## Langkah 7: Wajibkan sebelum merge
+## 7. Wajibkan sebelum merge
 
-Workflow saja hanya memberi tanda. Agar benar-benar menghalangi merge:
+Workflow saja hanya memberi tanda. Agar benar-benar menghalangi merge.
 
 1. Buka **Settings > Rules > Rulesets**, lalu buat branch ruleset baru.
 2. Set statusnya **Active** dan targetkan default branch.
@@ -199,7 +199,7 @@ Nama pemeriksaan mengikuti nama job, dan baru muncul di daftar pencarian setelah
 
 ## Error yang sering muncul
 
-**`npm ci` gagal: lockfile tidak sinkron atau tidak ada.** Jalankan `npm install` di komputermu dan commit `package-lock.json`.
+**`npm ci` gagal. Lockfile tidak sinkron atau tidak ada.** Jalankan `npm install` di komputermu dan commit `package-lock.json`.
 
 **Modul tidak ditemukan, padahal di komputer jalan.** Runner Linux membedakan huruf besar dan kecil. `import Tombol from "./tombol"` gagal jika filenya `Tombol.tsx`.
 
@@ -215,10 +215,10 @@ Kamu sekarang punya CI yang memasang dependensi secara bersih, menjalankan lint,
 
 ## Referensi
 
-- [GitHub Docs: GitHub Actions](https://docs.github.com/en/actions)
-- [GitHub Docs: Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+- [GitHub Docs, GitHub Actions](https://docs.github.com/en/actions)
+- [GitHub Docs, Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
 - [actions/checkout](https://github.com/actions/checkout)
 - [actions/setup-node](https://github.com/actions/setup-node)
-- [GitHub Docs: About rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
+- [GitHub Docs, About rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
 - [npm ci](https://docs.npmjs.com/cli/commands/npm-ci)
-- [Vitest: Command Line Interface](https://vitest.dev/guide/cli)
+- [Vitest, Command Line Interface](https://vitest.dev/guide/cli)

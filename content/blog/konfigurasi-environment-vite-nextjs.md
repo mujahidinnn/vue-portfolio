@@ -5,7 +5,7 @@ date: 2026-12-16
 thumbnail: /blog/konfigurasi-environment-vite-nextjs.webp
 ---
 
-Di tutorial ini kamu akan menyiapkan konfigurasi environment yang rapi di dua proyek: aplikasi React dengan Vite dan aplikasi Next.js. Hasil akhirnya: nilai berbeda untuk development dan produksi, pemisahan tegas antara variabel publik dan rahasia, serta validasi yang menghentikan aplikasi dengan pesan jelas jika ada nilai yang kosong atau salah.
+Di tutorial ini kamu akan menyiapkan konfigurasi environment yang rapi di dua proyek. Aplikasi React dengan Vite dan aplikasi Next.js. Hasil akhirnya, yaitu nilai berbeda untuk development dan produksi, pemisahan tegas antara variabel publik dan rahasia, serta validasi yang menghentikan aplikasi dengan pesan jelas jika ada nilai yang kosong atau salah.
 
 URL API, ID analytics, atau alamat database berbeda di tiap lingkungan. Jika ditulis langsung di kode, setiap pindah lingkungan berarti mengubah kode, dan rahasia berisiko masuk ke Git.
 
@@ -52,7 +52,7 @@ Ketiga blok itu adalah tiga file terpisah di akar proyek, sejajar dengan `packag
 
 Untuk nilai milik komputermu sendiri, pakai `.env.local` atau `.env.development.local`. Template Vite sudah mengabaikan `*.local` di `.gitignore`. File di atas aman di-commit **hanya** karena isinya nilai publik.
 
-Buat juga `.env.example` berisi daftar nama variabel tanpa nilai rahasia, supaya anggota tim tahu apa yang harus diisi:
+Buat juga `.env.example` berisi daftar nama variabel tanpa nilai rahasia, supaya anggota tim tahu apa yang harus diisi.
 
 ```bash
 VITE_APP_NAME=
@@ -61,7 +61,7 @@ VITE_API_URL=
 
 ## 4. Validasi di satu tempat
 
-Buat `src/env.ts`:
+Buat `src/env.ts`.
 
 ```ts
 import { z } from "zod";
@@ -80,7 +80,7 @@ if (!hasil.success) {
 export const env = hasil.data;
 ```
 
-`safeParse` memeriksa semua variabel sekaligus, jadi kamu mendapat daftar lengkap yang salah, bukan satu per satu. Komponen lain cukup mengimpor `env` dan mendapat tipe `string` tanpa tanda seru atau nilai cadangan. Pakai di `src/App.tsx`:
+`safeParse` memeriksa semua variabel sekaligus, jadi kamu mendapat daftar lengkap yang salah, bukan satu per satu. Komponen lain cukup mengimpor `env` dan mendapat tipe `string` tanpa tanda seru atau nilai cadangan. Pakai di `src/App.tsx`.
 
 ```tsx
 import { env } from "./env";
@@ -97,7 +97,7 @@ export default function App() {
 
 ## 5. Gagalkan build jika konfigurasi salah
 
-Validasi di `src/env.ts` baru berjalan ketika halaman dibuka. Agar kesalahan tertangkap saat build, periksa juga di `vite.config.ts` memakai `loadEnv`:
+Validasi di `src/env.ts` baru berjalan ketika halaman dibuka. Agar kesalahan tertangkap saat build, periksa juga di `vite.config.ts` memakai `loadEnv`.
 
 ```ts
 import react from "@vitejs/plugin-react";
@@ -125,7 +125,7 @@ cd env-next
 npm install zod server-only
 ```
 
-Next.js juga membaca `.env`, `.env.development`, `.env.production`, dan `.env.local`. Isi `.env.local` dengan:
+Next.js juga membaca `.env`, `.env.development`, `.env.production`, dan `.env.local`. Isi `.env.local` seperti berikut.
 
 ```bash
 NEXT_PUBLIC_API_URL=http://localhost:4000
@@ -134,7 +134,7 @@ DATABASE_URL=postgres://user:password@localhost:5432/contoh
 
 `.gitignore` bawaan `create-next-app` mengabaikan file `.env*`. Jika ingin meng-commit `.env.example`, tambahkan baris `!.env.example`.
 
-Pisahkan skema publik dan rahasia menjadi dua file. Pertama, `src/env/client.ts`:
+Pisahkan skema publik dan rahasia menjadi dua file. Pertama, `src/env/client.ts`.
 
 ```ts
 import { z } from "zod";
@@ -148,7 +148,7 @@ export const clientEnv = z
 
 Nama variabel harus ditulis utuh. Next.js mengganti teks `process.env.NEXT_PUBLIC_API_URL` saat build, sehingga akses dinamis seperti `process.env[nama]` atau melempar `process.env` langsung ke skema akan menghasilkan `undefined` di browser.
 
-Kedua, `src/env/server.ts`:
+Kedua, `src/env/server.ts`.
 
 ```ts
 import "server-only";
@@ -161,7 +161,7 @@ export const serverEnv = z
 
 Import `server-only` membuat build gagal jika file ini terimpor oleh Client Component. Ini jaring pengaman yang jauh lebih andal daripada mengandalkan ingatan.
 
-Ganti `src/app/page.tsx` untuk memakai keduanya:
+Ganti `src/app/page.tsx` untuk memakai keduanya.
 
 ```tsx
 import { connection } from "next/server";
@@ -183,7 +183,7 @@ export default async function Page() {
 
 `await connection()` menandai halaman agar dirender saat ada request, sehingga variabel server dibaca dari environment yang sedang berjalan, bukan dibekukan saat build. Halaman ini menampilkan host hanya sebagai demonstrasi; di aplikasi nyata, jangan kirim detail infrastruktur ke pengunjung.
 
-Terakhir, agar variabel publik diperiksa sejak build, impor skemanya di `next.config.ts`:
+Terakhir, agar variabel publik diperiksa sejak build, impor skemanya di `next.config.ts`.
 
 ```ts
 import type { NextConfig } from "next";
@@ -216,8 +216,8 @@ Beri prefix publik hanya pada nilai yang memang boleh dilihat siapa pun, simpan 
 
 ## Referensi
 
-- [Vite: Env Variables and Modes](https://vite.dev/guide/env-and-mode)
-- [Vite: Menggunakan environment variable di konfigurasi](https://vite.dev/config/)
-- [Next.js: Environment Variables](https://nextjs.org/docs/app/guides/environment-variables)
-- [Next.js: connection](https://nextjs.org/docs/app/api-reference/functions/connection)
+- [Vite, Env Variables and Modes](https://vite.dev/guide/env-and-mode)
+- [Vite, Menggunakan environment variable di konfigurasi](https://vite.dev/config/)
+- [Next.js, Environment Variables](https://nextjs.org/docs/app/guides/environment-variables)
+- [Next.js, connection](https://nextjs.org/docs/app/api-reference/functions/connection)
 - [Zod](https://zod.dev)

@@ -9,7 +9,7 @@ Menghitung luas lahan, batas proyek, atau area layanan adalah kebutuhan umum di 
 
 ## Apa yang akan dibuat
 
-Peta yang memungkinkan pengguna:
+Peta yang memungkinkan pengguna.
 
 - menggambar poligon dan persegi panjang;
 - menggeser titik sudut, memindahkan, dan menghapus area;
@@ -36,7 +36,7 @@ npm i -D @types/leaflet @types/geojson
 
 Paket `@turf/area` hanya berisi fungsi luas, jadi kamu tidak perlu memasang seluruh Turf.
 
-Ganti isi `src/index.css`:
+Ganti isi `src/index.css`.
 
 ```css
 html, body, #root { margin: 0; height: 100%; }
@@ -47,7 +47,7 @@ html, body, #root { margin: 0; height: 100%; }
 }
 ```
 
-## Langkah 1: Pasang kontrol gambar
+## 1. Pasang kontrol gambar
 
 ```tsx
 import "@geoman-io/leaflet-geoman-free";
@@ -69,7 +69,7 @@ useEffect(() => {
 
 Cukup dengan mengimpor Geoman, setiap peta dan layer mendapat properti `pm`. `addControls` menampilkan toolbar, dan opsi bernilai `false` menyembunyikan tombol yang tidak dipakai. Lingkaran sengaja dimatikan karena GeoJSON tidak mengenal bentuk lingkaran, sehingga hasil ekspornya hanya titik pusat. Panggil juga `map.pm.setLang("id")` agar petunjuk toolbar berbahasa Indonesia, seperti di komponen lengkap. Fungsi cleanup penting, sebab di `StrictMode` efek dijalankan dua kali saat pengembangan.
 
-## Langkah 2: Tangkap bentuk yang digambar
+## 2. Tangkap bentuk yang digambar
 
 ```ts
 const grup = L.featureGroup().addTo(map);
@@ -83,7 +83,7 @@ map.on("pm:create", ({ layer }) => {
 
 Event `pm:create` terpicu setelah pengguna menyelesaikan satu bentuk. Semua bentuk dikumpulkan dalam satu `featureGroup`, sehingga seluruh isinya bisa diekspor sekaligus dengan `toGeoJSON()`. Peta menjadi sumber data, sedangkan React hanya menerima salinannya.
 
-## Langkah 3: Ikuti perubahan dan penghapusan
+## 3. Ikuti perubahan dan penghapusan
 
 ```ts
 const pantau = (layer: L.Layer) => {
@@ -99,7 +99,7 @@ map.on("pm:remove", ({ layer }) => {
 
 `pm:edit` terpicu ketika titik sudut diubah, sedangkan `pm:dragend` ketika seluruh bentuk dipindahkan. Keduanya dipasang pada layer, bukan pada peta. Tanpa ini, angka luas akan tertinggal dari bentuk yang terlihat.
 
-## Langkah 4: Hitung dan format luas
+## 4. Hitung dan format luas
 
 ```ts
 import area from "@turf/area";
@@ -114,7 +114,7 @@ const luas = teksLuas(area(feature));
 
 Hasil ini adalah perkiraan geometris dari bentuk yang digambar di layar. Ketelitiannya bergantung pada citra dan ketelitian pengguna saat menggambar, sehingga bukan pengganti pengukuran lapangan untuk urusan legal.
 
-## Langkah 5: Simpan dan muat ulang
+## 5. Simpan dan muat ulang
 
 ```ts
 localStorage.setItem("area", JSON.stringify(data));
@@ -129,7 +129,7 @@ Yang disimpan cukup GeoJSON apa adanya, karena formatnya standar dan bisa dikiri
 
 ## Komponen lengkap
 
-Isi `src/App.tsx`:
+Isi `src/App.tsx`.
 
 ```tsx
 import { useEffect, useState } from "react";
@@ -248,12 +248,12 @@ export default function App() {
 
 ## Ringkasan
 
-Kamu sudah membuat alat ukur area lengkap: Geoman untuk menggambar, satu `featureGroup` sebagai kumpulan bentuk, event untuk menjaga data tetap sinkron, Turf untuk luas, dan GeoJSON untuk penyimpanan. Untuk pemakaian bersama banyak pengguna, ganti `localStorage` dengan API dan validasi geometri di sisi server.
+Kamu sudah membuat alat ukur area lengkap. Geoman untuk menggambar, satu `featureGroup` sebagai kumpulan bentuk, event untuk menjaga data tetap sinkron, Turf untuk luas, dan GeoJSON untuk penyimpanan. Untuk pemakaian bersama banyak pengguna, ganti `localStorage` dengan API dan validasi geometri di sisi server.
 
 ## Referensi
 
 - [Leaflet-Geoman](https://github.com/geoman-io/leaflet-geoman)
-- [Turf: area](https://turfjs.org/docs/api/area)
-- [React Leaflet: hooks](https://react-leaflet.js.org/docs/api-map/)
-- [Leaflet: API reference](https://leafletjs.com/reference.html)
-- [RFC 7946: spesifikasi GeoJSON](https://datatracker.ietf.org/doc/html/rfc7946)
+- [Turf, area](https://turfjs.org/docs/api/area)
+- [React Leaflet, hooks](https://react-leaflet.js.org/docs/api-map/)
+- [Leaflet, API reference](https://leafletjs.com/reference.html)
+- [RFC 7946, spesifikasi GeoJSON](https://datatracker.ietf.org/doc/html/rfc7946)
