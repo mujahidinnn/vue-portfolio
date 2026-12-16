@@ -3,7 +3,6 @@ title: "Tutorial Menggambar Area di Peta dan Menghitung Luasnya"
 description: Menggambar poligon dengan Leaflet-Geoman, menghitung luas dengan Turf, dan menyimpan hasilnya sebagai GeoJSON.
 date: 2026-12-16
 thumbnail: /blog/gambar-area-di-peta-dan-hitung-luas.webp
-draft: true
 ---
 
 ```bash

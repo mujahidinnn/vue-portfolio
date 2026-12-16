@@ -3,7 +3,6 @@ title: "Proyek Node.js Terkena Vulnerability: Apa yang Harus Dilakukan"
 description: Membaca hasil npm audit, menentukan prioritas, memperbarui dependensi transitif, dan memasang pemeriksaan otomatis.
 date: 2026-12-16
 thumbnail: /blog/menangani-kerentanan-dependensi-nodejs.webp
-draft: true
 ---
 
 Peringatan kerentanan tidak selalu berarti aplikasi bisa diserang, tetapi perlu diperiksa.

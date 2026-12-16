@@ -3,7 +3,6 @@ title: "Tutorial TanStack Query: Ambil, Cache, dan Perbarui Data Server"
 description: Query key, status loading dan error, mutation, serta menyegarkan data setelah berubah.
 date: 2026-12-16
 thumbnail: /blog/data-server-dengan-tanstack-query.webp
-draft: true
 ---
 
 Data dari server punya masalah sendiri: loading, error, cache, dan data basi. TanStack Query mengurusnya sehingga tidak perlu `useEffect` dan `useState` berulang.

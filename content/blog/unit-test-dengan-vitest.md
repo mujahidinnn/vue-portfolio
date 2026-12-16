@@ -3,7 +3,6 @@ title: "Tutorial Unit Test dengan Vitest"
 description: Menguji fungsi murni, tanggal, dan pemanggilan API tiruan.
 date: 2026-12-16
 thumbnail: /blog/unit-test-dengan-vitest.webp
-draft: true
 ---
 
 Mulailah dari logika yang mahal jika salah: perhitungan uang, tanggal, dan parser.

@@ -3,7 +3,6 @@ title: "Tutorial Data Realtime di React dengan WebSocket dan Reconnect"
 description: Membuat hook WebSocket yang tersambung ulang dengan jeda bertahap dan bersih saat komponen ditutup.
 date: 2026-12-16
 thumbnail: /blog/websocket-react-dengan-reconnect.webp
-draft: true
 ---
 
 WebSocket cocok untuk notifikasi, posisi armada, atau status yang berubah terus. Bagian yang sering terlewat adalah koneksi yang putus.

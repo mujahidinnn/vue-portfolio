@@ -3,7 +3,6 @@ title: "Refresh Token Otomatis dengan Axios Interceptor"
 description: Memperbarui access token saat API membalas 401, lalu mengulang request tanpa mengganggu pengguna.
 date: 2026-12-16
 thumbnail: /blog/refresh-token-otomatis-axios.webp
-draft: true
 ---
 
 Access token sengaja berumur pendek. Tanpa penanganan, pengguna terlempar ke halaman masuk di tengah mengisi form. `axios-auth-refresh` menangani ini: satu kali refresh, request lain yang gagal ikut menunggu lalu diulang.

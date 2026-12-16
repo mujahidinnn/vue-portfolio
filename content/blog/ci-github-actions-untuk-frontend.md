@@ -3,7 +3,6 @@ title: "Tutorial CI untuk Proyek Frontend dengan GitHub Actions"
 description: Menjalankan instalasi, pemeriksaan tipe, test, dan build otomatis pada setiap pull request.
 date: 2026-12-16
 thumbnail: /blog/ci-github-actions-untuk-frontend.webp
-draft: true
 ---
 
 CI menangkap build yang rusak sebelum masuk `main`.

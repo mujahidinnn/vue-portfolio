@@ -3,7 +3,6 @@ title: "Konfigurasi Environment Variable di Vite dan Next.js"
 description: Perbedaan variabel publik dan rahasia, file .env per lingkungan, dan validasi saat aplikasi mulai.
 date: 2026-12-16
 thumbnail: /blog/konfigurasi-environment-vite-nextjs.webp
-draft: true
 ---
 
 URL API, kunci peta, dan pengaturan lain sebaiknya tidak ditulis di dalam kode.

@@ -3,7 +3,6 @@ title: "Tutorial Deploy Aplikasi React dengan Docker dan Nginx"
 description: Build multi-stage, konfigurasi Nginx untuk SPA, dan cache file statis.
 date: 2026-12-16
 thumbnail: /blog/deploy-react-docker-nginx.webp
-draft: true
 ---
 
 ## 1. Dockerfile dua tahap

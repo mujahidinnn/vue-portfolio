@@ -3,7 +3,6 @@ title: "Grafik di React dengan ApexCharts: Konfigurasi yang Sering Dipakai"
 description: Memasang react-apexcharts, menyusun options dan series, serta menangani data kosong dan layar kecil.
 date: 2026-12-16
 thumbnail: /blog/grafik-apexcharts-di-react.webp
-draft: true
 ---
 
 ApexCharts memisahkan dua hal: `series` berisi angka, `options` berisi tampilan.

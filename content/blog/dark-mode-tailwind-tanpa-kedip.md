@@ -3,7 +3,6 @@ title: "Tutorial Dark Mode dengan Tailwind CSS v4 Tanpa Kedip"
 description: Class dark, mengikuti pengaturan sistem, menyimpan pilihan, dan mencegah kilatan tema terang.
 date: 2026-12-16
 thumbnail: /blog/dark-mode-tailwind-tanpa-kedip.webp
-draft: true
 ---
 
 ## 1. Varian berbasis class

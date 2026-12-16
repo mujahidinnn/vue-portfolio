@@ -3,7 +3,6 @@ title: "Optimasi SEO untuk Situs Vue: Dari SPA ke Halaman Statis"
 description: Prerender dengan vite-ssg, title dan canonical per halaman, sitemap, data pratinjau sosial, dan gambar yang tidak menggeser layout.
 date: 2026-12-16
 thumbnail: /blog/optimasi-seo-vite-ssg.webp
-draft: true
 ---
 
 SPA biasa mengirim HTML yang hampir kosong. Mesin pencari bisa menjalankan JavaScript, tetapi banyak layanan pratinjau tautan tidak. Portofolio ini memakai `vite-ssg`, sehingga tiap rute menjadi file HTML saat build.

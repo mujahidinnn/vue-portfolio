@@ -3,7 +3,6 @@ title: "Tutorial Validasi Form dengan React Hook Form dan Zod"
 description: Satu skema untuk validasi dan tipe TypeScript, pesan error per field, dan error dari server.
 date: 2026-12-16
 thumbnail: /blog/validasi-form-react-hook-form-zod.webp
-draft: true
 ---
 
 ```bash

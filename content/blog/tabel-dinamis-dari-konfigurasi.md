@@ -3,7 +3,6 @@ title: "Membuat Tabel Dinamis di React dari Konfigurasi Kolom"
 description: Satu komponen tabel untuk banyak halaman, dengan kolom, format, dan visibilitas yang ditentukan oleh data.
 date: 2026-12-16
 thumbnail: /blog/tabel-dinamis-dari-konfigurasi.webp
-draft: true
 ---
 
 Di dashboard admin, belasan halaman sering berisi tabel yang hampir sama. Daripada menyalin markup, jadikan kolom sebagai data.

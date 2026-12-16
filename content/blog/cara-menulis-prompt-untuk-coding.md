@@ -3,7 +3,6 @@ title: "Cara Menulis Prompt untuk AI seperti Engineer"
 description: Memberi konteks, batasan, dan kriteria selesai supaya jawaban AI bisa langsung diuji.
 date: 2026-12-16
 thumbnail: /blog/cara-menulis-prompt-untuk-coding.webp
-draft: true
 ---
 
 Prompt yang baik mirip tiket kerja yang baik: orang lain bisa mengerjakannya tanpa bertanya ulang.

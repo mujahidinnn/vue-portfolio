@@ -3,7 +3,6 @@ title: "Mengoptimasi Render Peta Leaflet yang Datanya Banyak"
 description: Canvas, clustering marker, penyederhanaan GeoJSON, dan memuat data sesuai area yang terlihat.
 date: 2026-12-16
 thumbnail: /blog/optimasi-render-peta-leaflet.webp
-draft: true
 ---
 
 Peta mulai tersendat ketika ribuan marker atau poligon rumit digambar sekaligus. Ukur dulu di tab Performance, lalu pilih penanganannya.
