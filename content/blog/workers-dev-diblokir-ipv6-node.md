@@ -2,6 +2,7 @@
 title: "workers.dev Tidak Bisa Dibuka dan Node.js Gagal Fetch: Dua Masalah Jaringan Saat Deploy"
 description: Pengalaman memindahkan dashboard dari Cloudflare Workers ke Vercel karena domain workers.dev diblokir DNS, dan memperbaiki Node.js yang gagal koneksi karena IPv6.
 date: 2026-12-01
+thumbnail: /blog/workers-dev-diblokir-ipv6-node.svg
 ---
 
 Saya membuat dashboard kecil untuk memantau semua proyek otomasi konten saya: status GitHub Actions, plus link ke Discord, YouTube, dan layanan lain dalam satu halaman. Awalnya dashboard itu saya deploy ke Cloudflare Workers. Di situ saya bertemu dua masalah jaringan yang ternyata tidak ada hubungannya dengan kode.

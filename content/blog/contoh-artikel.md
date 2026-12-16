@@ -2,6 +2,7 @@
 title: Contoh Artikel
 description: Ringkasan 1–2 kalimat, tampil di daftar blog dan hasil Google.
 date: 2026-12-01
+thumbnail: /blog/contoh-artikel.svg
 draft: true
 ---
 

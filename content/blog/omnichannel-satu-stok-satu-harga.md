@@ -2,6 +2,7 @@
 title: "Omnichannel: Satu Katalog, Satu Stok, dan Seberapa \"Satu\" Harganya"
 description: Cara Sopi menyatukan toko online, kasir, dan penjualan B2B lewat ledger stok dan price book di Postgres, plus bagian yang ternyata belum sepenuhnya satu.
 date: 2026-12-03
+thumbnail: /blog/omnichannel-satu-stok-satu-harga.svg
 ---
 
 Sopi adalah sistem penjualan untuk retail multi-outlet: toko online, kasir (POS) di outlet, dan tim sales B2B. Targetnya satu katalog, satu hitungan stok, satu logika harga, dan satu basis pelanggan. Tanpa itu, promo berlaku di satu channel tapi tidak di channel lain, dan stok baru cocok setelah direkonsiliasi manual.

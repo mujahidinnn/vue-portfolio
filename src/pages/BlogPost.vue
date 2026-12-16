@@ -6,6 +6,14 @@
     </RouterLink>
     <time class="note mt-6 block" :datetime="post.date">{{ formatDate(post.date) }}</time>
     <h1 class="display mt-3 text-h1">{{ post.title }}</h1>
+    <img
+      v-if="post.thumbnail"
+      :src="post.thumbnail"
+      alt=""
+      width="1200"
+      height="630"
+      class="mt-8 h-auto w-full max-w-3xl border border-border"
+    />
 
     <div class="ruler mt-10" aria-hidden="true"></div>
     <div class="prose mt-10" v-html="post.html"></div>

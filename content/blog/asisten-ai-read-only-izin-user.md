@@ -2,6 +2,7 @@
 title: "Asisten AI Read-Only: Menjawab Pakai Izin User, Tidak Pernah Mengubah Data"
 description: Cara saya membangun asisten AI di dashboard inventory StockDesk yang hanya membaca data lewat sesi user sendiri dan menautkan ke halaman yang tepat.
 date: 2026-12-01
+thumbnail: /blog/asisten-ai-read-only-izin-user.svg
 ---
 
 Di StockDesk, aplikasi manajemen gudang yang saya bangun, ada banyak halaman: penerimaan barang, putaway, pick list, transfer, stock opname, valuasi. Pertanyaan sehari-hari seperti "stok SKU ini di gudang mana saja?" atau "ada berapa sales order yang masih open minggu ini?" sebenarnya bisa dijawab, tapi user harus tahu halaman mana yang dibuka dan filter apa yang dipasang.

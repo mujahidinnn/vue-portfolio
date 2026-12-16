@@ -2,6 +2,7 @@
 title: "Perjalanan Saya sebagai Frontend Developer: dari Pondok sampai Proyek Pemerintah"
 description: Rangkuman jalur saya, mulai dari pendidikan, Team Up di 1000 Startup Digital, mentoring di Pondok IT, sampai proyek klien dan pemerintah.
 date: 2026-12-03
+thumbnail: /blog/perjalanan-frontend-developer.svg
 ---
 
 Tulisan ini rangkuman jalur saya sampai sekarang: sekolah di mana, pernah terlibat di apa, dan jenis proyek apa saja yang masuk daftar kerjaan saya. Untuk proyek klien, ceritanya saya batasi di level deskripsi publik.

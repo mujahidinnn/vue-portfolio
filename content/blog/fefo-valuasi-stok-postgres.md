@@ -2,6 +2,7 @@
 title: "FEFO dan Valuasi Stok FIFO/Average di Postgres"
 description: Cara StockDesk, sistem gudang buatan saya, mengalokasikan stok berdasarkan kedaluwarsa dan menghitung HPP FIFO sekaligus moving average langsung di database.
 date: 2026-12-03
+thumbnail: /blog/fefo-valuasi-stok-postgres.svg
 ---
 
 StockDesk adalah sistem manajemen gudang yang saya bangun dengan React dan Supabase. Dua pertanyaan yang harus dijawabnya kedengarannya mirip, padahal beda urusan:

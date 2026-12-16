@@ -2,6 +2,7 @@
 title: Mengendalikan GitHub Actions dari Discord Lewat Cloudflare Worker
 description: Cara saya membuat slash command Discord yang memicu workflow GitHub Actions, tanpa server yang menyala 24 jam dan tanpa biaya.
 date: 2026-12-01
+thumbnail: /blog/discord-slash-command-github-actions.svg
 ---
 
 Saya punya pipeline yang membuat video podcast pendek secara otomatis: naskah ditulis AI, suara dari text-to-speech, lalu dirender dengan ffmpeg. Awalnya semua jalan di laptop. Masalahnya, laptop harus selalu menyala dan saya harus membuka terminal setiap kali mau merevisi naskah.

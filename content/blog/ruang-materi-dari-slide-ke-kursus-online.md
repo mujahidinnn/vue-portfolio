@@ -2,6 +2,7 @@
 title: "Ruang Materi: Mengubah Slide Deck Menjadi Kelas Online"
 description: Alur Ruang Materi dari file .pptx sampai kelas yang bisa dibaca, lengkap dengan bab, kuis, flashcard, progres belajar, dan SEO di Astro.
 date: 2026-12-03
+thumbnail: /blog/ruang-materi-dari-slide-ke-kursus-online.svg
 ---
 
 Ruang Materi adalah platform belajar pemrograman berbahasa Indonesia yang saya bangun dengan Astro, React, dan Supabase. Bahan mentahnya slide deck. Hasil akhirnya kelas yang dipecah per bab: bacaan, contoh kode, slide yang disisipkan, kuis, latihan kode, dan flashcard.

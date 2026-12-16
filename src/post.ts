@@ -11,6 +11,7 @@ export function parsePost(slug: string, raw: string) {
     title: data.title ?? slug,
     description: data.description ?? "",
     date: data.date ?? "",
+    thumbnail: data.thumbnail ?? "",
     draft: data.draft === "true",
     body: raw.slice(fm?.[0].length ?? 0),
   };

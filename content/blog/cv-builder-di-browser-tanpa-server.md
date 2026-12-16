@@ -2,6 +2,7 @@
 title: "CV Builder di Browser Tanpa Server: State, Template, dan Export PDF"
 description: Cara VISTEE menyimpan data CV di localStorage, merender banyak template dari satu sumber data, memotong foto, dan membuat PDF lewat window.print().
 date: 2026-12-03
+thumbnail: /blog/cv-builder-di-browser-tanpa-server.svg
 ---
 
 VISTEE adalah CV builder yang saya buat dengan React: isi data diri, pengalaman, pendidikan, skill, dan bahasa, lalu lihat pratinjau A4-nya berubah langsung di sebelah form. Tidak ada akun dan tidak ada backend untuk data CV. Nama, kontak, dan riwayat kerja diolah dan disimpan di browser.

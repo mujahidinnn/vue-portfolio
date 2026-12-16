@@ -2,6 +2,7 @@
 title: "Aplikasi Local-First Tanpa Backend: IndexedDB, Dexie, dan Backup Terenkripsi"
 description: Cara saya membangun Mekar Ayu, pencatat siklus haid yang datanya tinggal di browser, mulai dari skema Dexie, logika prediksi, sampai backup JSON berkata sandi.
 date: 2026-12-03
+thumbnail: /blog/aplikasi-local-first-tanpa-backend-dexie.svg
 ---
 
 Mekar Ayu adalah pencatat siklus haid berbentuk PWA: pengguna mencatat aliran, gejala, mood, dan catatan harian, lalu aplikasi menghitung perkiraan haid berikutnya. Datanya sangat pribadi, jadi aplikasinya berjalan tanpa akun dan tanpa server. Stack-nya React, TypeScript, Vite, dan Dexie sebagai pembungkus IndexedDB.

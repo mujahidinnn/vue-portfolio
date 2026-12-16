@@ -2,6 +2,7 @@
 title: Menjalankan Latihan Kode Langsung di Browser, Tanpa Server Eksekusi
 description: Cara Ruang Materi menjalankan dan memeriksa kode pelajar di iframe sandbox dan Web Worker, plus ujian akhir yang dinilai di database.
 date: 2026-12-01
+thumbnail: /blog/latihan-kode-di-browser-ruang-materi.svg
 ---
 
 Ruang Materi adalah platform belajar ngoding berbahasa Indonesia yang saya bangun dengan Astro, React, dan Supabase. Di setiap bab ada latihan kode: pelajar menulis HTML/CSS, JavaScript, Express, Python, PHP, bahkan perintah MikroTik, lalu menekan **Periksa** dan langsung tahu kodenya lolos atau belum.
