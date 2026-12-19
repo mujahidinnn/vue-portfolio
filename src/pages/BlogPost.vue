@@ -24,6 +24,7 @@
 </template>
 
 <script setup>
+import { computed } from "vue";
 import { RouterLink } from "vue-router";
 import { formatDate, posts, postsEn, postsFor } from "../blog";
 
@@ -31,13 +32,13 @@ const props = defineProps({
   slug: { type: String, required: true },
   lang: { type: String, default: "id" },
 });
-const post = postsFor(props.lang).find((item) => item.slug === props.slug);
+const post = computed(() => postsFor(props.lang).find((item) => item.slug === props.slug));
 const strings = {
   id: { all: "Semua artikel", base: "/blog", other: "en", otherBase: "/en/blog", switch: "Read in English", fail: "Gagal menyalin" },
   en: { all: "All articles", base: "/en/blog", other: "id", otherBase: "/blog", switch: "Baca dalam bahasa Indonesia", fail: "Copy failed" },
 };
-const t = strings[props.lang];
-const other = (props.lang === "en" ? posts : postsEn).some((item) => item.slug === props.slug);
+const t = computed(() => strings[props.lang]);
+const other = computed(() => (props.lang === "en" ? posts : postsEn).some((item) => item.slug === props.slug));
 
 // Satu listener untuk semua tombol salin di dalam v-html
 async function copy({ target }) {
@@ -48,7 +49,7 @@ async function copy({ target }) {
     button.classList.add("copied");
     setTimeout(() => button.classList.remove("copied"), 2000);
   } catch {
-    button.title = t.fail;
+    button.title = t.value.fail;
   }
 }
 </script>

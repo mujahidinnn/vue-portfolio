@@ -35,6 +35,7 @@
 
 <script setup>
 import { RouterLink } from "vue-router";
+import { computed } from "vue";
 import { formatDate, postsFor } from "../blog";
 
 const props = defineProps({ lang: { type: String, default: "id" } });
@@ -56,6 +57,7 @@ const strings = {
     switch: "Baca dalam bahasa Indonesia",
   },
 };
-const t = strings[props.lang];
-const list = postsFor(props.lang);
+// computed: rute /blog dan /en/blog memakai komponen yang sama, jadi instance dipakai ulang
+const t = computed(() => strings[props.lang]);
+const list = computed(() => postsFor(props.lang));
 </script>
