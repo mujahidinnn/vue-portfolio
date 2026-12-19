@@ -2,7 +2,7 @@
   {
     "title": "Muhammadiyah Expo 2022",
     "description": "A comprehensive registration and information portal for the Muhammadiyah Expo Yogyakarta 2022, featuring an intuitive interface for participant registration, exhibitor listings, and event schedule updates. Built to support seamless digital engagement throughout the event.",
-    "impact": "Gave participants and exhibitors one online place to register and follow the event schedule.",
+    "impact": "Gave participants and exhibitors one online place to register, browse the exhibitor list and follow schedule updates throughout the event.",
     "systemTags": ["Event Registration"],
     "thumbnail": "/projects/muhammadiyah-expo.avif",
     "role": "Frontend Developer",
@@ -32,7 +32,7 @@
   {
     "title": "Sandbox Official Website",
     "description": "A modern corporate website for PT Sandbox Indonesia Juara, designed to showcase the company’s innovation-driven approach and digital solutions portfolio. Features a clean layout, responsive design, and dynamic content structure.",
-    "impact": "Presents the company and its digital solutions to prospective clients in one place.",
+    "impact": "Presents the company, its approach and its portfolio of digital solutions to prospective clients in one responsive site.",
     "systemTags": ["Company Profile"],
     "thumbnail": "/projects/sandbox.avif",
     "role": "Frontend Developer",
@@ -47,7 +47,7 @@
   {
     "title": "Simpus",
     "description": "A digital information system for managing administrative and service operations within community health centers (Puskesmas). It helps healthcare staff efficiently record, track, and analyze patient and operational data through an intuitive web interface.",
-    "impact": "Helps health center staff record and track patient and operational data in one system.",
+    "impact": "Helps health center staff record, track and analyze patient and operational data from a single web system instead of handling them separately.",
     "systemTags": ["HMIS"],
     "thumbnail": "/projects/simpus.avif",
     "role": "Frontend Developer",
@@ -64,7 +64,7 @@
   {
     "title": "Adis",
     "description": "A centralized infrastructure management system that streamlines data tracking and reporting for the Adis project. Developed with a responsive design and robust backend integration for reliable data management.",
-    "impact": "Centralizes infrastructure data, making tracking and reporting more consistent.",
+    "impact": "Centralizes infrastructure data in one system, so tracking is easier and reports are drawn from the same consistent records.",
     "systemTags": ["Asset Management", "Server Management"],
     "thumbnail": "/projects/adis.avif",
     "role": "Frontend Developer",
@@ -109,7 +109,7 @@
   {
     "title": "Kanal Tapem",
     "description": "A digital information hub supporting regional governance and administrative transparency. Designed to centralize public information and policy updates under the regional secretariat division.",
-    "impact": "Gives the public a single source for regional governance information and policy updates.",
+    "impact": "Gives the public a single source for regional governance information and policy updates, supporting more transparent administration.",
     "systemTags": ["e-Government", "PMS"],
     "thumbnail": "/projects/kanal-tapem.avif",
     "role": "Frontend Developer",
@@ -134,7 +134,7 @@
   {
     "title": "Simpan Ternate",
     "description": "A web-based document management and archiving platform for the City of Ternate, designed to support digital transformation and improve accessibility to official records and correspondence.",
-    "impact": "Makes official records and correspondence easier to archive and find.",
+    "impact": "Makes the city's official records and correspondence easier to archive, find and access, as part of its move to digital administration.",
     "systemTags": ["Document Management", "e-Archive"],
     "thumbnail": "/projects/simpan.avif",
     "role": "Frontend Developer",
@@ -235,7 +235,7 @@
     "title": "Broom",
     "featured": true,
     "description": "A management platform for booking and scheduling padel courts, providing an efficient interface for venue owners and players alike. Built with attention to detail and user experience for the growing padel community.",
-    "impact": "Gives players one place to book padel courts and gives venue owners a clear view of their schedules.",
+    "impact": "Lets players book padel courts online and gives venue owners one clear view of their bookings and court schedules.",
     "systemTags": ["Booking System", "Venue Management", "Payment Integration"],
     "thumbnail": "/projects/broom.avif",
     "role": "Frontend Developer",
@@ -272,7 +272,7 @@
   {
     "title": "Jono Instalasi Listrik",
     "description": "A landing page for an electrical installation service covering the Jabodetabek area. It presents a searchable, filterable service catalog, price estimates, work gallery, client testimonials, and FAQ, with WhatsApp consultation as the main call to action. Built as a fast, SEO-friendly static site.",
-    "impact": "Lets customers browse services and price estimates, then start a WhatsApp consultation directly.",
+    "impact": "Lets customers search services, check price estimates and past work, then start a WhatsApp consultation directly, while helping the business get found through search.",
     "systemTags": ["Landing Page", "Company Profile"],
     "thumbnail": "/projects/jono-listrik.avif",
     "role": "Frontend Developer",

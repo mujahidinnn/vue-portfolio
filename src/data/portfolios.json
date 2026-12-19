@@ -28,7 +28,7 @@
   {
     "title": "Randomix",
     "description": "Randomix is a smart and engaging platform that automatically generates balanced and fair teams for games or group activities. Users can input player names with corresponding skill levels (beginner, intermediate, or pro), and the system uses an algorithm to create evenly matched teams. Designed for both casual gamers and sports enthusiasts, Randomix delivers fairness, simplicity, and fun in every draw.",
-    "impact": "Turns manual team splitting into a quick, balanced draw.",
+    "impact": "Turns slow, often lopsided manual team splitting into a quick draw that balances players by skill level.",
     "story": "Randomix emerged from my own struggles when organizing sports games or friendly matches with friends. Dividing teams fairly based on player skill levels was often messy: teams ended up unbalanced, and the process took too long. I wanted something smarter, that could also generate tournament brackets (who plays who, and who advances next) while being easy to share. That’s how Randomix came to life: as a balance-focused and social-friendly team generator.",
     "systemTags": ["Web Utility", "SaaS Tool"],
     "thumbnail": "/portfolios/randomix-logo.avif",
@@ -67,7 +67,7 @@
   {
     "title": "Vistee",
     "description": "Vistee is a modern web-based visual CV builder that empowers users to create stunning, professional resumes in minutes. With live editing, customizable templates, and an intuitive drag-and-drop interface, users can design resumes that reflect their personality and professional identity. Built for freelancers, students, and professionals alike, Vistee focuses on accessibility, speed, and visual appeal, making personal branding effortless.",
-    "impact": "Lets people build a polished CV without aligning layouts by hand.",
+    "impact": "Lets students, freelancers and professionals build a polished CV with live editing and templates, without aligning layouts by hand.",
     "story": "Vistee was inspired by my own and my friends’ struggles in crafting CVs. We often spent hours finding design inspiration, choosing the right words, and aligning elements manually. I wanted to simplify the process by making it fast yet flexible, with templates that could adapt to anyone’s style. Vistee was born as a smart CV builder that merges speed, beauty, and personalization in one smooth experience.",
     "systemTags": ["SaaS Builder", "Document Builder"],
     "thumbnail": "/portfolios/vistee.avif",
@@ -115,7 +115,7 @@
     "title": "WorkDesk",
     "featured": true,
     "description": "WorkDesk is an internal daily reporting and HRIS hub that brings a team's whole workday into one place. It covers daily task reports, attendance, leave, overtime and business trip requests, payroll, a shared work calendar, team chat, and master data management, with one-click exports to Excel and PDF. An AI command bar lets users type plain requests to get answers or prepare actions, such as creating tasks, which they confirm before anything is saved. Permissions are enforced in the database with Row Level Security, and the interface is bilingual (English/Indonesian) with light/dark themes.",
-    "impact": "Replaces separate tools for reports, attendance, leave and payroll with one hub for the team's workday.",
+    "impact": "Replaces separate tools for reports, attendance, leave and payroll with one hub for the team's workday, where access rules are enforced in the database.",
     "systemTags": ["HRIS", "Daily Report", "Internal Tool"],
     "thumbnail": "/portfolios/workdesk.avif",
     "tech": [
@@ -137,7 +137,7 @@
     "title": "StockDesk",
     "featured": true,
     "description": "StockDesk is an inventory and warehouse management system for multi-warehouse operations. It provides bin-level WMS, FEFO picking, stock opname, and FIFO/average stock valuation, alongside a dashboard showing stock value, inbound vs outbound trends, and a map of the warehouse network. A read-only AI assistant on the dashboard answers plain-language questions about stock, orders, receipts, transfers and counts using the user's own permissions, and links to the right page without ever changing stock. Reports can be exported to Excel, and the interface supports bilingual use with light/dark themes.",
-    "impact": "Gives multi-warehouse teams one view of stock, its location and its value.",
+    "impact": "Gives multi-warehouse teams one view of stock down to the bin, its value and its movement, so picking, counting and reporting rely on the same data.",
     "systemTags": ["Inventory Management", "WMS"],
     "thumbnail": "/portfolios/stockdesk.avif",
     "tech": [
@@ -182,7 +182,7 @@
     "title": "Sopi",
     "featured": true,
     "description": "Sopi is an omnichannel sales system for multi-outlet retail. The online store, in-store POS, and B2B sales team work from one catalog, one stock count, one price logic, and one customer base. It covers shift-based cashiering, quote-to-invoice with credit control, stackable promotions, a loyalty program, and sales commission, with permissions and pricing enforced on the server. The interface is bilingual with light/dark themes.",
-    "impact": "Keeps online, in-store and B2B sales on the same stock and pricing.",
+    "impact": "Keeps online, in-store and B2B sales on one catalog, stock count and price logic, so every channel quotes the same numbers.",
     "systemTags": ["Omnichannel Retail", "POS", "E-Commerce"],
     "thumbnail": "/portfolios/sopi.avif",
     "tech": [
@@ -204,7 +204,7 @@
     "title": "Ruang Materi",
     "featured": true,
     "description": "Ruang Materi is a free learning platform with programming courses in Bahasa Indonesia, built from lecture and training slide decks. Every course is split into chapters to read in the browser, with quizzes that give instant feedback, code exercises run and checked in the browser, spaced-repetition flashcards, and a server-graded final exam. It offers 98 courses across 14 roadmaps, from frontend and backend to networking, cloud, cyber security, and WebGIS, plus a code playground, auto-checked final projects, verifiable certificates, a points system with customizable avatars and shareable public profiles, and works as an installable PWA with offline mode.",
-    "impact": "Makes structured programming courses in Bahasa Indonesia available for free.",
+    "impact": "Makes 98 structured programming courses in Bahasa Indonesia free to learn, with in-browser practice, exams and verifiable certificates.",
     "systemTags": ["Learning Platform", "LMS", "PWA"],
     "thumbnail": "/portfolios/ruang-materi.avif",
     "tech": [
