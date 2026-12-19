@@ -1,10 +1,13 @@
 <template>
-  <article class="wrap pt-8 lg:pt-20" lang="id">
-    <RouterLink to="/blog" class="link">
+  <article class="wrap pt-8 lg:pt-20" :lang="lang">
+    <RouterLink :to="t.base" class="link">
       <FontAwesomeIcon :icon="['fas', 'arrow-right']" class="rotate-180" />
-      Semua artikel
+      {{ t.all }}
     </RouterLink>
-    <time class="note mt-6 block" :datetime="post.date">{{ formatDate(post.date) }}</time>
+    <RouterLink v-if="other" :to="`${t.otherBase}/${slug}`" :hreflang="t.other" :lang="t.other" class="link ml-6">
+      {{ t.switch }}
+    </RouterLink>
+    <time class="note mt-6 block" :datetime="post.date">{{ formatDate(post.date, lang) }}</time>
     <h1 class="display mt-3 text-h1">{{ post.title }}</h1>
     <img
       v-if="post.thumbnail"
@@ -22,10 +25,19 @@
 
 <script setup>
 import { RouterLink } from "vue-router";
-import { formatDate, posts } from "../blog";
+import { formatDate, posts, postsEn, postsFor } from "../blog";
 
-const props = defineProps({ slug: { type: String, required: true } });
-const post = posts.find((item) => item.slug === props.slug);
+const props = defineProps({
+  slug: { type: String, required: true },
+  lang: { type: String, default: "id" },
+});
+const post = postsFor(props.lang).find((item) => item.slug === props.slug);
+const strings = {
+  id: { all: "Semua artikel", base: "/blog", other: "en", otherBase: "/en/blog", switch: "Read in English", fail: "Gagal menyalin" },
+  en: { all: "All articles", base: "/en/blog", other: "id", otherBase: "/blog", switch: "Baca dalam bahasa Indonesia", fail: "Copy failed" },
+};
+const t = strings[props.lang];
+const other = (props.lang === "en" ? posts : postsEn).some((item) => item.slug === props.slug);
 
 // Satu listener untuk semua tombol salin di dalam v-html
 async function copy({ target }) {
@@ -36,7 +48,7 @@ async function copy({ target }) {
     button.classList.add("copied");
     setTimeout(() => button.classList.remove("copied"), 2000);
   } catch {
-    button.title = "Gagal menyalin";
+    button.title = t.fail;
   }
 }
 </script>

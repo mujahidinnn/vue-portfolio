@@ -1,6 +1,6 @@
 import type { RouteRecordRaw, RouterScrollBehavior } from "vue-router";
 import { notFound, origin, pages } from "../seo";
-import { posts } from "../blog";
+import { posts, postsEn } from "../blog";
 import { postSeo } from "../post";
 import Home from "../pages/Home.vue";
 const About = () => import("../pages/About.vue");
@@ -21,6 +21,13 @@ export const routes: RouteRecordRaw[] = [
     path: `/blog/${post.slug}`,
     component: BlogPost,
     props: { slug: post.slug },
+    meta: postSeo(post),
+  })),
+  { path: "/en/blog", name: "BlogEn", component: Blog, props: { lang: "en" }, meta: pages["/en/blog"] },
+  ...postsEn.map((post) => ({
+    path: `/en/blog/${post.slug}`,
+    component: BlogPost,
+    props: { slug: post.slug, lang: "en" },
     meta: postSeo(post),
   })),
   { path: "/contact", name: "Contact", component: Contact, meta: pages["/contact"] },

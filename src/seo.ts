@@ -30,6 +30,11 @@ export const pages: Record<
     description:
       "Catatan teknis Mujahidin seputar frontend (React, Vue.js), WebGIS, dan otomasi, ditulis dari proyek nyata.",
   },
+  "/en/blog": {
+    title: "Blog (English) | Mujahidin | Frontend Web Developer",
+    description:
+      "Technical notes by Mujahidin on frontend (React, Vue.js), WebGIS, and automation, written from real projects.",
+  },
   "/contact": {
     title: "Contact Mujahidin | Frontend Web Developer",
     description:
