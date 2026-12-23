@@ -179,6 +179,30 @@
     ]
   },
   {
+    "title": "Singgah",
+    "featured": true,
+    "description": "Singgah is a travel booking site covering hotels, flights, car rental, trains, airport and hotel taxis, tour packages, and guides. Search has filters, a map, a gallery, and side-by-side comparison of up to three hotels. Checkout takes guest details, QRIS, e-wallet, virtual account, card, and installments, with promo codes, tax, and split payment shared over WhatsApp. My Bookings keeps every order with an e-ticket and QR, calendar export, one-time rescheduling, cancellation with refund, online check-in, and reviews. The interface runs in Indonesian, English, and Arabic (RTL). All data is fictional.",
+    "impact": "Takes a trip from search to e-ticket in one flow, with every booking type managed from one My Bookings page.",
+    "systemTags": [
+      "Travel",
+      "Booking",
+      "E-Commerce"
+    ],
+    "thumbnail": "/portfolios/singgah.avif",
+    "tech": [
+      "Angular",
+      "TypeScript",
+      "Tailwind CSS",
+      "CSS"
+    ],
+    "links": [
+      {
+        "link": "https://singgah.mujahidin.my.id",
+        "desc": ""
+      }
+    ]
+  },
+  {
     "title": "Sopi",
     "featured": true,
     "description": "Sopi is an omnichannel sales system for multi-outlet retail. The online store, in-store POS, and B2B sales team work from one catalog, one stock count, one price logic, and one customer base. It covers shift-based cashiering, quote-to-invoice with credit control, stackable promotions, a loyalty program, and sales commission, with permissions and pricing enforced on the server. The interface is bilingual with light/dark themes.",
