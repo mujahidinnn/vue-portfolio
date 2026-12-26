@@ -227,8 +227,8 @@
   {
     "title": "Ruang Materi",
     "featured": true,
-    "description": "Ruang Materi is a free learning platform with programming courses in Bahasa Indonesia, built from lecture and training slide decks. Every course is split into chapters to read in the browser, with quizzes that give instant feedback, code exercises run and checked in the browser, spaced-repetition flashcards, and a server-graded final exam. It offers 98 courses across 14 roadmaps, from frontend and backend to networking, cloud, cyber security, and WebGIS, plus a code playground, auto-checked final projects, verifiable certificates, a points system with customizable avatars and shareable public profiles, and works as an installable PWA with offline mode.",
-    "impact": "Makes 98 structured programming courses in Bahasa Indonesia free to learn, with in-browser practice, exams and verifiable certificates.",
+    "description": "Ruang Materi is a free learning platform in Bahasa Indonesia, built from lecture and training slide decks. It offers 161 courses across 21 roadmaps, from coding, AI, networking and cyber security to digital marketing, office skills, WebGIS, physics and chemistry. Every course is split into chapters to read in the browser or view as slides, with instant-feedback quizzes, code exercises checked in the browser, spaced-repetition flashcards and a server-graded final exam. It also has interactive lab simulations, a code playground, auto-checked final projects, verifiable certificates, points with customizable avatars and public profiles, and works as an installable PWA with offline mode.",
+    "impact": "Makes 161 structured courses in Bahasa Indonesia free to learn, with in-browser practice, exams and verifiable certificates.",
     "systemTags": ["Learning Platform", "LMS", "PWA"],
     "thumbnail": "/portfolios/ruang-materi.avif",
     "tech": [
@@ -243,6 +243,20 @@
     "links": [
       {
         "link": "https://ruang-materi.my.id",
+        "desc": ""
+      }
+    ]
+  },
+  {
+    "title": "Laju",
+    "description": "Laju is a parcel logistics platform for intercity delivery, running entirely in the browser with fictional data. A live simulator moves orders, couriers, hubs, trucks and flights, and three areas share that one world: public tracking with a map and proof of delivery plus a rate calculator; an operator console with order management, drag-and-drop dispatch, live map, linehaul, fleet, cash-on-delivery and reports; and a mobile courier app with QR scanning, signature and geotagged photo capture. It is bilingual (Indonesian and English), has light and dark themes, and works as an installable PWA.",
+    "impact": "Lets anyone follow a parcel from pickup to doorstep and try the operator and courier roles, with no sign-up.",
+    "systemTags": ["Logistics Platform", "Dashboard", "PWA"],
+    "thumbnail": "/portfolios/laju.avif",
+    "tech": ["Angular", "TypeScript", "Tailwind CSS", "Leaflet", "Vitest", "Playwright"],
+    "links": [
+      {
+        "link": "https://laju.mujahidin.my.id",
         "desc": ""
       }
     ]
